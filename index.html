@@ -15,11 +15,21 @@
 <label>৪. জন্মতারিখ <span class="required">*</span><input name="date_of_birth" type="date" required></label>
 <label>৫. জাতীয় পরিচয়পত্র / জন্ম নিবন্ধন নম্বর<input name="birth_registration_no" maxlength="40"></label>
 <label>৬. শিক্ষার্থীর মোবাইল নম্বর <small>না থাকলে খালি রাখুন</small><input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
-<label>৭. বিভাগ <span class="required">*</span><select name="department_id" id="admissionDepartment" required><option value="">বিভাগ নির্বাচন করুন</option></select></label>
-<label>৮. পূর্বের জামাত<input name="previous_class" maxlength="80"></label>
+<label>৭. বিভাগ <span class="required">*</span>
+<select name="department_id" id="admissionDepartment" required>
+<option value="">বিভাগ নির্বাচন করুন</option>
+</select>
+</label>
+ <label>৮. পূর্বের জামাত<input name="previous_class" maxlength="80"></label>
 <label>৯. পূর্বের জামাতের ফলাফল (PDF/JPG)<input name="previous_result" type="file" accept="application/pdf,image/jpeg"><small>ঐচ্ছিক; সর্বোচ্চ ১০ MB।</small></label>
-<label>১০. যে জামাতে ভর্তি হতে ইচ্ছুক <span class="required">*</span><input name="desired_class" required maxlength="80"></label>
-<label>১১. অভিভাবকের নাম <span class="required">*</span><input name="guardian_name" required maxlength="120"></label>
+
+<label>১০. যে জামাতে ভর্তি হতে ইচ্ছুক <span class="required">*</span>
+<select name="desired_class" id="admissionClass" required>
+<option value="">প্রথমে বিভাগ নির্বাচন করুন</option>
+</select>
+</label>
+
+ <label>১১. অভিভাবকের নাম <span class="required">*</span><input name="guardian_name" required maxlength="120"></label>
 <label>১২. শিক্ষার্থীর সঙ্গে সম্পর্ক <span class="required">*</span><select name="guardian_relation" required><option value="">সম্পর্ক নির্বাচন করুন</option><option value="পিতা">পিতা</option><option value="মাতা">মাতা</option><option value="ভাই">ভাই</option><option value="চাচা/মামা">চাচা/মামা</option><option value="অন্যান্য">অন্যান্য</option></select></label>
 <label>১৩. অভিভাবকের মোবাইল নম্বর <span class="required">*</span><input name="guardian_phone" type="tel" required maxlength="30" autocomplete="tel"></label>
 <label>১৪. পূর্ণ ঠিকানা <span class="required">*</span><textarea name="address" rows="3" required maxlength="500"></textarea></label>
@@ -37,9 +47,65 @@ function configured(){return window.SUPABASE_URL&&window.SUPABASE_PUBLISHABLE_KE
 if(configured()) sb=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
 async function loadPublic(){if(!sb){$('departmentList').innerHTML='<div class="tile">ওয়েবসাইট সংযোগ সম্পন্ন হলে বিভাগ দেখা যাবে।</div>';return}
  const {data:deps,error:de}=await sb.from('departments').select('*');$('departmentList').innerHTML='';$('admissionDepartment').innerHTML='<option value="">বিভাগ নির্বাচন করুন</option>';
- if(!de&&deps){deps.forEach(d=>{const deptName=d.name??d.Name??d.name_bn??d.name_ar??d.name_en??'বিভাগ';const deptCode=d.code??d.Code??'';const a=document.createElement('article');a.className='tile';a.innerHTML='<h3></h3><p class="muted"></p>';a.querySelector('h3').textContent=deptName;a.querySelector('p').textContent=deptCode;$('departmentList').append(a);const o=document.createElement('option');o.value=d.id;o.textContent=deptName;$('admissionDepartment').append(o)})}else if(de){$('departmentList').textContent='বিভাগ লোড করা যায়নি।';$('admissionDepartment').innerHTML='<option value="">বিভাগ লোড করা যায়নি</option>';}
+ if(!de&&deps){ window.currentDepartments = deps;deps.forEach(d=>{const deptName=d.name??d.Name??d.name_bn??d.name_ar??d.name_en??'বিভাগ';const deptCode=d.code??d.Code??'';const a=document.createElement('article');a.className='tile';a.innerHTML='<h3></h3><p class="muted"></p>';a.querySelector('h3').textContent=deptName;a.querySelector('p').textContent=deptCode;$('departmentList').append(a);const o=document.createElement('option');o.value=d.id;o.textContent=deptName;$('admissionDepartment').append(o)})}else if(de){$('departmentList').textContent='বিভাগ লোড করা যায়নি।';$('admissionDepartment').innerHTML='<option value="">বিভাগ লোড করা যায়নি</option>';}
  const {data:notices}=await sb.from('notices').select('title,body,publish_at').eq('status','published').order('publish_at',{ascending:false}).limit(10);$('noticeList').innerHTML='';(notices||[]).forEach(n=>{const a=document.createElement('article');const h=document.createElement('b');h.textContent=n.title;const p=document.createElement('p');p.textContent=n.body;a.append(h,p);$('noticeList').append(a)});if(!notices||!notices.length)$('noticeList').textContent='বর্তমানে কোনো প্রকাশিত নোটিশ নেই।';}
-async function uploadAdmissionFile(file,kind){if(!file)return null;const allowed=kind==='student-photo'?['image/jpeg']:['image/jpeg','application/pdf'];if(!allowed.includes(file.type))throw new Error(kind==='student-photo'?'শিক্ষার্থীর ছবির জন্য JPG/JPEG ফাইল দিন।':'ফলাফলের জন্য PDF অথবা JPG/JPEG ফাইল দিন।');if(file.size>10*1024*1024)throw new Error('প্রতিটি ফাইল সর্বোচ্চ ১০ MB হতে পারবে।');const ext=file.type==='application/pdf'?'pdf':'jpg';const path='admissions/'+crypto.randomUUID()+'-'+kind+'.'+ext;const {error}=await sb.storage.from('admission-files').upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;return path}
+
+
+const departmentClasses = {
+  KITAB: [
+    'তাকমিল ফিল হাদীস',
+    'ফযিলত ২য় বর্ষ',
+    'ফযিলত ১ম বর্ষ',
+    'সানাবিয়াহ উলয়া ২য় বর্ষ',
+    'সানাবিয়াহ উলয়া ১ম বর্ষ',
+    'সানাবিয়াহ আম্মাহ ২য় বর্ষ',
+    'সানাবিয়াহ আম্মাহ ১ম বর্ষ',
+    'মুতাওয়াসসিতাহ ৩য় বর্ষ',
+    'মুতাওয়াসসিতাহ ২য় বর্ষ',
+    'মুতাওয়াসসিতাহ ১ম বর্ষ',
+    'ইবতেদায়ী ৫ম বর্ষ',
+    'ইবতেদায়ী ৪র্থ বর্ষ'
+  ],
+  HIFZ: [
+    'তাকমিল ফিল হিফজ',
+    '৩য় (হিফজ)',
+    '২য় (হিফজ)',
+    '১ম (হিফজ)'
+  ],
+  NURANI: [
+    'নূরানী ৩য়',
+    'নূরানী ২য়',
+    'নূরানী ১ম',
+    'নূরানী শিশু'
+  ],
+  NAZERA: [
+    'নাজারা ১ম',
+    'নাজারা ২য়'
+  ]
+};
+
+$('admissionDepartment').addEventListener('change', function() {
+  const dept = window.currentDepartments?.find(
+    d => String(d.id) === String(this.value)
+  );
+
+  const classSelect = $('admissionClass');
+  classSelect.innerHTML = '<option value="">জামাত নির্বাচন করুন</option>';
+
+  if (!dept) return;
+
+  const code = String(dept.code || '').toUpperCase();
+
+  (departmentClasses[code] || []).forEach(name => {
+    const option = document.createElement('option');
+    option.value = name;
+    option.textContent = name;
+    classSelect.append(option);
+  });
+});
+
+ 
+ async function uploadAdmissionFile(file,kind){if(!file)return null;const allowed=kind==='student-photo'?['image/jpeg']:['image/jpeg','application/pdf'];if(!allowed.includes(file.type))throw new Error(kind==='student-photo'?'শিক্ষার্থীর ছবির জন্য JPG/JPEG ফাইল দিন।':'ফলাফলের জন্য PDF অথবা JPG/JPEG ফাইল দিন।');if(file.size>10*1024*1024)throw new Error('প্রতিটি ফাইল সর্বোচ্চ ১০ MB হতে পারবে।');const ext=file.type==='application/pdf'?'pdf':'jpg';const path='admissions/'+crypto.randomUUID()+'-'+kind+'.'+ext;const {error}=await sb.storage.from('admission-files').upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;return path}
 $('admissionForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return show($('admissionMessage'),'ওয়েবসাইটের ডেটাবেজ সংযোগ এখনো সেটআপ হয়নি।',true);const form=e.currentTarget,button=$('admissionSubmit');const f=new FormData(form);const photo=f.get('student_photo'),result=f.get('previous_result');if(!(photo instanceof File)||!photo.size)return show($('admissionMessage'),'শিক্ষার্থীর ছবি নির্বাচন করুন।',true);button.disabled=true;button.textContent='আবেদন জমা হচ্ছে…';show($('admissionMessage'),'ফাইল আপলোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন।');try{const photoPath=await uploadAdmissionFile(photo,'student-photo');const resultPath=result instanceof File&&result.size?await uploadAdmissionFile(result,'previous-result'):null;const payload={applicant_name:String(f.get('applicant_name')).trim(),father_name:String(f.get('father_name')).trim(),mother_name:String(f.get('mother_name')).trim(),date_of_birth:f.get('date_of_birth')||null,birth_registration_no:String(f.get('birth_registration_no')||'').trim()||null,phone:String(f.get('phone')||'').trim()||null,department_id:f.get('department_id'),previous_class:String(f.get('previous_class')||'').trim()||null,desired_class:String(f.get('desired_class')).trim(),guardian_name:String(f.get('guardian_name')).trim(),guardian_relation:f.get('guardian_relation'),guardian_phone:String(f.get('guardian_phone')).trim(),address:String(f.get('address')).trim(),student_photo_path:photoPath,previous_result_path:resultPath,previous_result_filename:resultPath?result.name:null,status:'pending'};const {error}=await sb.from('admissions').insert(payload);if(error)throw error;form.reset();show($('admissionMessage'),'আলহামদুলিল্লাহ! আপনার ভর্তি আবেদন সফলভাবে জমা হয়েছে। মাদরাসা অফিস আবেদনটি পর্যালোচনা করে যোগাযোগ করবে।')}catch(err){show($('admissionMessage'),'আবেদন জমা হয়নি: '+(err.message||'অনুগ্রহ করে আবার চেষ্টা করুন।'),true)}finally{button.disabled=false;button.textContent='আবেদন জমা দিন'}});
 async function refreshAdmin(){const [s,t,a,n]=await Promise.all([sb.from('students').select('*',{count:'exact',head:true}),sb.from('teachers').select('*',{count:'exact',head:true}),sb.from('admissions').select('*',{count:'exact',head:true}),sb.from('notices').select('*',{count:'exact',head:true})]);$('studentCount').textContent=s.count??'—';$('teacherCount').textContent=t.count??'—';$('applicationCount').textContent=a.count??'—';$('noticeCount').textContent=n.count??'—';const {data,error}=await sb.from('admissions').select('id,applicant_name,phone,status,applied_at').order('applied_at',{ascending:false}).limit(20);$('applicationRows').innerHTML='';if(error){$('applicationRows').innerHTML='<tr><td colspan="5">আবেদন লোড হয়নি: '+error.message+'</td></tr>';return}(data||[]).forEach(x=>{const tr=document.createElement('tr');[x.applicant_name,x.phone,({pending:'অপেক্ষমাণ',approved:'অনুমোদিত',rejected:'বাতিল'}[x.status]||x.status),x.applied_at?new Date(x.applied_at).toLocaleDateString('bn-BD'):''].forEach(v=>{const td=document.createElement('td');td.textContent=v||'';tr.append(td)});const action=document.createElement('td');if(x.status==='pending'){const approve=document.createElement('button');approve.type='button';approve.textContent='অনুমোদন';approve.style.margin='3px';approve.onclick=()=>updateAdmissionStatus(x.id,'approved');const reject=document.createElement('button');reject.type='button';reject.textContent='বাতিল';reject.style.margin='3px';reject.style.background='#9b2820';reject.onclick=()=>updateAdmissionStatus(x.id,'rejected');action.append(approve,reject)}else{action.textContent='সিদ্ধান্ত দেওয়া হয়েছে'}tr.append(action);$('applicationRows').append(tr)});if(!data||!data.length)$('applicationRows').innerHTML='<tr><td colspan="5">এখনো কোনো আবেদন নেই।</td></tr>'}
 async function updateAdmissionStatus(id,status){const label=status==='approved'?'অনুমোদন':'বাতিল';if(!confirm('আপনি কি আবেদনটি '+label+' করতে চান?'))return;const {error}=await sb.from('admissions').update({status}).eq('id',id);if(error){alert('আবেদনের অবস্থা পরিবর্তন হয়নি: '+error.message);return}alert('আবেদনের অবস্থা '+(status==='approved'?'অনুমোদিত':'বাতিল')+' হয়েছে।');await refreshAdmin()}
