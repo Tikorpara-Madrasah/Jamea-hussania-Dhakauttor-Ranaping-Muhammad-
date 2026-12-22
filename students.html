@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -7,11 +6,11 @@
 <title>শিক্ষার্থী তালিকা | মাদরাসা</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f2f6f3;margin:0;padding:12px;color:#222}
+body{font-family:Arial,"Noto Sans Bengali",sans-serif;background:#f2f6f3;margin:0;padding:12px;color:#222}
 .container{max-width:1100px;margin:auto}
 .header{background:#176b45;color:white;padding:18px;border-radius:12px;margin-bottom:15px}
 .header h2{text-align:center;margin:5px}
-button{border:0;border-radius:7px;padding:10px 15px;cursor:pointer}
+button{border:0;border-radius:7px;padding:10px 15px;cursor:pointer;font-size:14px}
 .back{background:white;color:#176b45}
 input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;margin:12px 0}
 .student-card{background:white;padding:13px;border-radius:10px;margin-bottom:12px;display:flex;gap:13px;align-items:center;box-shadow:0 2px 7px #00000010}
@@ -20,356 +19,254 @@ input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;margin:12p
 .info h3{margin:0 0 6px;color:#176b45}
 .info p{margin:4px 0;font-size:14px}
 .detail{background:#176b45;color:white;margin-top:6px}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
-.actions a{padding:7px 11px;border-radius:6px;text-decoration:none;color:white;font-size:13px}
-.call{background:#16834a}
-.sms{background:#2877b9}
 #status{text-align:center;padding:12px}
 .pages{text-align:center;margin:18px}
 .pages button{background:#176b45;color:white;margin:4px}
 .pages button:disabled{background:#aaa}
 #profileModal{display:none;position:fixed;inset:0;background:#0009;z-index:10;overflow:auto;padding:12px}
-.modal{background:white;max-width:650px;margin:20px auto;padding:18px;border-radius:12px}
-.modal h2{color:#176b45;text-align:center}
+.modal{background:white;max-width:760px;margin:20px auto;padding:18px;border-radius:12px}
+.modal h2{color:#176b45;text-align:center;margin:4px 0 14px}
 .profile-photo{width:115px;height:135px;object-fit:cover;display:block;margin:12px auto;border-radius:9px;background:#eee}
-.field{padding:10px 4px;border-bottom:1px solid #eee;overflow-wrap:anywhere}
-.field b{display:block;color:#176b45;margin-bottom:4px}
-.field a{color:#176b45}
+.profile-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin:12px 0 16px}
+.profile-actions button,.profile-actions a{display:inline-block;padding:9px 13px;border-radius:6px;text-decoration:none;color:white;font-size:13px;border:0}
+.call{background:#16834a}
+.pdf{background:#2877b9}
+.print{background:#6553a6}
 .close{background:#b52d2d;color:white;width:100%;margin-top:15px}
-.filelink{display:inline-block;padding:9px;background:#176b45;color:white;text-decoration:none;border-radius:6px}
+.details-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.details-table th,.details-table td{border:1px solid #d8e2dc;padding:9px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere;font-size:14px}
+.details-table th{width:34%;background:#f0f6f2;color:#176b45;font-weight:700}
+.details-table td a{color:#176b45}
+.filelink{display:inline-block;padding:8px;background:#176b45;color:white!important;text-decoration:none;border-radius:6px}
 @media(max-width:450px){
-.student-card{align-items:flex-start}
-.photo{width:65px;height:75px}
+ body{padding:8px}
+ .student-card{align-items:flex-start}
+ .photo{width:65px;height:75px}
+ .modal{padding:12px;margin:8px auto}
+ .details-table th,.details-table td{padding:7px 6px;font-size:12px}
+ .details-table th{width:38%}
 }
 </style>
 </head>
 <body>
 <div class="container">
-
-<div class="header">
-<h2>শিক্ষার্থী তালিকা</h2>
-<button class="back" onclick="location.href='index.html'">← ড্যাশবোর্ডে ফিরুন</button>
-</div>
-
-<input id="search" placeholder="নাম, রোল, জামাত বা মোবাইল দিয়ে খুঁজুন">
-
-<div id="studentRows">
-<p id="loading">শিক্ষার্থী লোড হচ্ছে…</p>
-</div>
-
-<div id="status"></div>
-
-<div class="pages">
-<button id="prev" onclick="changePage(-1)">আগের পৃষ্ঠা</button>
-<span id="pageInfo">১ / ১</span>
-<button id="next" onclick="changePage(1)">পরের পৃষ্ঠা</button>
-</div>
+ <div class="header">
+  <h2>শিক্ষার্থী তালিকা</h2>
+  <button class="back" onclick="location.href='index.html'">← ড্যাশবোর্ডে ফিরুন</button>
+ </div>
+ <input id="search" placeholder="নাম, রোল, জামাত বা মোবাইল দিয়ে খুঁজুন">
+ <div id="studentRows"><p id="loading">শিক্ষার্থী লোড হচ্ছে…</p></div>
+ <div id="status"></div>
+ <div class="pages">
+  <button id="prev" onclick="changePage(-1)">আগের পৃষ্ঠা</button>
+  <span id="pageInfo">১ / ১</span>
+  <button id="next" onclick="changePage(1)">পরের পৃষ্ঠা</button>
+ </div>
 </div>
 
 <div id="profileModal">
-<div class="modal">
-<h2>শিক্ষার্থীর পূর্ণাঙ্গ প্রোফাইল</h2>
-<img id="profilePhoto" class="profile-photo" alt="শিক্ষার্থীর ছবি">
-<div id="profileDetails"></div>
-<button class="close" onclick="closeProfile()">বন্ধ করুন</button>
-</div>
+ <div class="modal">
+  <h2>শিক্ষার্থীর পূর্ণাঙ্গ প্রোফাইল</h2>
+  <img id="profilePhoto" class="profile-photo" alt="শিক্ষার্থীর ছবি" style="display:none">
+  <div class="profile-actions" id="profileActions"></div>
+  <div id="profileDetails"></div>
+  <button class="close" onclick="closeProfile()">বন্ধ করুন</button>
+ </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>
-const sb=supabase.createClient(
- window.SUPABASE_URL,
- window.SUPABASE_PUBLISHABLE_KEY
-);
-
-let allStudents=[];
-let currentPage=1;
-const pageSize=50;
-const signedCache={};
+const sb=supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
+let allStudents=[],currentPage=1,currentProfile=null;
+const pageSize=50,signedCache={};
+const madrasaName='জামেয়া হুসাইনিয়া ঢাকাউত্তর রাণাপিং মোহাম্মদপুর';
+const madrasaAddress='টিকরপাড়া, কাউদিয়া, বিয়ানিবাজার, সিলেট';
 
 async function start(){
  const {data:{user},error:authError}=await sb.auth.getUser();
-
- if(authError||!user){
-  alert('প্রথমে অ্যাডমিন হিসেবে লগইন করুন।');
-  location.href='index.html';
-  return;
+ if(authError||!user){alert('প্রথমে অ্যাডমিন হিসেবে লগইন করুন।');location.href='index.html';return;}
+ const {data:profile,error:profileError}=await sb.from('profiles').select('role').eq('user_id',user.id).single();
+ if(profileError||!profile||!['super_admin','muhtamim','nazem'].includes(profile.role)){
+  alert('এই পেজ দেখার অনুমতি নেই।');location.href='index.html';return;
  }
-
- const {data:profile,error:profileError}=await sb
-  .from('profiles')
-  .select('role')
-  .eq('user_id',user.id)
-  .single();
-
- if(profileError||!profile||
- !['super_admin','muhtamim','nazem'].includes(profile.role)){
-  alert('এই পেজ দেখার অনুমতি নেই।');
-  location.href='index.html';
-  return;
- }
-
  await loadStudents();
 }
-
 async function signedUrl(path){
  if(!path)return '';
  if(/^https?:\/\//i.test(path))return path;
  if(signedCache[path])return signedCache[path];
-
- const {data,error}=await sb.storage
-  .from('admission-files')
-  .createSignedUrl(path,3600);
-
- if(error){
-  console.error(error);
-  return '';
- }
-
- signedCache[path]=data.signedUrl;
- return data.signedUrl;
+ const {data,error}=await sb.storage.from('admission-files').createSignedUrl(path,3600);
+ if(error){console.error(error);return '';}
+ signedCache[path]=data.signedUrl;return data.signedUrl;
 }
-
 async function loadStudents(){
- const status=document.getElementById('status');
- status.textContent='শিক্ষার্থীদের তথ্য লোড হচ্ছে…';
-
- const {data:students,error}=await sb
-  .from('students')
+ const status=document.getElementById('status');status.textContent='শিক্ষার্থীদের তথ্য লোড হচ্ছে…';
+ const {data:students,error}=await sb.from('students')
   .select('id,admission_id,student_code,full_name,father_name,mother_name,date_of_birth,gender,department_id,class_name,roll_no,admission_date,phone,address,photo_path,status')
   .order('roll_no',{ascending:true});
-
- if(error){
-  status.textContent='শিক্ষার্থী লোড হয়নি: '+error.message;
-  return;
- }
-
+ if(error){status.textContent='শিক্ষার্থী লোড হয়নি: '+error.message;return;}
  allStudents=students||[];
-
- const ids=allStudents
-  .map(s=>s.admission_id)
-  .filter(Boolean);
-
+ const ids=allStudents.map(s=>s.admission_id).filter(Boolean);
  if(ids.length){
-  const {data:applications,error:appError}=await sb
-   .from('admissions')
+  const {data:applications,error:appError}=await sb.from('admissions')
    .select('id,applicant_name,father_name,mother_name,date_of_birth,birth_registration_no,phone,department_id,previous_class,address,desired_class,guardian_name,guardian_relation,guardian_phone,student_photo_path,previous_result_path,previous_result_filename')
    .in('id',ids);
-
-  if(appError){
-   status.textContent='ভর্তি ফরমের অতিরিক্ত তথ্য লোড হয়নি: '+appError.message;
-   return;
-  }
-
-  const map={};
-  (applications||[]).forEach(a=>map[a.id]=a);
-
-  allStudents.forEach(s=>{
-   s.admission=map[s.admission_id]||null;
-  });
+  if(appError){status.textContent='ভর্তি ফরমের অতিরিক্ত তথ্য লোড হয়নি: '+appError.message;return;}
+  const map={};(applications||[]).forEach(a=>map[a.id]=a);
+  allStudents.forEach(s=>s.admission=map[s.admission_id]||null);
  }
-
- const {data:departments}=await sb
-  .from('departments')
-  .select('id,name');
-
- const deptMap={};
- (departments||[]).forEach(d=>deptMap[d.id]=d.name);
-
- allStudents.forEach(s=>{
-  s.departmentName=deptMap[s.department_id]||'—';
- });
-
+ const {data:departments}=await sb.from('departments').select('id,name');
+ const deptMap={};(departments||[]).forEach(d=>deptMap[d.id]=d.name);
+ allStudents.forEach(s=>s.departmentName=deptMap[s.department_id]||'—');
  renderStudents();
 }
-
 function addField(parent,label,value){
- const div=document.createElement('div');
- div.className='field';
-
- const b=document.createElement('b');
- b.textContent=label;
-
- const span=document.createElement('span');
- span.textContent=value||'—';
-
- div.append(b,span);
- parent.appendChild(div);
+ const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');
+ th.textContent=label;td.textContent=value||'—';tr.append(th,td);parent.appendChild(tr);
 }
-
-function addLinkField(parent,label,number,type){
- const div=document.createElement('div');
- div.className='field';
-
- const b=document.createElement('b');
- b.textContent=label;
-
- div.appendChild(b);
-
- if(!number){
-  div.append('—');
- }else{
-  const actions=document.createElement('div');
-  actions.className='actions';
-
-  const call=document.createElement('a');
-  call.href='tel:'+number.replace(/[^\d+]/g,'');
-  call.className='call';
-  call.textContent='☎ কল করুন';
-
-  const sms=document.createElement('a');
-  sms.href='sms:'+number.replace(/[^\d+]/g,'');
-  sms.className='sms';
-  sms.textContent='✉ SMS পাঠান';
-
-  actions.append(call,sms);
-  div.appendChild(actions);
- }
-
- parent.appendChild(div);
+function addLinkField(parent,label,number){
+ const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');
+ th.textContent=label;
+ if(number){
+  const clean=String(number).replace(/[^\d+]/g,'');
+  const call=document.createElement('a');call.href='tel:'+clean;call.textContent='☎ '+number;
+  const sms=document.createElement('a');sms.href='sms:'+clean;sms.textContent='　✉ SMS';
+  td.append(call,sms);
+ }else td.textContent='—';
+ tr.append(th,td);parent.appendChild(tr);
 }
-
 function addFileField(parent,label,url,filename){
- const div=document.createElement('div');
- div.className='field';
-
- const b=document.createElement('b');
- b.textContent=label;
- div.appendChild(b);
-
- if(url){
-  const a=document.createElement('a');
-  a.href=url;
-  a.target='_blank';
-  a.rel='noopener';
-  a.className='filelink';
-  a.textContent=filename||'ফাইল দেখুন';
-  div.appendChild(a);
- }else{
-  div.append('ফাইল পাওয়া যায়নি');
- }
-
- parent.appendChild(div);
+ const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');
+ th.textContent=label;
+ if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.className='filelink';a.textContent=filename||'ফাইল দেখুন';td.appendChild(a);}
+ else td.textContent=filename||'ফাইল পাওয়া যায়নি';
+ tr.append(th,td);parent.appendChild(tr);
 }
-
+function makeDetailsTable(s,a,includeFiles=true){
+ const table=document.createElement('table');table.className='details-table';
+ const tbody=document.createElement('tbody');table.appendChild(tbody);
+ addField(tbody,'শিক্ষার্থীর নাম',s.full_name||a.applicant_name);
+ const idRow=document.createElement('tr'),idTh=document.createElement('th'),idTd=document.createElement('td');
+ idTh.textContent='স্টুডেন্ট আইডি / রোল';idTd.append(document.createTextNode(s.roll_no||'—'));
+ const studentNumber=s.phone||a.phone;
+ if(studentNumber){const idCall=document.createElement('a');idCall.href='tel:'+String(studentNumber).replace(/[^\d+]/g,'');idCall.textContent='　☎ কল';idTd.appendChild(idCall);}
+ idRow.append(idTh,idTd);tbody.appendChild(idRow);
+ addField(tbody,'শিক্ষার্থী কোড',s.student_code);
+ addField(tbody,'পিতার নাম',s.father_name||a.father_name);
+ addField(tbody,'মাতার নাম',s.mother_name||a.mother_name);
+ addField(tbody,'জন্মতারিখ',s.date_of_birth||a.date_of_birth);
+ addField(tbody,'জন্ম নিবন্ধন নম্বর',a.birth_registration_no);
+ addField(tbody,'লিঙ্গ',s.gender);
+ addField(tbody,'বিভাগ',s.departmentName);
+ addField(tbody,'জামাত',s.class_name||a.desired_class);
+ addField(tbody,'ভর্তির তারিখ',s.admission_date);
+ addLinkField(tbody,'শিক্ষার্থীর মোবাইল',s.phone||a.phone);
+ addField(tbody,'পূর্ববর্তী জামাত',a.previous_class);
+ addField(tbody,'অভিভাবকের নাম',a.guardian_name);
+ addField(tbody,'শিক্ষার্থীর সঙ্গে সম্পর্ক',a.guardian_relation);
+ addLinkField(tbody,'অভিভাবকের মোবাইল',a.guardian_phone);
+ addField(tbody,'পূর্ণ ঠিকানা',s.address||a.address);
+ addField(tbody,'ভর্তির অবস্থা',s.status);
+ if(includeFiles)addField(tbody,'পূর্ববর্তী পরীক্ষার ফলাফল',a.previous_result_filename|| (a.previous_result_path?'ফলাফলের ফাইল সংযুক্ত আছে':'ফাইল পাওয়া যায়নি'));
+ return table;
+}
 async function showProfile(s){
- const a=s.admission||{};
- const photoPath=a.student_photo_path||s.photo_path;
- const photo=await signedUrl(photoPath);
-
- const img=document.getElementById('profilePhoto');
- img.src=photo||'';
- img.style.display=photo?'block':'none';
-
- const box=document.getElementById('profileDetails');
- box.innerHTML='';
-
- addField(box,'শিক্ষার্থীর নাম',s.full_name);
- addField(box,'রোল নম্বর',s.roll_no);
- addField(box,'শিক্ষার্থী কোড',s.student_code);
- addField(box,'পিতার নাম',s.father_name||a.father_name);
- addField(box,'মাতার নাম',s.mother_name||a.mother_name);
- addField(box,'জন্মতারিখ',s.date_of_birth||a.date_of_birth);
- addField(box,'জন্ম নিবন্ধন নম্বর',a.birth_registration_no);
- addField(box,'লিঙ্গ',s.gender);
- addField(box,'বিভাগ',s.departmentName);
- addField(box,'জামাত',s.class_name||a.desired_class);
- addField(box,'ভর্তির তারিখ',s.admission_date);
- addLinkField(box,'শিক্ষার্থীর মোবাইল',s.phone||a.phone);
- addField(box,'পূর্ববর্তী জামাত',a.previous_class);
- addField(box,'অভিভাবকের নাম',a.guardian_name);
- addField(box,'শিক্ষার্থীর সঙ্গে সম্পর্ক',a.guardian_relation);
- addLinkField(box,'অভিভাবকের মোবাইল',a.guardian_phone);
- addField(box,'পূর্ণ ঠিকানা',s.address||a.address);
- addField(box,'ভর্তির অবস্থা',s.status);
-
- const resultUrl=await signedUrl(a.previous_result_path);
- addFileField(box,'পূর্ববর্তী পরীক্ষার ফলাফল',resultUrl,a.previous_result_filename);
-
+ currentProfile=s;const a=s.admission||{};
+ const photo=await signedUrl(a.student_photo_path||s.photo_path);
+ const img=document.getElementById('profilePhoto');img.src=photo||'';img.style.display=photo?'block':'none';
+ const box=document.getElementById('profileDetails');box.innerHTML='';box.appendChild(makeDetailsTable(s,a));
+ const actions=document.getElementById('profileActions');actions.innerHTML='';
+ const number=s.phone||a.phone;
+ if(number){const call=document.createElement('a');call.className='call';call.href='tel:'+String(number).replace(/[^\d+]/g,'');call.textContent='☎ কল করুন';actions.appendChild(call);}
+ const pdf=document.createElement('button');pdf.className='pdf';pdf.textContent='⬇ PDF ডাউনলোড';pdf.onclick=()=>openStudentPrint(true);actions.appendChild(pdf);
+ const print=document.createElement('button');print.className='print';print.textContent='🖨 প্রিন্ট';print.onclick=()=>openStudentPrint(false);actions.appendChild(print);
  document.getElementById('profileModal').style.display='block';
 }
-
-function closeProfile(){
- document.getElementById('profileModal').style.display='none';
+function closeProfile(){document.getElementById('profileModal').style.display='none';}
+function esc(v){return String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function openStudentPrint(asPdf){
+ if(!currentProfile)return;
+ const s=currentProfile,a=s.admission||{};
+ // Open synchronously so mobile browsers do not block the print window.
+ const win=window.open('','_blank');
+ if(!win){alert('পপ-আপ অনুমতি দিন, তারপর আবার চেষ্টা করুন।');return;}
+ const photo=await signedUrl(a.student_photo_path||s.photo_path);
+ const resultUrl=await signedUrl(a.previous_result_path);
+ const rows=[
+  ['শিক্ষার্থীর নাম',s.full_name||a.applicant_name],['স্টুডেন্ট আইডি / রোল',s.roll_no],
+  ['শিক্ষার্থী কোড',s.student_code],['পিতার নাম',s.father_name||a.father_name],
+  ['মাতার নাম',s.mother_name||a.mother_name],['জন্মতারিখ',s.date_of_birth||a.date_of_birth],
+  ['জন্ম নিবন্ধন নম্বর',a.birth_registration_no],['লিঙ্গ',s.gender],
+  ['বিভাগ',s.departmentName],['জামাত',s.class_name||a.desired_class],
+  ['ভর্তির তারিখ',s.admission_date],['শিক্ষার্থীর মোবাইল',s.phone||a.phone],
+  ['পূর্ববর্তী জামাত',a.previous_class],['অভিভাবকের নাম',a.guardian_name],
+  ['শিক্ষার্থীর সঙ্গে সম্পর্ক',a.guardian_relation],['অভিভাবকের মোবাইল',a.guardian_phone],
+  ['পূর্ণ ঠিকানা',s.address||a.address],['ভর্তির অবস্থা',s.status],
+  ['পূর্ববর্তী পরীক্ষার ফলাফল',a.previous_result_filename||(a.previous_result_path?'ফলাফলের ফাইল সংযুক্ত আছে':'ফাইল পাওয়া যায়নি')]
+ ];
+ const tableRows=rows.map(([k,v])=>{
+  if(k==='স্টুডেন্ট আইডি / রোল' && (s.phone||a.phone)){
+   const n=String(s.phone||a.phone).replace(/[^\d+]/g,'');
+   return '<tr><th>'+esc(k)+'</th><td>'+esc(v)+'　☎ '+esc(s.phone||a.phone)+'</td></tr>';
+  }
+  return '<tr><th>'+esc(k)+'</th><td>'+esc(v)+'</td></tr>';
+ }).join('');
+ win.document.open();
+ win.document.write(`<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>শিক্ষার্থী তথ্য - ${esc(s.roll_no||s.full_name)}</title>
+ <style>
+ @page{size:A4;margin:15mm}
+ *{box-sizing:border-box}
+ body{font-family:Arial,"Noto Sans Bengali",sans-serif;color:#111;margin:0;font-size:12pt}
+ .school{text-align:center;border-bottom:2px solid #176b45;padding-bottom:10px;margin-bottom:15px}
+ .school h1{font-size:19pt;margin:0 0 7px;color:#145b3b}
+ .school p{margin:0;font-size:11pt}
+ h2{text-align:center;font-size:15pt;margin:12px 0}
+ .photo{display:block;width:105px;height:125px;object-fit:cover;margin:10px auto 14px;border:1px solid #aaa}
+ table{width:100%;border-collapse:collapse;table-layout:fixed}
+ th,td{border:1px solid #777;padding:7px 9px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+ th{width:35%;background:#f0f4f1}
+ .signs{display:flex;justify-content:space-between;margin-top:55px}
+ .sign{width:38%;text-align:center;border-top:1px solid #333;padding-top:7px}
+ .toolbar{text-align:center;margin:15px}
+ .toolbar button{padding:9px 18px;margin:3px}
+ @media print{.toolbar{display:none}}
+ </style></head><body>
+ <div class="toolbar"><button onclick="window.print()">প্রিন্ট / PDF সংরক্ষণ</button><button onclick="window.close()">বন্ধ করুন</button></div>
+ <header class="school"><h1>${esc(madrasaName)}</h1><p>ঠিকানা: ${esc(madrasaAddress)}</p></header>
+ <h2>শিক্ষার্থী তথ্য বিবরণী</h2>
+ ${photo?'<img class="photo" src="'+esc(photo)+'" alt="শিক্ষার্থীর ছবি">':''}
+ <table><tbody>${tableRows}</tbody></table>
+ <div class="signs"><div class="sign">শ্রেণি শিক্ষকের স্বাক্ষর</div><div class="sign">মুহতামিমের স্বাক্ষর ও সিল</div></div>
+ <script>window.onload=function(){setTimeout(function(){window.print()},700)};<\/script>
+ </body></html>`);
+ win.document.close();
 }
-
 async function renderStudents(){
  const search=document.getElementById('search').value.trim().toLowerCase();
-
- const filtered=allStudents.filter(s=>
-  [s.roll_no,s.full_name,s.father_name,s.class_name,s.phone]
-  .some(v=>String(v||'').toLowerCase().includes(search))
- );
-
- const totalPages=Math.max(1,Math.ceil(filtered.length/pageSize));
- currentPage=Math.min(currentPage,totalPages);
-
- const start=(currentPage-1)*pageSize;
- const pageData=filtered.slice(start,start+pageSize);
- const rows=document.getElementById('studentRows');
-
+ const filtered=allStudents.filter(s=>[s.roll_no,s.full_name,s.father_name,s.class_name,s.phone].some(v=>String(v||'').toLowerCase().includes(search)));
+ const totalPages=Math.max(1,Math.ceil(filtered.length/pageSize));currentPage=Math.min(currentPage,totalPages);
+ const pageData=filtered.slice((currentPage-1)*pageSize,currentPage*pageSize),rows=document.getElementById('studentRows');
  rows.innerHTML='';
-
- if(!pageData.length){
-  rows.textContent='কোনো শিক্ষার্থী পাওয়া যায়নি।';
- }
-
+ if(!pageData.length)rows.textContent='কোনো শিক্ষার্থী পাওয়া যায়নি।';
  for(const s of pageData){
-  const card=document.createElement('div');
-  card.className='student-card';
-
-  const photoPath=s.admission?.student_photo_path||s.photo_path;
-  const photoUrl=await signedUrl(photoPath);
-
-  const img=document.createElement('img');
-  img.className='photo';
-  img.alt='শিক্ষার্থীর ছবি';
-  img.src=photoUrl||'';
-  if(!photoUrl)img.style.display='none';
-
-  const info=document.createElement('div');
-  info.className='info';
-
-  const h=document.createElement('h3');
-  h.textContent=s.full_name||'নাম নেই';
-
-  const roll=document.createElement('p');
-  roll.textContent='রোল: '+(s.roll_no||'—');
-
-  const cls=document.createElement('p');
-  cls.textContent='জামাত: '+(s.class_name||'—');
-
-  const button=document.createElement('button');
-  button.className='detail';
-  button.textContent='বিস্তারিত দেখুন';
-  button.onclick=()=>showProfile(s);
-
-  info.append(h,roll,cls,button);
-  card.append(img,info);
-  rows.appendChild(card);
+  const card=document.createElement('div');card.className='student-card';
+  const photoUrl=await signedUrl(s.admission?.student_photo_path||s.photo_path);
+  const img=document.createElement('img');img.className='photo';img.alt='শিক্ষার্থীর ছবি';img.src=photoUrl||'';if(!photoUrl)img.style.display='none';
+  const info=document.createElement('div');info.className='info';
+  const h=document.createElement('h3');h.textContent=s.full_name||'নাম নেই';
+  const roll=document.createElement('p');roll.textContent='স্টুডেন্ট আইডি: '+(s.roll_no||'—');
+  const cls=document.createElement('p');cls.textContent='জামাত: '+(s.class_name||'—');
+  const button=document.createElement('button');button.className='detail';button.textContent='বিস্তারিত দেখুন';button.onclick=()=>showProfile(s);
+  info.append(h,roll,cls,button);card.append(img,info);rows.appendChild(card);
  }
-
- document.getElementById('status').textContent=
-  'মোট শিক্ষার্থী: '+filtered.length+' জন';
-
- document.getElementById('pageInfo').textContent=
-  currentPage+' / '+totalPages;
-
- document.getElementById('prev').disabled=currentPage===1;
- document.getElementById('next').disabled=currentPage===totalPages;
+ document.getElementById('status').textContent='মোট শিক্ষার্থী: '+filtered.length+' জন';
+ document.getElementById('pageInfo').textContent=currentPage+' / '+totalPages;
+ document.getElementById('prev').disabled=currentPage===1;document.getElementById('next').disabled=currentPage===totalPages;
 }
-
-function changePage(direction){
- currentPage+=direction;
- renderStudents();
-}
-
-document.getElementById('search').addEventListener('input',()=>{
- currentPage=1;
- renderStudents();
-});
-
+function changePage(direction){currentPage+=direction;renderStudents();}
+document.getElementById('search').addEventListener('input',()=>{currentPage=1;renderStudents();});
 start();
 </script>
 </body>
