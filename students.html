@@ -14,7 +14,9 @@ button{border:0;border-radius:7px;padding:10px 15px;cursor:pointer;font-size:14p
 .back{background:white;color:#176b45}
 input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;margin:12px 0}
 .student-card{background:white;padding:13px;border-radius:10px;margin-bottom:12px;display:flex;gap:13px;align-items:center;box-shadow:0 2px 7px #00000010}
-.photo{width:75px;height:85px;object-fit:cover;border-radius:8px;background:#eee}
+.photo{width:75px;height:85px;object-fit:cover;border-radius:8px;background:#eee;display:block}
+.photo-column{width:75px;flex:0 0 75px;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.list-call{display:block;text-align:center;background:#16834a;color:white;text-decoration:none;border-radius:6px;padding:7px 3px;font-size:12px;font-weight:700;white-space:nowrap}
 .info{flex:1;min-width:0}
 .info h3{margin:0 0 6px;color:#176b45}
 .info p{margin:4px 0;font-size:14px}
@@ -254,12 +256,21 @@ async function renderStudents(){
   const card=document.createElement('div');card.className='student-card';
   const photoUrl=await signedUrl(s.admission?.student_photo_path||s.photo_path);
   const img=document.createElement('img');img.className='photo';img.alt='শিক্ষার্থীর ছবি';img.src=photoUrl||'';if(!photoUrl)img.style.display='none';
+  const photoColumn=document.createElement('div');photoColumn.className='photo-column';photoColumn.appendChild(img);
+  const studentNumber=s.phone||s.admission?.phone;
+  if(studentNumber){
+   const call=document.createElement('a');
+   call.className='list-call';
+   call.href='tel:'+String(studentNumber).replace(/[^\\d+]/g,'');
+   call.textContent='☎ কল';
+   photoColumn.appendChild(call);
+  }
   const info=document.createElement('div');info.className='info';
   const h=document.createElement('h3');h.textContent=s.full_name||'নাম নেই';
   const roll=document.createElement('p');roll.textContent='স্টুডেন্ট আইডি: '+(s.roll_no||'—');
   const cls=document.createElement('p');cls.textContent='জামাত: '+(s.class_name||'—');
   const button=document.createElement('button');button.className='detail';button.textContent='বিস্তারিত দেখুন';button.onclick=()=>showProfile(s);
-  info.append(h,roll,cls,button);card.append(img,info);rows.appendChild(card);
+  info.append(h,roll,cls,button);card.append(photoColumn,info);rows.appendChild(card);
  }
  document.getElementById('status').textContent='মোট শিক্ষার্থী: '+filtered.length+' জন';
  document.getElementById('pageInfo').textContent=currentPage+' / '+totalPages;
