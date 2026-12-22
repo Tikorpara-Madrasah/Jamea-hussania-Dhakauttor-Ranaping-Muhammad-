@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>শিক্ষার্থী তালিকা</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f7f5;margin:0;padding:15px;color:#222}
+.container{max-width:1100px;margin:auto;background:white;padding:18px;border-radius:12px}
+h2{text-align:center;color:#176b45}
+input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #ccc;border-radius:7px;margin:12px 0}
+.tablebox{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:11px;border:1px solid #ddd;text-align:left}
+th{background:#176b45;color:white}
+tr:nth-child(even){background:#f5f8f6}
+button{padding:10px 16px;border:0;border-radius:6px;background:#176b45;color:white;margin:5px;cursor:pointer}
+button:disabled{background:#aaa}
+#status{text-align:center;margin:12px}
+.actions{text-align:center;margin-top:15px}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>শিক্ষার্থী তালিকা</h2>
+<button onclick="location.href='index.html'">← ড্যাশবোর্ডে ফিরুন</button>
+
+<input id="search" placeholder="রোল নম্বর বা শিক্ষার্থীর নাম লিখে খুঁজুন">
+
+<div class="tablebox">
+<table>
+<thead>
+<tr>
+<th>রোল নম্বর</th>
+<th>নাম</th>
+<th>পিতার নাম</th>
+<th>জামাত</th>
+<th>মোবাইল</th>
+</tr>
+</thead>
+<tbody id="studentRows">
+<tr><td colspan="5">শিক্ষার্থী লোড হচ্ছে…</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="status"></div>
+<div class="actions">
+<button id="prev" onclick="changePage(-1)">আগের পৃষ্ঠা</button>
+<span id="pageInfo">১ / ১</span>
+<button id="next" onclick="changePage(1)">পরের পৃষ্ঠা</button>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const sb=supabase.createClient(
+  window.SUPABASE_URL,
+  window.SUPABASE_PUBLISHABLE_KEY
+);
+
+let allStudents=[];
+let currentPage=1;
+const pageSize=50;
+
+async function start(){
+  const {data:{user},error:authError}=await sb.auth.getUser();
+
+  if(authError || !user){
+    alert('প্রথমে অ্যাডমিন হিসেবে লগইন করুন।');
+    location.href='index.html';
+    return;
+  }
+
+  const {data:profile,error:profileError}=await sb
+    .from('profiles')
+    .select('role')
+    .eq('user_id',user.id)
+    .single();
+
+  if(profileError || !profile ||
+     !['super_admin','muhtamim','nazem'].includes(profile.role)){
+    alert('এই পেজ দেখার অনুমতি নেই।');
+    location.href='index.html';
+    return;
+  }
+
+  await loadStudents();
+}
+
+async function loadStudents(){
+  const {data,error}=await sb
+    .from('students')
+    .select('roll_no,full_name,father_name,class_name,phone')
+    .order('roll_no',{ascending:true});
+
+  if(error){
+    document.getElementById('status').textContent=
+      'শিক্ষার্থী লোড হয়নি: '+error.message;
+    return;
+  }
+
+  allStudents=data||[];
+  renderStudents();
+}
+
+function renderStudents(){
+  const search=document.getElementById('search').value.trim().toLowerCase();
+
+  const filtered=allStudents.filter(s=>
+    [s.roll_no,s.full_name,s.father_name,s.class_name,s.phone]
+    .some(v=>String(v||'').toLowerCase().includes(search))
+  );
+
+  const totalPages=Math.max(1,Math.ceil(filtered.length/pageSize));
+  currentPage=Math.min(currentPage,totalPages);
+
+  const start=(currentPage-1)*pageSize;
+  const pageData=filtered.slice(start,start+pageSize);
+  const rows=document.getElementById('studentRows');
+
+  rows.innerHTML='';
+
+  if(!pageData.length){
+    rows.innerHTML='<tr><td colspan="5">কোনো শিক্ষার্থী পাওয়া যায়নি।</td></tr>';
+  }
+
+  pageData.forEach(s=>{
+    const tr=document.createElement('tr');
+    [s.roll_no,s.full_name,s.father_name,s.class_name,s.phone]
+    .forEach(value=>{
+      const td=document.createElement('td');
+      td.textContent=value||'—';
+      tr.appendChild(td);
+    });
+    rows.appendChild(tr);
+  });
+
+  document.getElementById('status').textContent=
+    'মোট শিক্ষার্থী: '+filtered.length+' জন';
+
+  document.getElementById('pageInfo').textContent=
+    currentPage+' / '+totalPages;
+
+  document.getElementById('prev').disabled=currentPage===1;
+  document.getElementById('next').disabled=currentPage===totalPages;
+}
+
+function changePage(direction){
+  currentPage+=direction;
+  renderStudents();
+}
+
+document.getElementById('search').addEventListener('input',()=>{
+  currentPage=1;
+  renderStudents();
+});
+
+start();
+</script>
+</body>
+</html>
