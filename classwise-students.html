@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ১. পেজের নাম -->
+<title>জামাতভিত্তিক শিক্ষার্থী তালিকা</title>
+
+<!-- ২. পেজের ডিজাইন (CSS) -->
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:14px;
+ background:#f3f7f4;
+ color:#20342b;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+}
+
+.container{max-width:1100px;margin:auto}
+
+.header{
+ background:#176b45;
+ color:#fff;
+ padding:18px;
+ border-radius:12px;
+ margin-bottom:16px;
+ text-align:center;
+}
+
+.header h1{font-size:22px;margin:4px 0 8px}
+.header p{margin:0;font-size:14px}
+
+.actions{
+ display:flex;
+ gap:8px;
+ justify-content:center;
+ flex-wrap:wrap;
+ margin-top:12px;
+}
+
+button,.back{
+ border:0;
+ border-radius:7px;
+ padding:10px 15px;
+ cursor:pointer;
+ font-size:14px;
+ font-weight:700;
+}
+
+.back{
+ background:#fff;
+ color:#176b45;
+ text-decoration:none;
+}
+
+.print{background:#f2d47b;color:#2d2a1e}
+
+#status{
+ text-align:center;
+ padding:12px;
+ background:#fff;
+ border-radius:8px;
+ margin:12px 0;
+}
+
+.class-section{
+ background:#fff;
+ border:1px solid #dce7df;
+ border-radius:10px;
+ margin:16px 0;
+ padding:14px;
+ break-inside:avoid;
+}
+
+.class-section h2{
+ font-size:18px;
+ color:#176b45;
+ text-align:center;
+ margin:2px 0 12px;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ font-size:14px;
+}
+
+th,td{
+ border:1px solid #9eafa4;
+ padding:8px 7px;
+ text-align:left;
+}
+
+th{background:#eaf2ec;color:#174d36}
+
+td:first-child,th:first-child{
+ text-align:center;
+ width:52px;
+}
+
+td:nth-child(2),th:nth-child(2){
+ white-space:nowrap;
+ width:110px;
+}
+
+td:last-child,th:last-child{
+ white-space:nowrap;
+ width:125px;
+}
+
+.empty{
+ text-align:center;
+ color:#65766d;
+ padding:24px;
+ background:#fff;
+ border-radius:8px;
+}
+
+/* ৩. A4 কাগজে প্রিন্টের ডিজাইন */
+@page{size:A4 portrait;margin:12mm}
+
+@media print{
+ body{background:#fff;padding:0;color:#000}
+
+ .header{
+  background:#fff!important;
+  color:#000;
+  border-radius:0;
+  border-bottom:2px solid #176b45;
+  padding:0 0 10px;
+  margin-bottom:10px;
+ }
+
+ .header h1{font-size:18px;color:#145b3b}
+ .header p{font-size:11px}
+
+ .actions,#status{display:none!important}
+
+ .class-section{
+  border:0;
+  border-radius:0;
+  padding:0;
+  margin:14px 0 18px;
+  break-inside:auto;
+ }
+
+ .class-section h2{
+  font-size:15px;
+  margin:0 0 7px;
+  break-after:avoid;
+ }
+
+ table{font-size:10pt;break-inside:auto}
+ thead{display:table-header-group}
+
+ tr{
+  break-inside:avoid;
+  page-break-inside:avoid;
+ }
+
+ th,td{padding:5px 6px;border:1px solid #555}
+
+ th{
+  background:#eaf2ec!important;
+  print-color-adjust:exact;
+  -webkit-print-color-adjust:exact;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ৪. প্রতিষ্ঠানের নাম ও পেজের শিরোনাম -->
+<div class="container">
+<header class="header">
+
+<h1>জামেয়া হুসাইনিয়া ঢাকাউত্তর রাণাপিং মোহাম্মদপুর</h1>
+<p>টিকরপাড়া, কাউদিয়া, বিয়ানিবাজার, সিলেট</p>
+
+<h2>জামাতভিত্তিক শিক্ষার্থী তালিকা</h2>
+
+<!-- ৫. ড্যাশবোর্ডে ফেরা ও প্রিন্ট বাটন -->
+<div class="actions">
+<a class="back" href="index.html">← ড্যাশবোর্ডে ফিরুন</a>
+<button class="print" onclick="window.print()">🖨 প্রিন্ট / PDF</button>
+</div>
+
+</header>
+
+<!-- ৬. তথ্য লোড হওয়ার বার্তা -->
+<div id="status">শিক্ষার্থীদের তথ্য লোড হচ্ছে…</div>
+
+<!-- ৭. জামাতভিত্তিক টেবিল এখানে তৈরি হবে -->
+<div id="classTables"></div>
+</div>
+
+  <!-- ৮. Supabase লাইব্রেরি সংযোগ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- ৯. Supabase কনফিগারেশন ফাইল -->
+<script src="config.js"></script>
+
+<script>
+// ১০. Supabase-এর সঙ্গে সংযোগ তৈরি
+const sb = window.supabase.createClient(
+  window.SUPABASE_URL,
+  window.SUPABASE_PUBLISHABLE_KEY
+);
+
+// ১১. পেজের প্রয়োজনীয় HTML অংশ নির্বাচন
+const statusBox = document.getElementById('status');
+const tableBox = document.getElementById('classTables');
+
+// ১২. অ্যাডমিন লগইন ও অনুমতি যাচাই
+async function start(){
+
+  const {data:{user},error:authError} =
+    await sb.auth.getUser();
+
+  // লগইন না থাকলে ড্যাশবোর্ডে ফেরত পাঠাবে
+  if(authError || !user){
+    alert('প্রথমে অ্যাডমিন হিসেবে লগইন করুন।');
+    location.href='index.html';
+    return;
+  }
+
+  // অ্যাডমিনের ভূমিকা যাচাই
+  const {data:profile,error:profileError} =
+    await sb.from('profiles')
+      .select('role')
+      .eq('user_id',user.id)
+      .single();
+
+  // অনুমোদিত অ্যাডমিন না হলে প্রবেশ বন্ধ
+  if(
+    profileError ||
+    !profile ||
+    !['super_admin','muhtamim','nazem'].includes(profile.role)
+  ){
+    alert('এই পেজ দেখার অনুমতি নেই।');
+    location.href='index.html';
+    return;
+  }
+
+  // অনুমতি ঠিক থাকলে শিক্ষার্থীদের তালিকা লোড
+  await loadClassTables();
+}
+</script>
+
+  <script>
+// ১৩. শিক্ষার্থীদের তথ্য সংগ্রহ ও জামাত অনুযায়ী সাজানো
+async function loadClassTables(){
+
+  statusBox.textContent='শিক্ষার্থীদের তথ্য লোড হচ্ছে…';
+
+  // শিক্ষার্থী টেবিল থেকে প্রয়োজনীয় তথ্য আনা
+  const {data:students,error} = await sb
+    .from('students')
+    .select('roll_no,full_name,father_name,phone,class_name,department_id')
+    .order('roll_no',{ascending:true});
+
+  if(error){
+    statusBox.textContent='তালিকা লোড হয়নি: '+error.message;
+    return;
+  }
+
+  // বিভাগগুলোর নাম সংগ্রহ
+  const {data:departments,error:deptError} = await sb
+    .from('departments')
+    .select('id,name');
+
+  if(deptError){
+    statusBox.textContent='বিভাগের নাম লোড হয়নি: '+deptError.message;
+    return;
+  }
+
+  // ১৪. বিভাগ ID অনুযায়ী বিভাগের নাম নির্ধারণ
+  const deptMap={};
+
+  (departments||[]).forEach(d=>{
+    deptMap[d.id]=d.name||'বিভাগ';
+  });
+
+  // ১৫. বিভাগ ও জামাত অনুযায়ী শিক্ষার্থী আলাদা করা
+  const groups={};
+
+  (students||[]).forEach(s=>{
+
+    const dept=deptMap[s.department_id]||'বিভাগ অনির্ধারিত';
+    const cls=s.class_name||'জামাত অনির্ধারিত';
+
+    const key=dept+'||'+cls;
+
+    if(!groups[key]){
+      groups[key]={
+        dept:dept,
+        cls:cls,
+        students:[]
+      };
+    }
+
+    groups[key].students.push(s);
+  });
+
+  // ১৬. জামাতের তালিকা সাজানো
+  const ordered=Object.values(groups).sort((a,b)=>
+    (a.dept+' '+a.cls).localeCompare(
+      b.dept+' '+b.cls,'bn'
+    )
+  );
+
+  tableBox.innerHTML='';
+
+  // শিক্ষার্থী না থাকলে বার্তা দেখানো
+  if(!ordered.length){
+    tableBox.innerHTML=
+      '<div class="empty">এখনো কোনো শিক্ষার্থী ভর্তি তালিকায় নেই।</div>';
+  }
+
+  // ১৭. প্রতিটি জামাতের জন্য আলাদা টেবিল তৈরি
+  ordered.forEach(group=>{
+
+    const section=document.createElement('section');
+    section.className='class-section';
+
+    // জামাতের শিরোনাম
+    const heading=document.createElement('h2');
+    heading.textContent=
+      group.dept+' — '+group.cls+
+      ' ('+group.students.length+' জন)';
+
+    // টেবিল তৈরি
+    const table=document.createElement('table');
+
+    table.innerHTML=
+      '<thead><tr>'+
+      '<th>ক্রমিক</th>'+
+      '<th>রোল নম্বর</th>'+
+      '<th>শিক্ষার্থীর নাম</th>'+
+      '<th>পিতার নাম</th>'+
+      '<th>মোবাইল</th>'+
+      '</tr></thead>';
+
+    const tbody=document.createElement('tbody');
+
+    // ১৮. প্রতিটি জামাতের ক্রমিক নম্বর ১ থেকে শুরু
+    group.students.forEach((s,i)=>{
+
+      const tr=document.createElement('tr');
+
+      [
+        String(i+1),
+        s.roll_no||'—',
+        s.full_name||'—',
+        s.father_name||'—',
+        s.phone||'—'
+      ].forEach(v=>{
+
+        const td=document.createElement('td');
+        td.textContent=v;
+        tr.appendChild(td);
+
+      });
+
+      tbody.appendChild(tr);
+    });
+
+    table.appendChild(tbody);
+
+    section.append(heading,table);
+    tableBox.appendChild(section);
+
+  });
+
+  // ১৯. মোট শিক্ষার্থী ও জামাতের সংখ্যা দেখানো
+  statusBox.textContent=
+    'মোট শিক্ষার্থী: '+(students||[]).length+
+    ' জন | মোট জামাত: '+ordered.length+'টি';
+
+}
+</script>
+
+  <!-- ২০. পেজ চালু করা -->
+<script>
+start();
+</script>
+
+</body>
+</html>
+
+  
