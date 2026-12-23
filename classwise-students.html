@@ -391,8 +391,8 @@ async function loadClassTables(){
   // শিক্ষার্থী টেবিল থেকে প্রয়োজনীয় তথ্য আনা
   const {data:students,error} = await sb
     .from('students')
-    .select('roll_no,full_name,father_name,phone,class_name,department_id')
-    .order('roll_no',{ascending:true});
+    .select('roll_no,registration_no,full_name,father_name,mother_name,date_of_birth,birth_registration_no,phone,guardian_phone,address,class_name,department_id')
+.order('roll_no',{ascending:true});
 
   if(error){
     statusBox.textContent='তালিকা লোড হয়নি: '+error.message;
