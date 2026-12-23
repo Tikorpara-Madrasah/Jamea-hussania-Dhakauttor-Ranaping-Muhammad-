@@ -120,6 +120,99 @@ td:last-child,th:last-child{
 }
 
 /* ৩. A4 কাগজে প্রিন্টের ডিজাইন */
+
+ /* ২৩. অফিসিয়াল রেজিস্টারের A4 Landscape ডিজাইন */
+@page{
+  size:A4 landscape;
+  margin:10mm;
+}
+
+/* ২৪. প্রিন্ট পৃষ্ঠার আকর্ষণীয় ডিজাইন */
+@media print{
+
+  body{
+    background:#fff;
+    padding:0;
+    color:#222;
+    font-family:Arial,"Noto Sans Bengali",sans-serif;
+  }
+
+  .container{max-width:100%;}
+
+  .header{
+    background:#fff!important;
+    color:#174d36!important;
+    border:2px solid #176b45;
+    border-radius:0;
+    padding:12px;
+    margin-bottom:15px;
+  }
+
+  .header h1{
+    font-size:20px;
+    margin:0 0 5px;
+  }
+
+  .header p{font-size:12px;}
+
+  .header h2{
+    font-size:17px;
+    margin:10px 0 0;
+  }
+
+  .actions,#status{
+    display:none!important;
+  }
+
+  .class-section{
+    border:1px solid #176b45;
+    border-radius:5px;
+    padding:10px;
+    margin:12px 0;
+    break-inside:auto;
+  }
+
+  .class-section h2{
+    background:#eaf2ec!important;
+    color:#145b3b;
+    padding:8px;
+    font-size:15px;
+    border-bottom:2px solid #176b45;
+    break-after:avoid;
+    print-color-adjust:exact;
+    -webkit-print-color-adjust:exact;
+  }
+
+  table{
+    width:100%;
+    table-layout:fixed;
+    border-collapse:collapse;
+    font-size:9pt;
+  }
+
+  th,td{
+    border:1px solid #687c70;
+    padding:6px 4px;
+    overflow-wrap:anywhere;
+    text-align:left;
+  }
+
+  th{
+    background:#dcebe1!important;
+    color:#174d36!important;
+    print-color-adjust:exact;
+    -webkit-print-color-adjust:exact;
+  }
+
+  thead{display:table-header-group;}
+
+  tr{
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+}
+ 
+ /*
 @page{size:A4 portrait;margin:12mm}
 
 @media print{
@@ -169,7 +262,7 @@ td:last-child,th:last-child{
   -webkit-print-color-adjust:exact;
  }
 }
-
+*/
 /* ২১. মোবাইল স্ক্রিনে টেবিল সুন্দরভাবে দেখানোর ব্যবস্থা */
 table{
   table-layout:fixed;
