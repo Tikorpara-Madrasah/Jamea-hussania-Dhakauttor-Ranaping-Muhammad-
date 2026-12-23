@@ -183,33 +183,34 @@ td:last-child,th:last-child{
     -webkit-print-color-adjust:exact;
   }
 
-  table{
-    width:100%;
-    table-layout:fixed;
-    border-collapse:collapse;
-    font-size:9pt;
-  }
+  /* পূর্ণাঙ্গ শিক্ষার্থী রেজিস্টার */
+table{
+  width:100%;
+  table-layout:fixed;
+  border-collapse:collapse;
+}
+th,td{
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  padding:6px 4px;
+}
+@media screen and (max-width:600px){
+  body{padding:8px}
+  .class-section{overflow-x:auto}
+  table{min-width:1050px;font-size:11px}
+  th,td{padding:6px 4px}
+}
 
-  th,td{
-    border:1px solid #687c70;
-    padding:6px 4px;
-    overflow-wrap:anywhere;
-    text-align:left;
-  }
-
-  th{
-    background:#dcebe1!important;
-    color:#174d36!important;
-    print-color-adjust:exact;
-    -webkit-print-color-adjust:exact;
-  }
-
-  thead{display:table-header-group;}
-
-  tr{
-    break-inside:avoid;
-    page-break-inside:avoid;
-  }
+/* A4 Landscape প্রিন্ট */
+@page{
+  size:A4 landscape;
+  margin:8mm;
+}
+@media print{
+  table{width:100%;font-size:8pt;table-layout:fixed}
+  th,td{padding:4px 3px;border:1px solid #555}
+  thead{display:table-header-group}
+  tr{break-inside:avoid;page-break-inside:avoid}
 }
  
  /*
@@ -448,6 +449,7 @@ async function loadClassTables(){
 
   // শিক্ষার্থী না থাকলে বার্তা দেখানো
   if(!ordered.length){
+   
     tableBox.innerHTML=
       '<div class="empty">এখনো কোনো শিক্ষার্থী ভর্তি তালিকায় নেই।</div>';
   }
@@ -467,28 +469,19 @@ async function loadClassTables(){
     // টেবিল তৈরি
     const table=document.createElement('table');
 
-    table.innerHTML=
-      '<thead><tr>'+
-      '<th>ক্রমিক</th>'+
-      '<th>রোল নম্বর</th>'+
-      '<th>শিক্ষার্থীর নাম</th>'+
-      '<th>পিতার নাম</th>'+
-      '<th>মোবাইল</th>'+
-      '</tr></thead>';
+    [String(i+1),s.roll_no||'—',s.full_name||'—',s.father_name||'—',s.phone||'—']
 
+   
     const tbody=document.createElement('tbody');
 
     // ১৮. প্রতিটি জামাতের ক্রমিক নম্বর ১ থেকে শুরু
     group.students.forEach((s,i)=>{
 
-      const tr=document.createElement('tr');
-
-      [
-        String(i+1),
-        s.roll_no||'—',
-        s.full_name||'—',
-        s.father_name||'—',
-        s.phone||'—'
+      const tr=document.createElement('tr'); [
+       
+        [String(i+1),s.roll_no||'—',s.registration_no||'—',s.full_name||'—',s.father_name||'—',s.mother_name||'—',s.date_of_birth||'—',s.birth_registration_no||'—',s.phone||'—',s.guardian_phone||'—',s.address||'—']
+       
+       
       ].forEach(v=>{
 
         const td=document.createElement('td');
