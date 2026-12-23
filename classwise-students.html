@@ -468,21 +468,57 @@ async function loadClassTables(){
 
     // টেবিল তৈরি
     const table=document.createElement('table');
+const thead=document.createElement('thead');
+const headerRow=document.createElement('tr');
 
-    [String(i+1),s.roll_no||'—',s.full_name||'—',s.father_name||'—',s.phone||'—']
+[
+  'ক্রমিক',
+  'রোল নম্বর',
+  'স্থায়ী রেজিস্ট্রেশন',
+  'শিক্ষার্থীর নাম',
+  'পিতার নাম',
+  'মাতার নাম',
+  'জন্ম তারিখ',
+  'জন্ম নিবন্ধন / NID',
+  'শিক্ষার্থীর মোবাইল',
+  'অভিভাবকের মোবাইল',
+  'ঠিকানা'
+].forEach(label=>{
+  const th=document.createElement('th');
+  th.textContent=label;
+  headerRow.appendChild(th);
+});
 
+thead.appendChild(headerRow);
+table.appendChild(thead);
+    
    
     const tbody=document.createElement('tbody');
 
     // ১৮. প্রতিটি জামাতের ক্রমিক নম্বর ১ থেকে শুরু
     group.students.forEach((s,i)=>{
 
-      const tr=document.createElement('tr'); [
-       
-        [String(i+1),s.roll_no||'—',s.registration_no||'—',s.full_name||'—',s.father_name||'—',s.mother_name||'—',s.date_of_birth||'—',s.birth_registration_no||'—',s.phone||'—',s.guardian_phone||'—',s.address||'—']
-       
-       
-      ].forEach(v=>{
+      const tr=document.createElement('tr');
+
+[
+  String(i+1),
+  s.roll_no||'—',
+  s.registration_no||'—',
+  s.full_name||'—',
+  s.father_name||'—',
+  s.mother_name||'—',
+  s.date_of_birth||'—',
+  s.birth_registration_no||'—',
+  s.phone||'—',
+  s.guardian_phone||'—',
+  s.address||'—'
+].forEach(v=>{
+
+  const td=document.createElement('td');
+  td.textContent=v;
+  tr.appendChild(td);
+
+});
 
         const td=document.createElement('td');
         td.textContent=v;
