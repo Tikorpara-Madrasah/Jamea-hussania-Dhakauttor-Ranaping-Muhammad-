@@ -154,6 +154,14 @@ button:disabled{opacity:.5}
 <!-- ৬. শিক্ষার্থীর তথ্য সম্পাদনার ফরম -->
 <form id="profileForm">
 
+  <!-- শিক্ষার্থীর বর্তমান ছবি -->
+<img
+  id="studentPhoto"
+  class="photo"
+  src=""
+  alt="শিক্ষার্থীর ছবি"
+  style="display:none"
+>
 <div class="grid">
 
 <div>
@@ -237,13 +245,6 @@ button:disabled{opacity:.5}
   accept="image/jpeg,image/png,image/webp"
 >
 
-<label>নতুন ছবি নির্বাচন করুন</label>
-
-<input
-  id="newPhoto"
-  type="file"
-  accept="image/jpeg,image/png,image/webp"
->
 
 <p class="note">
   ছবি পরিবর্তন না করলে আগের ছবিই থাকবে।
