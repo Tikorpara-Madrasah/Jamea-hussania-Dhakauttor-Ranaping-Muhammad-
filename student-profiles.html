@@ -211,6 +211,8 @@ button:disabled{opacity:.5}
     <p>জামাত: <strong id="view_class_name"></strong></p>
     <p>পূর্ববর্তী শ্রেণি: <strong id="view_previous_class"></strong></p>
   </div>
+
+  
 </div>
 
 <!-- ঠিকানা -->
@@ -224,7 +226,7 @@ button:disabled{opacity:.5}
 </button>
 
 <!-- ৬. শিক্ষার্থীর তথ্য সম্পাদনার ফরম -->
-<form id="profileForm">
+<form id="profileForm" style="display:none">
 
   <!-- শিক্ষার্থীর বর্তমান ছবি -->
 <img
@@ -599,7 +601,19 @@ function closeProfile(){
 
 }
 
+  // সম্পাদনা বাটনে ক্লিক করলে ফরম খুলবে
+document.getElementById('editProfileButton')
+.addEventListener('click',function(){
+
+  document.getElementById('profileForm').style.display='block';
+
+  document.getElementById('profileForm')
+    .scrollIntoView({behavior:'smooth'});
+
+});
+
 // ১৬. শিক্ষার্থীর তথ্য সংরক্ষণ
+
 document.getElementById('profileForm')
 .addEventListener('submit',async function(e){
 
