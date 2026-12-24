@@ -1,1 +1,606 @@
 
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শিক্ষার্থী প্রোফাইল</title>
+
+<!-- ১. প্রয়োজনীয় লাইব্রেরি ও Supabase সংযোগ ফাইল -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<!-- ২. পেজের ডিজাইন -->
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:15px;
+  font-family:Arial,sans-serif;
+  background:#f3f7f4;
+  color:#18352a;
+}
+
+.container{
+  max-width:950px;
+  margin:auto;
+}
+
+h2{
+  text-align:center;
+  color:#176b43;
+}
+
+.box{
+  background:white;
+  padding:16px;
+  margin:14px 0;
+  border-radius:10px;
+  box-shadow:0 2px 8px #0001;
+}
+
+input,select,textarea{
+  width:100%;
+  padding:11px;
+  margin:6px 0 13px;
+  border:1px solid #bbb;
+  border-radius:6px;
+  font-size:15px;
+}
+
+label{
+  font-weight:bold;
+  font-size:14px;
+}
+
+button{
+  background:#176b43;
+  color:white;
+  border:0;
+  padding:11px 17px;
+  border-radius:6px;
+  font-size:15px;
+  cursor:pointer;
+  margin:4px;
+}
+
+button:disabled{opacity:.5}
+
+.result{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:#edf6ef;
+  color:#174b32;
+  border:1px solid #c9dfd0;
+  margin:5px 0;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.photo{
+  max-width:130px;
+  max-height:150px;
+  object-fit:cover;
+  border-radius:8px;
+  display:block;
+  margin:10px 0;
+}
+
+.note{
+  color:#666;
+  font-size:13px;
+}
+
+#message{
+  font-weight:bold;
+  margin:10px 0;
+}
+
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- ৩. পেজের শিরোনাম -->
+<h2>শিক্ষার্থী প্রোফাইল ও তথ্য সম্পাদনা</h2>
+
+<!-- ৪. শিক্ষার্থী অনুসন্ধান -->
+<div class="box">
+
+<label>শিক্ষার্থী খুঁজুন</label>
+
+<input
+  id="search"
+  type="search"
+  placeholder="নাম, রোল, রেজিস্ট্রেশন বা মোবাইল নম্বর লিখুন"
+>
+
+<div id="results"></div>
+
+<div id="message">
+  শিক্ষার্থীদের তথ্য লোড হচ্ছে…
+</div>
+
+</div>
+
+<!-- ৫. শিক্ষার্থীর বিস্তারিত প্রোফাইল -->
+<div class="box" id="profileBox" style="display:none">
+
+<h3>শিক্ষার্থীর বিস্তারিত তথ্য</h3>
+
+<label>রোল নম্বর</label>
+<input id="roll" readonly>
+
+<label>স্থায়ী রেজিস্ট্রেশন নম্বর</label>
+<input id="registration" readonly>
+
+<p class="note">
+  রোল নম্বর ও স্থায়ী রেজিস্ট্রেশন নম্বর পরিবর্তন করা যাবে না।
+</p>
+
+<!-- ৬. শিক্ষার্থীর তথ্য সম্পাদনার ফরম -->
+<form id="profileForm">
+
+<div class="grid">
+
+<div>
+<label>শিক্ষার্থীর নাম</label>
+<input id="full_name" required>
+</div>
+
+<div>
+<label>পিতার নাম</label>
+<input id="father_name">
+</div>
+
+<div>
+<label>মাতার নাম</label>
+<input id="mother_name">
+</div>
+
+<div>
+<label>জন্ম তারিখ</label>
+<input id="date_of_birth" type="date">
+</div>
+
+<div>
+<label>জন্ম নিবন্ধন / NID</label>
+<input id="birth_registration_no">
+</div>
+
+<div>
+<label>শিক্ষার্থীর মোবাইল</label>
+<input id="phone" type="tel">
+</div>
+
+<div>
+<label>বিভাগ</label>
+<select id="department_id"></select>
+</div>
+
+<div>
+<label>জামাত</label>
+<input id="class_name">
+</div>
+
+<div>
+<label>অভিভাবকের নাম</label>
+<input id="guardian_name">
+</div>
+
+<div>
+<label>সম্পর্ক</label>
+<input id="guardian_relation">
+</div>
+
+<div>
+<label>অভিভাবকের মোবাইল</label>
+<input id="guardian_phone" type="tel">
+</div>
+
+<div>
+<label>পূর্ববর্তী শ্রেণি</label>
+<input id="previous_class">
+</div>
+
+</div>
+
+<label>ঠিকানা</label>
+<textarea id="address" rows="3"></textarea>
+
+<label>লিঙ্গ</label>
+<select id="gender">
+<option value="">নির্বাচন করুন</option>
+<option value="male">ছেলে</option>
+<option value="female">মেয়ে</option>
+</select>
+
+<!-- ৭. শিক্ষার্থীর ছবি -->
+<hr>
+<h3>শিক্ষার্থীর ছবি</h3>
+
+<img
+  id="studentPhoto"
+  class="photo"
+  style="display:none"
+  alt="শিক্ষার্থীর ছবি"
+>
+
+<label>নতুন ছবি নির্বাচন করুন</label>
+
+<input
+  id="newPhoto"
+  type="file"
+  accept="image/jpeg,image/png,image/webp"
+>
+
+<p class="note">
+  ছবি পরিবর্তন না করলে আগের ছবিই থাকবে।
+</p>
+
+<!-- ৮. তথ্য সংরক্ষণ ও প্রোফাইল বন্ধ -->
+<button type="submit" id="saveButton">
+  তথ্য সংরক্ষণ করুন
+</button>
+
+<button type="button" onclick="closeProfile()">
+  বন্ধ করুন
+</button>
+
+</form>
+</div>
+</div>
+
+<script>
+
+// ৯. Supabase-এর সঙ্গে সংযোগ তৈরি
+const sb=window.supabase.createClient(
+  window.SUPABASE_URL,
+  window.SUPABASE_PUBLISHABLE_KEY
+);
+
+// ১০. পেজের প্রয়োজনীয় HTML অংশ নির্বাচন
+const message=document.getElementById('message');
+const results=document.getElementById('results');
+const profileBox=document.getElementById('profileBox');
+
+let students=[];
+let departments=[];
+let currentStudent=null;
+
+// ১১. অ্যাডমিন লগইন ও অনুমতি যাচাই
+async function start(){
+
+  try{
+
+    const {data:{user},error:authError}=
+      await sb.auth.getUser();
+
+    // লগইন না থাকলে ড্যাশবোর্ডে ফেরত পাঠাবে
+    if(authError || !user){
+      alert('প্রথমে অ্যাডমিন হিসেবে লগইন করুন।');
+      location.href='index.html';
+      return;
+    }
+
+    // অ্যাডমিনের ভূমিকা যাচাই
+    const {data:profile,error:profileError}=
+      await sb.from('profiles')
+        .select('role')
+        .eq('user_id',user.id)
+        .single();
+
+    // অনুমোদিত অ্যাডমিন না হলে প্রবেশ বন্ধ
+    if(
+      profileError ||
+      !profile ||
+      !['super_admin','muhtamim','nazem'].includes(profile.role)
+    ){
+      alert('এই পেজ দেখার অনুমতি নেই।');
+      location.href='index.html';
+      return;
+    }
+
+    // অনুমতি ঠিক থাকলে শিক্ষার্থীদের তথ্য লোড
+    await loadStudents();
+
+  }catch(error){
+    message.textContent='সমস্যা হয়েছে: '+error.message;
+  }
+}
+
+// ১২. শিক্ষার্থীদের তথ্য সংগ্রহ
+async function loadStudents(){
+
+  message.textContent='শিক্ষার্থীদের তথ্য লোড হচ্ছে…';
+
+  const {data:studentData,error}=await sb
+    .from('students')
+    .select('*')
+    .order('roll_no',{ascending:true});
+
+  if(error){
+    message.textContent='তথ্য লোড হয়নি: '+error.message;
+    return;
+  }
+
+  // বিভাগগুলোর নাম সংগ্রহ
+  const {data:deptData,error:deptError}=await sb
+    .from('departments')
+    .select('id,name');
+
+  if(deptError){
+    message.textContent='বিভাগ লোড হয়নি: '+deptError.message;
+    return;
+  }
+
+  students=studentData||[];
+  departments=deptData||[];
+
+  // বিভাগ নির্বাচনের তালিকা তৈরি
+  const select=document.getElementById('department_id');
+
+  select.innerHTML='';
+
+  const empty=document.createElement('option');
+  empty.value='';
+  empty.textContent='বিভাগ নির্বাচন করুন';
+  select.appendChild(empty);
+
+  departments.forEach(d=>{
+    const option=document.createElement('option');
+    option.value=d.id;
+    option.textContent=d.name;
+    select.appendChild(option);
+  });
+
+  message.textContent='মোট শিক্ষার্থী: '+students.length+' জন';
+}
+
+// ১৩. নাম, রোল, রেজিস্ট্রেশন ও মোবাইল দিয়ে অনুসন্ধান
+document.getElementById('search')
+.addEventListener('input',function(){
+
+  const q=this.value.trim().toLowerCase();
+
+  results.innerHTML='';
+
+  if(!q)return;
+
+  const found=students.filter(s=>
+    [
+      s.full_name,
+      s.roll_no,
+      s.registration_no,
+      s.phone
+    ].some(v=>
+      String(v||'').toLowerCase().includes(q)
+    )
+  );
+
+  if(!found.length){
+    results.textContent='কোনো শিক্ষার্থী পাওয়া যায়নি।';
+    return;
+  }
+
+  // পাওয়া শিক্ষার্থীদের তালিকা দেখানো
+  found.slice(0,50).forEach(s=>{
+
+    const btn=document.createElement('button');
+
+    btn.type='button';
+    btn.className='result';
+
+    btn.textContent=
+      s.full_name+
+      ' | রোল: '+(s.roll_no||'—')+
+      ' | মোবাইল: '+(s.phone||'—');
+
+    btn.addEventListener('click',()=>openProfile(s));
+
+    results.appendChild(btn);
+
+  });
+
+});
+
+// ১৪. নির্বাচিত শিক্ষার্থীর প্রোফাইল খোলা
+async function openProfile(s){
+
+  currentStudent=s;
+
+  document.getElementById('roll').value=s.roll_no||'';
+  document.getElementById('registration').value=
+    s.registration_no||'';
+
+  const fields=[
+    'full_name',
+    'father_name',
+    'mother_name',
+    'date_of_birth',
+    'birth_registration_no',
+    'phone',
+    'class_name',
+    'guardian_name',
+    'guardian_relation',
+    'guardian_phone',
+    'previous_class',
+    'address',
+    'gender'
+  ];
+
+  fields.forEach(id=>{
+    document.getElementById(id).value=s[id]||'';
+  });
+
+  document.getElementById('department_id').value=
+    s.department_id||'';
+
+  document.getElementById('newPhoto').value='';
+
+  // আগের ছবি প্রদর্শন
+  const photo=document.getElementById('studentPhoto');
+
+  photo.style.display='none';
+
+  if(s.photo_path){
+
+    const {data,error}=await sb.storage
+      .from('admission-files')
+      .createSignedUrl(s.photo_path,3600);
+
+    if(!error && data){
+      photo.src=data.signedUrl;
+      photo.style.display='block';
+    }
+  }
+
+  profileBox.style.display='block';
+
+  profileBox.scrollIntoView({behavior:'smooth'});
+}
+
+// ১৫. প্রোফাইল বন্ধ করা
+function closeProfile(){
+
+  profileBox.style.display='none';
+  currentStudent=null;
+
+}
+
+// ১৬. শিক্ষার্থীর তথ্য সংরক্ষণ
+document.getElementById('profileForm')
+.addEventListener('submit',async function(e){
+
+  e.preventDefault();
+
+  if(!currentStudent)return;
+
+  const button=document.getElementById('saveButton');
+
+  button.disabled=true;
+  button.textContent='সংরক্ষণ হচ্ছে…';
+
+  try{
+
+    // সম্পাদিত তথ্য সংগ্রহ
+    const values={
+
+      full_name:document.getElementById('full_name').value.trim(),
+      father_name:document.getElementById('father_name').value.trim(),
+      mother_name:document.getElementById('mother_name').value.trim(),
+
+      date_of_birth:
+        document.getElementById('date_of_birth').value||null,
+
+      birth_registration_no:
+        document.getElementById('birth_registration_no').value.trim(),
+
+      phone:document.getElementById('phone').value.trim(),
+
+      department_id:
+        document.getElementById('department_id').value||null,
+
+      class_name:document.getElementById('class_name').value.trim(),
+
+      guardian_name:
+        document.getElementById('guardian_name').value.trim(),
+
+      guardian_relation:
+        document.getElementById('guardian_relation').value.trim(),
+
+      guardian_phone:
+        document.getElementById('guardian_phone').value.trim(),
+
+      previous_class:
+        document.getElementById('previous_class').value.trim(),
+
+      address:document.getElementById('address').value.trim(),
+
+      gender:document.getElementById('gender').value||null
+
+    };
+
+    // ১৭. নতুন ছবি আপলোড
+    const file=document.getElementById('newPhoto').files[0];
+
+    if(file){
+
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+        alert('JPG, PNG অথবা WEBP ছবি নির্বাচন করুন।');
+        return;
+      }
+
+      const ext=file.name.split('.').pop().toLowerCase();
+
+      const path=
+        'student-photos/'+
+        currentStudent.id+'-'+Date.now()+'.'+ext;
+
+      const {error:uploadError}=await sb.storage
+        .from('admission-files')
+        .upload(path,file,{upsert:false});
+
+      if(uploadError){
+        alert('ছবি আপলোড হয়নি: '+uploadError.message);
+        return;
+      }
+
+      values.photo_path=path;
+
+    }
+
+    // ১৮. শিক্ষার্থীর তথ্য students টেবিলে আপডেট
+    const {error}=await sb
+      .from('students')
+      .update(values)
+      .eq('id',currentStudent.id);
+
+    if(error){
+      alert('তথ্য সংরক্ষণ হয়নি: '+error.message);
+      return;
+    }
+
+    alert('শিক্ষার্থীর তথ্য সফলভাবে সংরক্ষণ হয়েছে।');
+
+    // নতুন তথ্য আবার লোড
+    const savedId=currentStudent.id;
+
+    await loadStudents();
+
+    const updated=students.find(s=>s.id===savedId);
+
+    if(updated){
+      await openProfile(updated);
+    }
+
+  }catch(error){
+
+    alert('সমস্যা হয়েছে: '+error.message);
+
+  }finally{
+
+    button.disabled=false;
+    button.textContent='তথ্য সংরক্ষণ করুন';
+
+  }
+
+});
+
+// ১৯. পেজ চালু করা
+start();
+
+</script>
+</body>
+</html>
