@@ -416,13 +416,17 @@ document.getElementById('search')
 });
 
 // ১৪. নির্বাচিত শিক্ষার্থীর প্রোফাইল খোলা
+// ১৪. নির্বাচিত শিক্ষার্থীর প্রোফাইল খোলা
 async function openProfile(s){
 
   currentStudent=s;
 
+  // প্রোফাইল আগে খুলবে
+  profileBox.style.display='block';
+  profileBox.scrollIntoView({behavior:'smooth'});
+
   document.getElementById('roll').value=s.roll_no||'';
-  document.getElementById('registration').value=
-    s.registration_no||'';
+  document.getElementById('registration').value=s.registration_no||'';
 
   const fields=[
     'full_name',
@@ -441,48 +445,35 @@ async function openProfile(s){
   ];
 
   fields.forEach(id=>{
-    document.getElementById(id).value=s[id]||'';
+    const el=document.getElementById(id);
+    if(el) el.value=s[id]||'';
   });
 
-  document.getElementById('department_id').value=
-    s.department_id||'';
-
+  document.getElementById('department_id').value=s.department_id||'';
   document.getElementById('newPhoto').value='';
-
 
   // আগের ছবি প্রদর্শন
   const photo=document.getElementById('studentPhoto');
-
   photo.style.display='none';
   photo.removeAttribute('src');
 
   if(s.photo_path){
+    try{
+      const {data,error}=await sb.storage
+        .from('admission-files')
+        .createSignedUrl(s.photo_path,3600);
 
-    const {data,error}=await sb.storage
-      .from('admission-files')
-      .createSignedUrl(s.photo_path,3600);
+      if(error) throw error;
 
-    if(error){
-      console.error('ছবি লোডের সমস্যা:',error.message);
-    }else if(data && data.signedUrl){
-
-      photo.onload=()=>{
-        photo.style.display='block';
-      };
-
-      photo.onerror=()=>{
-        console.error('ছবি প্রদর্শন করা যাচ্ছে না।');
-        photo.style.display='none';
-      };
-
-      photo.src=data.signedUrl;
+      if(data && data.signedUrl){
+        photo.onload=()=>photo.style.display='block';
+        photo.onerror=()=>photo.style.display='none';
+        photo.src=data.signedUrl;
+      }
+    }catch(error){
+      console.error('ছবি লোডের সমস্যা:',error);
     }
   }
-
-  
-  profileBox.style.display='block';
-
-  profileBox.scrollIntoView({behavior:'smooth'});
 }
 
 // ১৫. প্রোফাইল বন্ধ করা
