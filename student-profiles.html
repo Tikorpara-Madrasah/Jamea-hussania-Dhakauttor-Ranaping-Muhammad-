@@ -449,10 +449,12 @@ async function openProfile(s){
 
   document.getElementById('newPhoto').value='';
 
+
   // আগের ছবি প্রদর্শন
   const photo=document.getElementById('studentPhoto');
 
   photo.style.display='none';
+  photo.removeAttribute('src');
 
   if(s.photo_path){
 
@@ -460,12 +462,24 @@ async function openProfile(s){
       .from('admission-files')
       .createSignedUrl(s.photo_path,3600);
 
-    if(!error && data){
+    if(error){
+      console.error('ছবি লোডের সমস্যা:',error.message);
+    }else if(data && data.signedUrl){
+
+      photo.onload=()=>{
+        photo.style.display='block';
+      };
+
+      photo.onerror=()=>{
+        console.error('ছবি প্রদর্শন করা যাচ্ছে না।');
+        photo.style.display='none';
+      };
+
       photo.src=data.signedUrl;
-      photo.style.display='block';
     }
   }
 
+  
   profileBox.style.display='block';
 
   profileBox.scrollIntoView({behavior:'smooth'});
