@@ -83,7 +83,7 @@ button:disabled{opacity:.5}
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
 }
-
+/*
 .photo{
   width:130px;
   height:150px;
@@ -94,7 +94,20 @@ button:disabled{opacity:.5}
   margin:10px auto;
   background:#f1f1f1;
 }
+*/
 
+  /* শিক্ষার্থীর ছবি গোলাকার করা */
+.photo{
+  width:130px;
+  height:130px;
+  object-fit:cover;
+  border:3px solid #198754;
+  border-radius:50%;
+  display:block;
+  margin:10px auto;
+  background:#f1f1f1;
+}
+  
 .note{
   color:#666;
   font-size:13px;
