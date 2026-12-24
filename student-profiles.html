@@ -160,9 +160,68 @@ button:disabled{opacity:.5}
 <label>স্থায়ী রেজিস্ট্রেশন নম্বর</label>
 <input id="registration" readonly>
 
+  
+
 <p class="note">
   রোল নম্বর ও স্থায়ী রেজিস্ট্রেশন নম্বর পরিবর্তন করা যাবে না।
 </p>
+
+  <!-- প্রোফাইলের পরিচিতি -->
+<div class="profile-header">
+
+  <img id="profileViewPhoto" class="photo"
+       src="" alt="শিক্ষার্থীর ছবি">
+
+  <h2 id="view_full_name">শিক্ষার্থীর নাম</h2>
+
+  <p>রোল: <strong id="view_roll"></strong></p>
+
+  <p>রেজিস্ট্রেশন: <strong id="view_registration"></strong></p>
+
+</div>
+
+<!-- ব্যক্তিগত তথ্য -->
+<div class="profile-section">
+  <h3>ব্যক্তিগত তথ্য</h3>
+  <div class="profile-grid">
+    <p>পিতার নাম: <strong id="view_father_name"></strong></p>
+    <p>মাতার নাম: <strong id="view_mother_name"></strong></p>
+    <p>জন্ম তারিখ: <strong id="view_date_of_birth"></strong></p>
+    <p>জন্ম নিবন্ধন: <strong id="view_birth_registration_no"></strong></p>
+    <p>লিঙ্গ: <strong id="view_gender"></strong></p>
+    <p>মোবাইল: <strong id="view_phone"></strong></p>
+  </div>
+</div>
+
+<!-- অভিভাবকের তথ্য -->
+<div class="profile-section">
+  <h3>অভিভাবকের তথ্য</h3>
+  <div class="profile-grid">
+    <p>নাম: <strong id="view_guardian_name"></strong></p>
+    <p>সম্পর্ক: <strong id="view_guardian_relation"></strong></p>
+    <p>মোবাইল: <strong id="view_guardian_phone"></strong></p>
+  </div>
+</div>
+
+<!-- ভর্তি সংক্রান্ত তথ্য -->
+<div class="profile-section">
+  <h3>ভর্তি সংক্রান্ত তথ্য</h3>
+  <div class="profile-grid">
+    <p>বিভাগ: <strong id="view_department"></strong></p>
+    <p>জামাত: <strong id="view_class_name"></strong></p>
+    <p>পূর্ববর্তী শ্রেণি: <strong id="view_previous_class"></strong></p>
+  </div>
+</div>
+
+<!-- ঠিকানা -->
+<div class="profile-section">
+  <h3>ঠিকানা</h3>
+  <p id="view_address"></p>
+</div>
+
+<button type="button" id="editProfileButton">
+  তথ্য সম্পাদনা করুন
+</button>
 
 <!-- ৬. শিক্ষার্থীর তথ্য সম্পাদনার ফরম -->
 <form id="profileForm">
@@ -466,6 +525,41 @@ async function openProfile(s){
   document.getElementById('department_id').value=s.department_id||'';
   document.getElementById('newPhoto').value='';
 
+//-------
+    // প্রোফাইলে তথ্য প্রদর্শন
+  const viewFields=[
+    'full_name',
+    'father_name',
+    'mother_name',
+    'date_of_birth',
+    'birth_registration_no',
+    'phone',
+    'class_name',
+    'guardian_name',
+    'guardian_relation',
+    'guardian_phone',
+    'previous_class',
+    'address'
+  ];
+
+  viewFields.forEach(id=>{
+    const el=document.getElementById('view_'+id);
+    if(el) el.textContent=s[id]||'—';
+  });
+
+  document.getElementById('view_roll').textContent=s.roll_no||'—';
+  document.getElementById('view_registration').textContent=s.registration_no||'—';
+
+  document.getElementById('view_gender').textContent=
+    s.gender==='male'?'ছেলে':s.gender==='female'?'মেয়ে':'—';
+
+  const dept=departments.find(d=>d.id===s.department_id);
+  document.getElementById('view_department').textContent=
+    dept?dept.name:'—';
+
+  document.getElementById('profileViewPhoto').src='';
+  //------
+  
   // আগের ছবি প্রদর্শন
   const photo=document.getElementById('studentPhoto');
   photo.style.display='none';
@@ -480,10 +574,17 @@ async function openProfile(s){
       if(error) throw error;
 
       if(data && data.signedUrl){
-        photo.onload=()=>photo.style.display='block';
-        photo.onerror=()=>photo.style.display='none';
-        photo.src=data.signedUrl;
-      }
+
+  photo.onload=()=>photo.style.display='block';
+  photo.onerror=()=>photo.style.display='none';
+  photo.src=data.signedUrl;
+
+  // প্রোফাইলের উপরের ছবিও দেখাবে
+  const viewPhoto=document.getElementById('profileViewPhoto');
+  viewPhoto.onload=()=>viewPhoto.style.display='block';
+  viewPhoto.onerror=()=>viewPhoto.style.display='none';
+  viewPhoto.src=data.signedUrl;
+}
     }catch(error){
       console.error('ছবি লোডের সমস্যা:',error);
     }
