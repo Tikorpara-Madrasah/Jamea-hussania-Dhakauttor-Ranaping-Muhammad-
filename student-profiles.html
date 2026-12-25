@@ -897,6 +897,9 @@ async function loadStudents(){
     .select('*')
     .order('roll_no',{ascending:true});
 
+  console.log('Student data:',studentData);
+console.log('Student error:',error);
+
   if(error){
     message.textContent='তথ্য লোড হয়নি: '+error.message;
     return;
