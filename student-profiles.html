@@ -769,6 +769,15 @@ const badge = document.getElementById('categoryBadge');
 
 badge.className = 'category-badge category-' + category;
 badge.textContent = info[0] + ' ' + info[1];
+
+  badge.className = 'category-badge category-' + category;
+badge.textContent = info[0] + ' ' + info[1];
+
+// ছবিতে ক্যাটাগরি অনুযায়ী ফ্রেম প্রয়োগ
+const profilePhoto = document.getElementById('profileViewPhoto');
+
+profilePhoto.className = 'photo category-' + category;
+  
   
 
   // প্রোফাইল আগে খুলবে
