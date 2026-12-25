@@ -716,8 +716,11 @@ document.getElementById('profileForm')
     const updated=students.find(s=>s.id===savedId);
 
     if(updated){
-      await openProfile(updated);
-    }
+  await openProfile(updated);
+
+  // সম্পাদনার ফরম বন্ধ
+  document.getElementById('profileForm').style.display='none';
+}
 
   }catch(error){
 
