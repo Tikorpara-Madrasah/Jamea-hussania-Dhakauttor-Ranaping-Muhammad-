@@ -916,7 +916,29 @@ document.getElementById('saveCategoryButton')
   }
 
   currentStudent.student_category=category;
+// ক্যাটাগরি পরিবর্তনের সঙ্গে ব্যাজ ও ছবির ফ্রেম আপডেট
+const categoryInfo = {
+  very_good:['💎','খুব ভালো'],
+  good:['🛡️','ভালো'],
+  average:['📊','মোটামুটি'],
+  accused:['⚠️','অভিযুক্ত'],
+  expelled:['🔒','বহিষ্কৃত'],
+  mumtaz:['⭐','মুমতাজ'],
+  jayid_jiddan:['⭐','জায়্যিদ জিদ্দান'],
+  jiddan:['📖','জিদ্দান'],
+  maqbul:['🔴','মকবুল'],
+  rasib:['✖️','রাসিব']
+};
 
+const info = categoryInfo[category];
+const badge = document.getElementById('categoryBadge');
+
+badge.className = 'category-badge category-' + category;
+badge.textContent = info[0] + ' ' + info[1];
+
+const profilePhoto = document.getElementById('profileViewPhoto');
+profilePhoto.className = 'photo category-' + category;
+  
   alert('শিক্ষার্থীর ক্যাটাগরি সংরক্ষণ হয়েছে।');
 
 });
