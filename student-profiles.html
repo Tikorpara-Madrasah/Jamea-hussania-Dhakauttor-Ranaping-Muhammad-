@@ -775,6 +775,31 @@ document.getElementById('editProfileButton')
 
 });
 
+  // শিক্ষার্থীর ক্যাটাগরি সংরক্ষণ
+document.getElementById('saveCategoryButton')
+.addEventListener('click', async function(){
+
+  if(!currentStudent) return;
+
+  const category =
+    document.getElementById('student_category').value;
+
+  const {error} = await sb
+    .from('students')
+    .update({student_category:category})
+    .eq('id',currentStudent.id);
+
+  if(error){
+    alert('ক্যাটাগরি সংরক্ষণ হয়নি: '+error.message);
+    return;
+  }
+
+  currentStudent.student_category=category;
+
+  alert('শিক্ষার্থীর ক্যাটাগরি সংরক্ষণ হয়েছে।');
+
+});
+
 // ১৬. শিক্ষার্থীর তথ্য সংরক্ষণ
 
 document.getElementById('profileForm')
