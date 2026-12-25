@@ -655,6 +655,9 @@ document.getElementById('search')
 async function openProfile(s){
 
   currentStudent=s;
+  // শিক্ষার্থীর বর্তমান ক্যাটাগরি দেখানো
+document.getElementById('student_category').value =
+  s.student_category || 'very_good';
 
   // প্রোফাইল আগে খুলবে
   profileBox.style.display='block';
