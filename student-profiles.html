@@ -902,6 +902,7 @@ async function loadStudents(){
     return;
   }
 
+  message.textContent='শিক্ষার্থীদের তথ্য পাওয়া গেছে। বিভাগ লোড হচ্ছে…';
   // বিভাগগুলোর নাম সংগ্রহ
   const {data:deptData,error:deptError}=await sb
     .from('departments')
