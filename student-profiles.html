@@ -1041,51 +1041,12 @@ document.getElementById('editProfileButton')
 });
 
   // শিক্ষার্থীর ক্যাটাগরি সংরক্ষণ
-document.getElementById('saveCategoryButton')
-.addEventListener('click', async function(){
-
-  if(!currentStudent) return;
-
-  const category =
-    document.getElementById('student_category').value;
-
-  const {error} = await sb
-    .from('students')
-    .update({student_category:category})
-    .eq('id',currentStudent.id);
-
-  if(error){
-    alert('ক্যাটাগরি সংরক্ষণ হয়নি: '+error.message);
-    return;
-  }
-
-  currentStudent.student_category=category;
-// ক্যাটাগরি পরিবর্তনের সঙ্গে ব্যাজ ও ছবির ফ্রেম আপডেট
-const categoryInfo = {
-  very_good:['💎','খুব ভালো'],
-  good:['🛡️','ভালো'],
-  average:['📊','মোটামুটি'],
-  accused:['⚠️','অভিযুক্ত'],
-  expelled:['🔒','বহিষ্কৃত'],
-  mumtaz:['⭐','মুমতাজ'],
-  jayid_jiddan:['⭐','জায়্যিদ জিদ্দান'],
-  jiddan:['📖','জিদ্দান'],
-  maqbul:['🔴','মকবুল'],
-  rasib:['✖️','রাসিব']
-};
-
-const info = categoryInfo[category];
-const badge = document.getElementById('categoryBadge');
-
-badge.className = 'category-badge category-' + category;
-badge.textContent = info[0] + ' ' + info[1];
-
 const profilePhoto = document.getElementById('profileViewPhoto');
-profilePhoto.className = 'photo category-' + category;
-  
-  alert('শিক্ষার্থীর ক্যাটাগরি সংরক্ষণ হয়েছে।');
+const photoMedal = document.getElementById('photoMedal');
 
-});
+profilePhoto.className = 'photo category-' + category;
+
+photoMedal.className = 'photo-medal category-' + category;
 
 // ১৬. শিক্ষার্থীর তথ্য সংরক্ষণ
 
