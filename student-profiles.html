@@ -94,10 +94,7 @@ button:disabled{opacity:.5}
   margin:10px auto;
   background:#f1f1f1;
 }
-*/
-
-  /* শিক্ষার্থীর ছবি গোলাকার করা */
-.photo{
+  .photo{
   width:130px;
   height:130px;
   object-fit:cover;
@@ -106,6 +103,43 @@ button:disabled{opacity:.5}
   display:block;
   margin:10px auto;
   background:#f1f1f1;
+}
+*/
+
+  /* শিক্ষার্থীর ছবি গোলাকার করা */
+
+  .photo{
+  width:130px;
+  height:130px;
+  object-fit:cover;
+  border-radius:50%;
+  display:block;
+  margin:14px auto;
+  padding:5px;
+  background:linear-gradient(
+    135deg,
+    #00c6ff,
+    #00e676,
+    #8e44ad,
+    #00c6ff
+  );
+  background-size:300% 300%;
+  animation:waterWave 4s ease infinite;
+  box-shadow:
+    0 0 10px rgba(0,198,255,.5),
+    0 0 20px rgba(0,230,118,.3);
+}
+
+@keyframes waterWave{
+  0%{
+    background-position:0% 50%;
+  }
+  50%{
+    background-position:100% 50%;
+  }
+  100%{
+    background-position:0% 50%;
+  }
 }
   
 .note{
