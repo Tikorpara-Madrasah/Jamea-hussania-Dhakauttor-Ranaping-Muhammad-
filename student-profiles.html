@@ -480,6 +480,105 @@ button:disabled{opacity:.5}
     animation:none;
   }
 }
+/* =================================
+   ১০ ক্যাটাগরির অ্যানিমেটেড রিং
+================================= */
+
+/* ১. খুব ভালো — Emerald Diamond */
+.photo-medal.category-very_good .medal-ring{
+  background:conic-gradient(
+    #087b42,#d4af37,#7dffb2,#fff0a0,#087b42
+  );
+  animation:ringRotate 5s linear infinite,
+            ringGlow 2s ease-in-out infinite;
+}
+
+/* ২. মুমতাজ — Royal Gold Star */
+.photo-medal.category-mumtaz .medal-ring{
+  background:conic-gradient(
+    #fff0a0,#d4af37,#fff,#a87910,#fff0a0
+  );
+  animation:ringRotate 3s linear infinite,
+            ringGlow 1.5s ease-in-out infinite;
+}
+
+/* ৩. ভালো — Blue Shield */
+.photo-medal.category-good .medal-ring{
+  background:conic-gradient(
+    #1676d2,#d9f0ff,#397de8,#fff,#1676d2
+  );
+  animation:ringRotate 6s linear infinite,
+            ringGlow 2.5s ease-in-out infinite;
+}
+
+/* ৪. মোটামুটি — Green Pulse */
+.photo-medal.category-average .medal-ring{
+  background:conic-gradient(
+    #4b9d35,#c7f5a5,#fff,#4b9d35
+  );
+  animation:ringRotate 8s linear infinite,
+            ringGlow 3s ease-in-out infinite;
+}
+
+/* ৫. অভিযুক্ত — Red Warning */
+.photo-medal.category-accused .medal-ring{
+  background:conic-gradient(
+    #b00000,#ff7777,#fff,#b00000
+  );
+  animation:ringRotate 7s linear infinite,
+            ringGlow 2s ease-in-out infinite;
+}
+
+/* ৬. বহিষ্কৃত — Silver Lock */
+.photo-medal.category-expelled .medal-ring{
+  background:conic-gradient(
+    #777,#ddd,#888,#fff,#777
+  );
+  animation:ringRotate 10s linear infinite;
+}
+
+/* ৭. জায়্যিদ জিদ্দান — Blue Orbit */
+.photo-medal.category-jayid_jiddan .medal-ring{
+  background:conic-gradient(
+    #1459c5,#8bc8ff,#fff,#1459c5
+  );
+  animation:ringRotate 5s linear infinite,
+            ringGlow 2s ease-in-out infinite;
+}
+
+/* ৮. জিদ্দান — Green Knowledge */
+.photo-medal.category-jiddan .medal-ring{
+  background:conic-gradient(
+    #16864b,#a5efba,#fff,#16864b
+  );
+  animation:ringRotate 7s linear infinite,
+            ringGlow 2.5s ease-in-out infinite;
+}
+
+/* ৯. মকবুল — Rose Silver */
+.photo-medal.category-maqbul .medal-ring{
+  background:conic-gradient(
+    #d88989,#ffe0e0,#fff,#d88989
+  );
+  animation:ringRotate 9s linear infinite,
+            ringGlow 3s ease-in-out infinite;
+}
+
+/* ১০. রাসিব — Grey Cross */
+.photo-medal.category-rasib .medal-ring{
+  background:conic-gradient(
+    #666,#ccc,#888,#fff,#666
+  );
+  animation:ringRotate 11s linear infinite;
+}
+
+/* অ্যানিমেশন বন্ধ রাখার সুবিধা */
+@media(prefers-reduced-motion:reduce){
+  .photo-medal .medal-ring{
+    animation:none !important;
+  }
+}
+  
 </style>
 </head>
 
