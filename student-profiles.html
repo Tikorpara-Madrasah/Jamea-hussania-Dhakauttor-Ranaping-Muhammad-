@@ -893,12 +893,30 @@ async function loadStudents(){
 
   message.textContent='শিক্ষার্থীদের তথ্য লোড হচ্ছে…';
 
-  const {data:studentData,error}=await sb
-    .from('students')
-    .select('*')
-    .order('roll_no',{ascending:true});
+  let studentData=null;
+let error=null;
 
-  console.log('Student data:',studentData);
+try{
+  const result=await Promise.race([
+    sb.from('students')
+      .select('*')
+      .order('roll_no',{ascending:true}),
+    new Promise((_,reject)=>
+      setTimeout(()=>reject(
+        new Error('Supabase থেকে উত্তর আসতে ১৫ সেকেন্ডের বেশি সময় লাগছে।')
+      ),15000)
+    )
+  ]);
+
+  studentData=result.data;
+  error=result.error;
+
+}catch(e){
+  message.textContent='শিক্ষার্থী তথ্য লোডে সমস্যা: '+e.message;
+  return;
+}
+
+console.log('Student data:',studentData);
 console.log('Student error:',error);
 
   if(error){
