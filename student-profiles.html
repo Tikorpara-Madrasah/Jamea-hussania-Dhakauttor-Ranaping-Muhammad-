@@ -420,7 +420,66 @@ button:disabled{opacity:.5}
   color:#69521d;
   box-shadow:0 4px 12px rgba(0,0,0,.15);
 }
-  
+
+  /* অ্যানিমেটেড মেডেল রিং */
+
+.photo-medal{
+  width:190px;
+  height:190px;
+  position:relative;
+  margin:22px auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.medal-ring{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:6px solid transparent;
+  background:
+    conic-gradient(
+      #d4af37,
+      #fff4bd,
+      #a88b43,
+      #ffffff,
+      #d4af37
+    ) border-box;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) padding-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  animation:ringRotate 8s linear infinite,
+            ringGlow 3s ease-in-out infinite;
+}
+
+.photo-medal .photo{
+  position:absolute;
+  width:145px;
+  height:145px;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  margin:0;
+  z-index:2;
+}
+
+@keyframes ringRotate{
+  to{transform:rotate(360deg)}
+}
+
+@keyframes ringGlow{
+  0%,100%{filter:brightness(1)}
+  50%{filter:brightness(1.5)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .medal-ring{
+    animation:none;
+  }
+}
 </style>
 </head>
 
