@@ -917,9 +917,11 @@ badge.textContent = info[0] + ' ' + info[1];
 
 // ছবিতে ক্যাটাগরি অনুযায়ী ফ্রেম প্রয়োগ
 const profilePhoto = document.getElementById('profileViewPhoto');
+const photoMedal = document.getElementById('photoMedal');
 
 profilePhoto.className = 'photo category-' + category;
-  
+
+photoMedal.className = 'photo-medal category-' + category;
   
 
   // প্রোফাইল আগে খুলবে
