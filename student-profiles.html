@@ -1287,6 +1287,75 @@ document.getElementById('profileForm')
 
 });
 
+  // শিক্ষার্থীর ক্যাটাগরি সংরক্ষণ
+document.getElementById('saveCategoryButton')
+.addEventListener('click', async function(){
+
+  if(!currentStudent){
+    alert('আগে একজন শিক্ষার্থী নির্বাচন করুন।');
+    return;
+  }
+
+  const button=this;
+  const category=document.getElementById('student_category').value;
+
+  button.disabled=true;
+  button.textContent='সংরক্ষণ হচ্ছে…';
+
+  try{
+
+    const {error}=await sb
+      .from('students')
+      .update({student_category:category})
+      .eq('id',currentStudent.id);
+
+    if(error) throw error;
+
+    currentStudent.student_category=category;
+
+    students=students.map(s=>
+      s.id===currentStudent.id
+        ? {...s,student_category:category}
+        : s
+    );
+
+    const categoryInfo={
+      very_good:['💎','খুব ভালো'],
+      good:['🛡️','ভালো'],
+      average:['📊','মোটামুটি'],
+      accused:['⚠️','অভিযুক্ত'],
+      expelled:['🔒','বহিষ্কৃত'],
+      mumtaz:['⭐','মুমতাজ'],
+      jayid_jiddan:['⭐','জায়্যিদ জিদ্দান'],
+      jiddan:['📖','জিদ্দান'],
+      maqbul:['🔴','মকবুল'],
+      rasib:['✖️','রাসিব']
+    };
+
+    const info=categoryInfo[category];
+
+    const badge=document.getElementById('categoryBadge');
+    badge.className='category-badge category-'+category;
+    badge.textContent=info[0]+' '+info[1];
+
+    document.getElementById('profileViewPhoto').className=
+      'photo category-'+category;
+
+    document.getElementById('photoMedal').className=
+      'photo-medal category-'+category;
+
+    alert('ক্যাটাগরি সফলভাবে সংরক্ষণ হয়েছে।');
+
+  }catch(error){
+    alert('ক্যাটাগরি সংরক্ষণ হয়নি: '+error.message);
+
+  }finally{
+    button.disabled=false;
+    button.textContent='ক্যাটাগরি সংরক্ষণ করুন';
+  }
+
+});
+
 // ১৯. পেজ চালু করা
 start();
 
