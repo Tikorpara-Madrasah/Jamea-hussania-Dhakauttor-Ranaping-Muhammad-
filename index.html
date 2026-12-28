@@ -1,114 +1,1008 @@
-<!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="জামেয়া হুসাইনিয়া — প্রাতিষ্ঠানিক ওয়েবসাইট"><title>জামেয়া হুসাইনিয়া</title>
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075b42">
+<title>জামেয়া হুসাইনিয়া ঢাকাউত্তর রাণাপিং</title>
+
+<!-- Supabase configuration -->
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--g:#075b43;--d:#063d30;--gold:#c7a653;--cream:#f7f5ee;--ink:#18352d;--muted:#687c75;--line:#e3e9e4}*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;color:var(--ink);line-height:1.6}a{color:inherit;text-decoration:none}.top{background:var(--d);color:#e8f2ed;padding:8px 5%;font-size:13px}.nav{padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:white;z-index:4}.brand{font-weight:800;color:var(--d)}.brand small{display:block;font-weight:400;color:var(--muted)}nav{display:flex;gap:16px;font-size:14px}.lang,button,.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--g);color:white;font-weight:700;cursor:pointer}.lang{background:white;color:var(--g);border:1px solid var(--line)}.hero{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);min-height:420px}.hero-copy{padding:55px 9%;align-self:center}.hero h1{color:var(--d);font-size:clamp(30px,4vw,48px);line-height:1.2}.hero p{color:var(--muted)}.hero img{width:100%;height:100%;max-height:500px;object-fit:cover}.section{padding:48px 6%}.center{text-align:center}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1100px;margin:24px auto}.tile,.panel{border:1px solid var(--line);border-radius:12px;padding:18px;background:white}.muted{color:var(--muted)}.pale{background:#f7faf8}.notice{max-width:900px;margin:auto}.notice article{padding:12px;border-bottom:1px solid var(--line)}.portal{background:var(--d);color:white;text-align:center;padding:42px 6%}.portal p{color:#d5e5dd}.form{max-width:650px;margin:20px auto;display:grid;gap:10px;text-align:left}.form input,.form select,.form textarea{width:100%;padding:12px;border:1px solid #ccd8d1;border-radius:8px;font:inherit}.form label{display:grid;gap:5px;font-weight:650}.form small{font-weight:400;color:var(--muted)}.form button:disabled{opacity:.6;cursor:wait}.required{color:#a12b22}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.hidden{display:none!important}.status{padding:10px;border-radius:8px;background:#edf7f0;color:#145b3b;margin:10px 0}.error{background:#fff0ef;color:#9b2820}.admin{max-width:1000px;margin:20px auto;padding:18px;background:white;border-radius:12px;color:var(--ink)}.admin table{width:100%;border-collapse:collapse;font-size:14px}.admin td,.admin th{padding:9px;border-bottom:1px solid var(--line);text-align:left}.footer{background:#042d23;color:#d4e2dc;padding:28px 6%}@media(max-width:750px){nav{display:none}.hero{grid-template-columns:1fr}.hero img{max-height:280px}.grid{grid-template-columns:repeat(2,1fr)}}
-</style></head><body>
-<div class="top">আসসালামু আলাইকুম | জামেয়া হুসাইনিয়ার অফিসিয়াল ওয়েবসাইট — ঢাকাউত্তর, রাণাপিং, মোহাম্মদপুর, টিকরপাড়া</div>
-<header class="nav"><a class="brand" href="#home">✦ জামেয়া হুসাইনিয়া<small>جامعة الحسينية</small></a><nav><a href="#about">পরিচিতি</a><a href="#departments">বিভাগ</a><a href="#admission">ভর্তি</a><a href="#notices">নোটিশ</a><a href="#portal">অ্যাডমিন</a></nav><button class="lang" id="lang">বাংলা / EN / عربي</button></header>
-<main id="home"><section class="hero"><div class="hero-copy"><div style="color:#9b7a2f;font-weight:800">আদর্শ শিক্ষা • নৈতিক গঠন • দ্বীনি খেদমত</div><h1>ইলম, আমল ও আখলাকের সমন্বয়ে আলোকিত প্রজন্ম গড়ার প্রত্যয়</h1><p>জামেয়া হুসাইনিয়া — দ্বীনি শিক্ষা, শৃঙ্খলা, আদব-আখলাক ও যোগ্য মানুষ গঠনে নিবেদিত একটি শিক্ষাপ্রতিষ্ঠান।</p><a class="btn" href="#admission">ভর্তি আবেদন</a></div><img src="assets/madrasa-building.jpg" alt="জামেয়া হুসাইনিয়ার ভবন"></section>
-<section class="section" id="about"><div class="center"><h2>মাদরাসা পরিচিতি</h2><p class="muted">ঢাকাউত্তর রাণাপিং মোহাম্মদপুর টিকরপাড়া</p></div><p class="center">দ্বীনি শিক্ষা ও নৈতিক চরিত্র গঠনের লক্ষ্যে জামেয়া হুসাইনিয়ার শিক্ষা কার্যক্রম পরিচালিত হয়।</p></section>
-<section class="section pale" id="departments"><div class="center"><h2>আমাদের শিক্ষা বিভাগসমূহ</h2><p class="muted">Supabase ডেটাবেজ থেকে বিভাগসমূহ দেখানো হচ্ছে</p></div><div class="grid" id="departmentList"><div class="tile">বিভাগ লোড হচ্ছে…</div></div></section>
-<section class="section" id="admission"><div class="center"><h2>অনলাইন ভর্তি আবেদন</h2><p class="muted">ফর্ম জমা দিলে মাদরাসা অফিস আবেদনটি পর্যালোচনা করবে।</p></div><form id="admissionForm" class="form" enctype="multipart/form-data">
-<label>১. শিক্ষার্থীর নাম <span class="required">*</span><input name="applicant_name" required maxlength="120" autocomplete="name"></label>
-<label>২. পিতার নাম <span class="required">*</span><input name="father_name" required maxlength="120"></label>
-<label>৩. মাতার নাম <span class="required">*</span><input name="mother_name" required maxlength="120"></label>
-<label>৪. জন্মতারিখ <span class="required">*</span><input name="date_of_birth" type="date" required></label>
-<label>৫. জাতীয় পরিচয়পত্র / জন্ম নিবন্ধন নম্বর<input name="birth_registration_no" maxlength="40"></label>
-<label>৬. শিক্ষার্থীর মোবাইল নম্বর <small>না থাকলে খালি রাখুন</small><input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
-<label>৭. বিভাগ <span class="required">*</span>
-<select name="department_id" id="admissionDepartment" required>
-<option value="">বিভাগ নির্বাচন করুন</option>
-</select>
-</label>
- <label>৮. পূর্বের জামাত<input name="previous_class" maxlength="80"></label>
-<label>৯. পূর্বের জামাতের ফলাফল (PDF/JPG)<input name="previous_result" type="file" accept="application/pdf,image/jpeg"><small>ঐচ্ছিক; সর্বোচ্চ ১০ MB।</small></label>
+/* ==============================
+   সাধারণ ডিজাইন
+============================== */
+:root{
+  --green:#075b42;
+  --dark:#06452f;
+  --gold:#d5a52b;
+  --light:#f3f8f4;
+  --white:#fff;
+  --text:#26352d;
+  --muted:#68776e;
+  --border:#dce8df;
+  --red:#c62828;
+}
 
-<label>১০. যে জামাতে ভর্তি হতে ইচ্ছুক <span class="required">*</span>
-<select name="desired_class" id="admissionClass" required>
-<option value="">প্রথমে বিভাগ নির্বাচন করুন</option>
-</select>
-</label>
+*{
+  box-sizing:border-box;
+}
 
- <label>১১. অভিভাবকের নাম <span class="required">*</span><input name="guardian_name" required maxlength="120"></label>
-<label>১২. শিক্ষার্থীর সঙ্গে সম্পর্ক <span class="required">*</span><select name="guardian_relation" required><option value="">সম্পর্ক নির্বাচন করুন</option><option value="পিতা">পিতা</option><option value="মাতা">মাতা</option><option value="ভাই">ভাই</option><option value="চাচা/মামা">চাচা/মামা</option><option value="অন্যান্য">অন্যান্য</option></select></label>
-<label>১৩. অভিভাবকের মোবাইল নম্বর <span class="required">*</span><input name="guardian_phone" type="tel" required maxlength="30" autocomplete="tel"></label>
-<label>১৪. পূর্ণ ঠিকানা <span class="required">*</span><textarea name="address" rows="3" required maxlength="500"></textarea></label>
-<label>১৫. শিক্ষার্থীর ছবি (JPG/JPEG) <span class="required">*</span><input name="student_photo" type="file" accept="image/jpeg" required><small>শুধু JPG/JPEG; সর্বোচ্চ ১০ MB।</small></label>
-<button type="submit" id="admissionSubmit">আবেদন জমা দিন</button><div id="admissionMessage" aria-live="polite"></div></form></section>
-<section class="section pale" id="notices"><div class="center"><h2>নোটিশ বোর্ড</h2><p class="muted">প্রকাশিত নোটিশ</p></div><div class="notice" id="noticeList"><article>নোটিশ লোড হচ্ছে…</article></div></section>
-<section class="portal" id="portal"><h2>প্রশাসনিক লগইন</h2><p>অনুমোদিত মাদরাসা প্রশাসক ও কর্মীদের জন্য।</p><form id="loginForm" class="form"><label>ইমেইল<input type="email" name="email" required autocomplete="username"></label><label>পাসওয়ার্ড<input type="password" name="password" required autocomplete="current-password"></label><button type="submit">লগইন</button><button type="button" id="forgotPasswordButton" style="background:#c7a653;color:#18352d">পাসওয়ার্ড ভুলে গেছেন?</button><div id="loginMessage" aria-live="polite"></div></form>
-<form id="resetPasswordForm" class="form hidden"><h3>নতুন পাসওয়ার্ড সেট করুন</h3><label>নতুন পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)<input type="password" name="new_password" minlength="8" required autocomplete="new-password"></label><label>নতুন পাসওয়ার্ড আবার লিখুন<input type="password" name="confirm_password" minlength="8" required autocomplete="new-password"></label><button type="submit">নতুন পাসওয়ার্ড সংরক্ষণ</button><div id="resetPasswordMessage" aria-live="polite"></div></form>
-<div id="adminPanel" class="admin hidden"><div class="row"><h2>অ্যাডমিন ড্যাশবোর্ড</h2><button type="button" id="logoutButton" style="width:auto;padding:6px 14px;font-size:13px;margin:5px 0;">লগআউট</button></div><p id="adminWelcome" class="muted"></START--- OLD STUDENT DASHBOARD CODE START-->
+html{
+  scroll-behavior:smooth;
+}
 
- 
- <!--OLD STUDENT DASHBOARD CODE START--> 
- <!--
- <div class="grid">
-<div class="tile" id="studentTile" onclick="showStudentList()" style="cursor:pointer">
-<b id="studentCount">—</b><br>শিক্ষার্থী
-<small>তালিকা দেখতে ক্লিক করুন</small>
+body{
+  margin:0;
+  font-family:"Noto Sans Bengali","SolaimanLipi",Arial,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+
+button,input,select,textarea{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+.container{
+  width:min(1100px,94%);
+  margin:auto;
+}
+
+/* ==============================
+   উপরের পরিচিতি অংশ
+============================== */
+.top{
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:9px 12px;
+  font-size:14px;
+}
+
+header{
+  background:white;
+  border-bottom:3px solid var(--gold);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  padding:18px 10px;
+  text-align:center;
+}
+
+.brand-logo{
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  background:var(--green);
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:30px;
+  border:3px solid var(--gold);
+  flex-shrink:0;
+}
+
+.brand h1{
+  color:var(--green);
+  margin:0;
+  font-size:clamp(19px,4vw,29px);
+}
+
+.brand p{
+  margin:3px 0 0;
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* ==============================
+   নেভিগেশন
+============================== */
+nav{
+  background:var(--green);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:4px;
+  padding:7px 0;
+}
+
+nav a{
+  padding:8px 13px;
+  border-radius:6px;
+  font-size:14px;
+}
+
+nav a:hover{
+  background:rgba(255,255,255,.16);
+}
+
+/* ==============================
+   হোম ব্যানার
+============================== */
+.hero{
+  background:linear-gradient(135deg,#06452f,#08734f);
+  color:white;
+  padding:45px 0;
+}
+
+.hero-inner{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:28px;
+}
+
+.hero-tag{
+  display:inline-block;
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.3);
+  padding:5px 13px;
+  border-radius:30px;
+  font-size:13px;
+}
+
+.hero h2{
+  font-size:clamp(25px,5vw,38px);
+  line-height:1.5;
+  margin:15px 0;
+}
+
+.hero p{
+  color:#e5f2e9;
+}
+
+.hero img{
+  width:100%;
+  max-height:330px;
+  object-fit:cover;
+  border-radius:15px;
+  border:4px solid var(--gold);
+  box-shadow:0 8px 25px #0003;
+}
+
+.hero-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+
+.hero-buttons a{
+  display:inline-block;
+  padding:10px 18px;
+  border-radius:7px;
+  background:var(--gold);
+  color:#222;
+  font-weight:bold;
+}
+
+.hero-buttons a.secondary{
+  background:white;
+  color:var(--green);
+}
+
+/* ==============================
+   সাধারণ সেকশন
+============================== */
+section{
+  padding:38px 0;
+  scroll-margin-top:65px;
+}
+
+.section-title{
+  text-align:center;
+  color:var(--green);
+  margin:0 0 22px;
+  font-size:25px;
+}
+
+.section-title:after{
+  content:"";
+  display:block;
+  width:65px;
+  height:3px;
+  background:var(--gold);
+  margin:8px auto 0;
+}
+
+.panel{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:22px;
+  box-shadow:0 3px 12px #00000008;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.tile{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px 12px;
+  text-align:center;
+}
+
+.tile h3{
+  color:var(--green);
+  margin:5px 0;
+}
+
+.tile p{
+  color:var(--muted);
+  margin:0;
+  font-size:14px;
+}
+
+.muted{
+  color:var(--muted);
+}
+
+.center{
+  text-align:center;
+}
+
+.pale{
+  background:#e8f3eb;
+}
+
+/* ==============================
+   ফরম
+============================== */
+.form-heading{
+  color:var(--green);
+  font-size:18px;
+  margin:18px 0 10px;
+  padding-bottom:6px;
+  border-bottom:1px solid var(--border);
+}
+
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.field{
+  margin-bottom:12px;
+}
+
+.field.full{
+  grid-column:1/-1;
+}
+
+label{
+  display:block;
+  margin-bottom:5px;
+  font-weight:600;
+  font-size:14px;
+}
+
+input,select,textarea{
+  width:100%;
+  padding:11px 12px;
+  border:1px solid #cbd9cf;
+  border-radius:7px;
+  background:white;
+  color:var(--text);
+  outline:none;
+}
+
+input:focus,select:focus,textarea:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px #075b4218;
+}
+
+textarea{
+  min-height:90px;
+  resize:vertical;
+}
+
+.required{
+  color:var(--red);
+}
+
+button,.btn{
+  border:0;
+  border-radius:7px;
+  padding:10px 17px;
+  background:var(--green);
+  color:white;
+  font-weight:600;
+}
+
+button:hover,.btn:hover{
+  background:var(--dark);
+}
+
+button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+.btn-gold{
+  background:var(--gold);
+  color:#222;
+}
+
+.btn-red{
+  background:var(--red);
+}
+
+.status{
+  margin-top:12px;
+  padding:10px;
+  border-radius:7px;
+  background:#e8f5eb;
+  color:#176333;
+  font-size:14px;
+}
+
+.status.error{
+  background:#ffebee;
+  color:#b71c1c;
+}
+
+.hidden{
+  display:none!important;
+}
+
+/* ==============================
+   নোটিশ
+============================== */
+.notice{
+  background:white;
+  border:1px solid var(--border);
+  border-left:4px solid var(--gold);
+  border-radius:8px;
+  padding:13px 15px;
+  margin-bottom:10px;
+}
+
+.notice h3{
+  color:var(--green);
+  margin:0 0 5px;
+}
+
+.notice p{
+  margin:0;
+  white-space:pre-wrap;
+}
+
+/* ==============================
+   অ্যাডমিন অংশ
+============================== */
+.admin-box{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:18px;
+}
+
+.admin-box h3{
+  color:var(--green);
+  margin-top:0;
+}
+
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin:18px 0;
+}
+
+.dashboard-tile{
+  background:#edf6ef;
+  border:1px solid var(--border);
+  padding:15px 8px;
+  text-align:center;
+  border-radius:10px;
+}
+
+.dashboard-tile strong{
+  display:block;
+  font-size:25px;
+  color:var(--green);
+}
+
+.dashboard-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:15px 0;
+}
+
+.dashboard-links a{
+  background:#e8f3eb;
+  color:var(--green);
+  padding:9px 13px;
+  border-radius:7px;
+  font-weight:600;
+  font-size:14px;
+}
+
+.table-wrap{
+  overflow-x:auto;
+  width:100%;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:600px;
+  font-size:14px;
+}
+
+th,td{
+  border:1px solid var(--border);
+  padding:9px;
+  text-align:left;
+}
+
+th{
+  background:#e8f3eb;
+  color:var(--green);
+}
+
+.small-btn{
+  padding:5px 9px;
+  font-size:12px;
+  margin:2px;
+}
+
+footer{
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:25px 12px;
+  margin-top:25px;
+}
+
+footer p{
+  margin:4px;
+  font-size:14px;
+}
+
+@media(max-width:750px){
+  .hero-inner{
+    grid-template-columns:1fr;
+  }
+
+  .hero{
+    padding:30px 0;
+  }
+
+  .hero img{
+    max-height:250px;
+  }
+
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .dashboard-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .brand{
+    flex-direction:column;
+    gap:7px;
+  }
+
+  .nav-inner{
+    justify-content:flex-start;
+    overflow-x:auto;
+    flex-wrap:nowrap;
+  }
+
+  nav a{
+    white-space:nowrap;
+  }
+}
+
+@media(max-width:480px){
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+
+  .field.full{
+    grid-column:auto;
+  }
+
+  .panel,.admin-box{
+    padding:15px;
+  }
+
+  .grid{
+    gap:9px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==============================
+     মাদরাসার পরিচিতি
+============================== -->
+<div class="top">
+  দ্বীনি শিক্ষা ও আদর্শ মানুষ গড়ার প্রত্যয়ে
 </div>
-  <div class="tile"><b id="teacherCount">—</b><br>শিক্ষক</div><div class="tile"><b id="applicationCount">—</b><br>ভর্তি আবেদন</div><div class="tile"><b id="noticeCount">—</b><br>নোটিশ</div></div>
 
-<div id="studentListSection" class="hidden">
-  <h3>শিক্ষার্থী তালিকা</h3>
-  <div style="overflow:auto">
-    <table>
-      <thead>
-        <tr>
-          <th>রোল নম্বর</th>
-          <th>নাম</th>
-          <th>পিতার নাম</th>
-          <th>জামাত</th>
-          <th>মোবাইল</th>
-        </tr>
-      </thead>
-      <tbody id="studentRows">
-        <tr><td colspan="5">শিক্ষার্থী লোড হচ্ছে…</td></tr>
-      </tbody>
-    </table>
+<header>
+  <div class="container brand">
+    <div class="brand-logo">م</div>
+    <div>
+      <h1>জামেয়া হুসাইনিয়া ঢাকাউত্তর রাণাপিং</h1>
+      <p>টিকরপাড়া, কাউদিয়া, বিয়ানিবাজার, সিলেট</p>
+    </div>
+  </div>
+</header>
+
+<!-- ==============================
+     মেনু
+============================== -->
+<nav>
+  <div class="container nav-inner">
+    <a href="#home">হোম</a>
+    <a href="#about">পরিচিতি</a>
+    <a href="#departments">বিভাগসমূহ</a>
+    <a href="#admission">অনলাইন ভর্তি</a>
+    <a href="#notices">নোটিশ</a>
+    <a href="#admin">অ্যাডমিন</a>
+  </div>
+</nav>
+
+<!-- ==============================
+     হোম পেজ
+============================== -->
+<div class="hero" id="home">
+  <div class="container hero-inner">
+    <div>
+      <span class="hero-tag">আহলান ওয়া সাহলান</span>
+      <h2>ইলমে দ্বীন শিক্ষার এক বিশ্বস্ত প্রতিষ্ঠান</h2>
+      <p>
+        কুরআন-সুন্নাহর আলোকে শিক্ষার্থীদের দ্বীনি শিক্ষা,
+        নৈতিকতা ও আদর্শ চরিত্র গঠনে আমরা প্রতিশ্রুতিবদ্ধ।
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#admission">ভর্তি আবেদন করুন</a>
+        <a class="secondary" href="#about">মাদরাসা সম্পর্কে</a>
+      </div>
+    </div>
+
+    <div>
+      <img
+        src="assets/madrasa-building.jpg"
+        alt="জামেয়া হুসাইনিয়া মাদরাসা ভবন"
+        onerror="this.style.display='none'"
+      >
+    </div>
   </div>
 </div>
- -->
 
-  <!-- START CODE END -->
- <div class="grid">
-  <div class="tile" id="studentTile"
-       onclick="window.location.href='students.html'"
-       style="cursor:pointer">
-    <b id="studentCount">—</b><br>
-    শিক্ষার্থী
+<!-- ==============================
+     পরিচিতি
+============================== -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">মাদরাসা পরিচিতি</h2>
+
+    <div class="panel">
+      <p>
+        জামেয়া হুসাইনিয়া ঢাকাউত্তর রাণাপিং একটি দ্বীনি শিক্ষা প্রতিষ্ঠান।
+        এখানে শিক্ষার্থীদের কুরআন, হাদীস, ইসলামী জ্ঞান ও প্রয়োজনীয়
+        শিক্ষার মাধ্যমে যোগ্য মানুষ হিসেবে গড়ে তোলার চেষ্টা করা হয়।
+      </p>
+
+      <p class="muted">
+        ঠিকানা: টিকরপাড়া, কাউদিয়া, বিয়ানিবাজার, সিলেট।
+      </p>
+    </div>
   </div>
+</section>
 
-  <div class="tile"><b id="teacherCount">—</b><br>শিক্ষক</div>
-  <div class="tile"><b id="applicationCount">—</b><br>ভর্তি আবেদন</div>
-  <div class="tile"><b id="noticeCount">—</b><br>নোটিশ</div>
-</div>
-   <!--  CODE END -->
+<!-- ==============================
+     বিভাগসমূহ
+============================== -->
+<section id="departments" class="pale">
+  <div class="container">
+    <h2 class="section-title">আমাদের বিভাগসমূহ</h2>
 
-<div style="text-align:center;margin:14px 0 22px">
-  <a href="classwise-students.html" class="btn" style="display:inline-block">
-    জামাতভিত্তিক শিক্ষার্থী তালিকা
-  </a>
+    <div id="departmentList" class="grid">
+      <div class="tile">
+        <h3>নূরানী</h3>
+        <p>প্রাথমিক দ্বীনি শিক্ষা</p>
+      </div>
 
-  <a href="student-profiles.html" class="btn" style="display:inline-block;margin:6px">
-    শিক্ষার্থী প্রোফাইল ও তথ্য সম্পাদনা
-  </a>
-</div>
- 
- <h3>সাম্প্রতিক ভর্তি আবেদন</h3>
- <div style="overflow:auto"><table><thead><tr><th>নাম</th><th>মোবাইল</th><th>অবস্থা</th><th>তারিখ</th><th>সিদ্ধান্ত</th></tr></thead><tbody id="applicationRows"><tr><td colspan="4">লোড হচ্ছে…</td></tr></tbody></table></div><h3>নতুন নোটিশ প্রকাশ</h3><form id="noticeForm" class="form"><label>শিরোনাম<input name="title" required maxlength="180"></label><label>বিস্তারিত<textarea name="body" rows="3" required></textarea></label><button type="submit">প্রকাশ করুন</button><div id="noticeMessage"></div></form></div></section></main>
-<footer class="footer">جامعة الحسينية | জামেয়া হুসাইনিয়া<br>ঢাকাউত্তর রাণাপিং মোহাম্মদপুর টিকরপাড়া<br>© সর্বস্বত্ব সংরক্ষিত</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
-const $=id=>document.getElementById(id);let sb=null,currentProfile=null;const recoveryMode=window.location.hash.includes('type=recovery')||new URLSearchParams(window.location.search).get('type')==='recovery';
-function show(el,msg,isError=false){el.textContent=msg;el.className='status'+(isError?' error':'')}
-function configured(){return window.SUPABASE_URL&&window.SUPABASE_PUBLISHABLE_KEY&&!window.SUPABASE_URL.includes('PASTE_')&&!window.SUPABASE_PUBLISHABLE_KEY.includes('PASTE_')&&window.supabase}
-if(configured()) sb=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
-async function loadPublic(){if(!sb){$('departmentList').innerHTML='<div class="tile">ওয়েবসাইট সংযোগ সম্পন্ন হলে বিভাগ দেখা যাবে।</div>';return}
- const {data:deps,error:de}=await sb.from('departments').select('*');$('departmentList').innerHTML='';$('admissionDepartment').innerHTML='<option value="">বিভাগ নির্বাচন করুন</option>';
- if(!de&&deps){ window.currentDepartments = deps;deps.forEach(d=>{const deptName=d.name??d.Name??d.name_bn??d.name_ar??d.name_en??'বিভাগ';const deptCode=d.code??d.Code??'';const a=document.createElement('article');a.className='tile';a.innerHTML='<h3></h3><p class="muted"></p>';a.querySelector('h3').textContent=deptName;a.querySelector('p').textContent=deptCode;$('departmentList').append(a);const o=document.createElement('option');o.value=d.id;o.textContent=deptName;$('admissionDepartment').append(o)})}else if(de){$('departmentList').textContent='বিভাগ লোড করা যায়নি।';$('admissionDepartment').innerHTML='<option value="">বিভাগ লোড করা যায়নি</option>';}
- const {data:notices}=await sb.from('notices').select('title,body,publish_at').eq('status','published').order('publish_at',{ascending:false}).limit(10);$('noticeList').innerHTML='';(notices||[]).forEach(n=>{const a=document.createElement('article');const h=document.createElement('b');h.textContent=n.title;const p=document.createElement('p');p.textContent=n.body;a.append(h,p);$('noticeList').append(a)});if(!notices||!notices.length)$('noticeList').textContent='বর্তমানে কোনো প্রকাশিত নোটিশ নেই।';}
+      <div class="tile">
+        <h3>নাজেরা</h3>
+        <p>কুরআন তিলাওয়াত শিক্ষা</p>
+      </div>
 
+      <div class="tile">
+        <h3>হিফজ</h3>
+        <p>কুরআন হিফজ বিভাগ</p>
+      </div>
+
+      <div class="tile">
+        <h3>কিতাব</h3>
+        <p>উচ্চতর ইসলামী শিক্ষা</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     অনলাইন ভর্তি ফরম
+============================== -->
+<section id="admission">
+  <div class="container">
+    <h2 class="section-title">অনলাইন ভর্তি আবেদন</h2>
+
+    <div class="panel">
+      <p class="muted">
+        ভর্তি ফরমের প্রয়োজনীয় তথ্য পূরণ করে আবেদন জমা দিন।
+        তারকা (*) চিহ্নিত ঘরগুলো পূরণ করা আবশ্যক।
+      </p>
+
+      <form id="admissionForm">
+
+        <h3 class="form-heading">শিক্ষার্থীর ব্যক্তিগত তথ্য</h3>
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label>শিক্ষার্থীর নাম <span class="required">*</span></label>
+            <input name="applicant_name" required>
+          </div>
+
+          <div class="field">
+            <label>পিতার নাম <span class="required">*</span></label>
+            <input name="father_name" required>
+          </div>
+
+          <div class="field">
+            <label>মাতার নাম <span class="required">*</span></label>
+            <input name="mother_name" required>
+          </div>
+
+          <div class="field">
+            <label>জন্ম তারিখ <span class="required">*</span></label>
+            <input type="date" name="date_of_birth" required>
+          </div>
+
+          <div class="field">
+            <label>জন্ম নিবন্ধন / পরিচয় নম্বর</label>
+            <input name="birth_registration_no">
+          </div>
+
+          <div class="field">
+            <label>লিঙ্গ <span class="required">*</span></label>
+            <select name="gender" required>
+              <option value="">নির্বাচন করুন</option>
+              <option value="male">ছেলে</option>
+              <option value="female">মেয়ে</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>শিক্ষার্থীর মোবাইল নম্বর <span class="required">*</span></label>
+            <input type="tel" name="phone" required>
+          </div>
+
+          <div class="field">
+            <label>শিক্ষার্থীর ইমেইল (ঐচ্ছিক)</label>
+            <input type="email" name="email" placeholder="example@gmail.com">
+          </div>
+
+          <div class="field">
+            <label>বিভাগ <span class="required">*</span></label>
+            <select name="department_id" id="admissionDepartment" required>
+              <option value="">বিভাগ নির্বাচন করুন</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>পূর্ববর্তী জামাত</label>
+            <input name="previous_class">
+          </div>
+
+          <div class="field">
+            <label>ভর্তিচ্ছু জামাত <span class="required">*</span></label>
+            <select name="desired_class" id="desiredClass" required>
+              <option value="">প্রথমে বিভাগ নির্বাচন করুন</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>শিক্ষার্থীর ছবি (JPG/JPEG) <span class="required">*</span></label>
+            <input type="file" name="student_photo"
+                   accept=".jpg,.jpeg,image/jpeg" required>
+          </div>
+
+          <div class="field full">
+            <label>পূর্ববর্তী জামাতের ফলাফল (PDF/JPG)</label>
+            <input type="file" name="previous_result"
+                   accept=".pdf,.jpg,.jpeg,application/pdf,image/jpeg">
+          </div>
+
+        </div>
+
+        <h3 class="form-heading">অভিভাবকের তথ্য</h3>
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label>অভিভাবকের নাম <span class="required">*</span></label>
+            <input name="guardian_name" required>
+          </div>
+
+          <div class="field">
+            <label>শিক্ষার্থীর সঙ্গে সম্পর্ক <span class="required">*</span></label>
+            <input name="guardian_relation" required>
+          </div>
+
+          <div class="field">
+            <label>অভিভাবকের মোবাইল <span class="required">*</span></label>
+            <input type="tel" name="guardian_phone" required>
+          </div>
+
+          <div class="field full">
+            <label>সম্পূর্ণ ঠিকানা <span class="required">*</span></label>
+            <textarea name="address" required></textarea>
+          </div>
+
+        </div>
+
+        <button type="submit" id="admissionSubmit">
+          ভর্তি আবেদন জমা দিন
+        </button>
+
+        <div id="admissionMessage" aria-live="polite"></div>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     নোটিশ বোর্ড
+============================== -->
+<section id="notices" class="pale">
+  <div class="container">
+    <h2 class="section-title">নোটিশ বোর্ড</h2>
+
+    <div id="noticeList">
+      <div class="panel center muted">নোটিশ লোড হচ্ছে...</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     অ্যাডমিন প্যানেল
+============================== -->
+<section id="admin">
+  <div class="container">
+    <h2 class="section-title">অ্যাডমিন প্যানেল</h2>
+
+    <!-- লগইন ফরম -->
+    <div id="loginBox" class="admin-box">
+      <h3>অ্যাডমিন লগইন</h3>
+
+      <form id="loginForm">
+        <div class="field">
+          <label>ইমেইল</label>
+          <input type="email" id="loginEmail" required>
+        </div>
+
+        <div class="field">
+          <label>পাসওয়ার্ড</label>
+          <input type="password" id="loginPassword" required>
+        </div>
+
+        <button type="submit" id="loginButton">লগইন</button>
+        <button type="button" id="forgotPassword"
+                class="btn-gold">পাসওয়ার্ড ভুলে গেছেন?</button>
+
+        <div id="loginMessage" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <!-- পাসওয়ার্ড রিসেট -->
+    <div id="resetBox" class="admin-box hidden">
+      <h3>নতুন পাসওয়ার্ড সেট করুন</h3>
+
+      <form id="resetPasswordForm">
+        <div class="field">
+          <label>নতুন পাসওয়ার্ড</label>
+          <input type="password" id="newPassword" minlength="6" required>
+        </div>
+
+        <div class="field">
+          <label>পাসওয়ার্ড নিশ্চিত করুন</label>
+          <input type="password" id="confirmPassword" minlength="6" required>
+        </div>
+
+        <button type="submit">পাসওয়ার্ড পরিবর্তন করুন</button>
+        <div id="resetMessage" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <!-- অ্যাডমিন ড্যাশবোর্ড -->
+    <div id="adminPanel" class="hidden">
+
+      <div class="admin-box">
+        <h3>অ্যাডমিন ড্যাশবোর্ড</h3>
+
+        <p id="adminWelcome" class="muted"></p>
+
+        <div class="dashboard-grid">
+          <div class="dashboard-tile">
+            <strong id="studentCount">০</strong>
+            <span>শিক্ষার্থী</span>
+          </div>
+
+          <div class="dashboard-tile">
+            <strong id="teacherCount">০</strong>
+            <span>শিক্ষক</span>
+          </div>
+
+          <div class="dashboard-tile">
+            <strong id="admissionCount">০</strong>
+            <span>ভর্তি আবেদন</span>
+          </div>
+
+          <div class="dashboard-tile">
+            <strong id="noticeCount">০</strong>
+            <span>নোটিশ</span>
+          </div>
+        </div>
+
+        <div class="dashboard-links">
+          <a href="students.html">শিক্ষার্থী তালিকা</a>
+          <a href="student-profiles.html">শিক্ষার্থী প্রোফাইল</a>
+          <a href="classwise-students.html">জামাতভিত্তিক শিক্ষার্থী</a>
+        </div>
+
+        <button type="button" id="logoutButton" class="btn-red">
+          লগআউট
+        </button>
+      </div>
+
+      <!-- নতুন নোটিশ -->
+      <div class="admin-box">
+        <h3>নতুন নোটিশ প্রকাশ</h3>
+
+        <form id="noticeForm">
+          <div class="field">
+            <label>নোটিশের শিরোনাম</label>
+            <input name="title" required>
+          </div>
+
+          <div class="field">
+            <label>নোটিশের বিবরণ</label>
+            <textarea name="body" required></textarea>
+          </div>
+
+          <button type="submit" id="noticeSubmit">নোটিশ প্রকাশ করুন</button>
+          <div id="noticeMessage" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- সাম্প্রতিক ভর্তি আবেদন -->
+      <div class="admin-box">
+        <h3>সাম্প্রতিক ভর্তি আবেদন</h3>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>নাম</th>
+                <th>মোবাইল</th>
+                <th>তারিখ</th>
+                <th>অবস্থা</th>
+                <th>কার্যক্রম</th>
+              </tr>
+            </thead>
+
+            <tbody id="recentAdmissions">
+              <tr>
+                <td colspan="5">তথ্য লোড হচ্ছে...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="admissionAdminMessage"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     ফুটার
+============================== -->
+<footer>
+  <p><strong>জামেয়া হুসাইনিয়া ঢাকাউত্তর রাণাপিং</strong></p>
+  <p>টিকরপাড়া, কাউদিয়া, বিয়ানিবাজার, সিলেট</p>
+  <p>সর্বস্বত্ব সংরক্ষিত © <span id="currentYear"></span></p>
+</footer>
+
+<script>
+/* =========================================
+   ১. Supabase সংযোগ
+========================================= */
+
+const $ = id => document.getElementById(id);
+
+let sb = null;
+let currentProfile = null;
+window.currentDepartments = [];
+
+const recoveryMode =
+  window.location.hash.includes('type=recovery') ||
+  new URLSearchParams(window.location.search).get('type') === 'recovery';
+
+function show(el, message, isError=false){
+  if(!el) return;
+
+  el.textContent = message;
+  el.className = 'status' + (isError ? ' error' : '');
+}
+
+function configured(){
+  return Boolean(
+    window.SUPABASE_URL &&
+    window.SUPABASE_PUBLISHABLE_KEY &&
+    !window.SUPABASE_URL.includes('PASTE_') &&
+    !window.SUPABASE_PUBLISHABLE_KEY.includes('PASTE_') &&
+    window.supabase
+  );
+}
+
+if(configured()){
+  sb = window.supabase.createClient(
+    window.SUPABASE_URL,
+    window.SUPABASE_PUBLISHABLE_KEY
+  );
+}
+
+/* =========================================
+   ২. বিভাগ ও জামাতের তালিকা
+========================================= */
 
 const departmentClasses = {
   KITAB: [
@@ -125,97 +1019,702 @@ const departmentClasses = {
     'ইবতেদায়ী ৫ম বর্ষ',
     'ইবতেদায়ী ৪র্থ বর্ষ'
   ],
+
   HIFZ: [
     'তাকমিল ফিল হিফজ',
     '৩য় (হিফজ)',
     '২য় (হিফজ)',
     '১ম (হিফজ)'
   ],
+
   NURANI: [
     'নূরানী ৩য়',
     'নূরানী ২য়',
     'নূরানী ১ম',
     'নূরানী শিশু'
   ],
+
   NAZERA: [
     'নাজারা ১ম',
     'নাজারা ২য়'
   ]
 };
 
-$('admissionDepartment').addEventListener('change', function() {
-  const dept = window.currentDepartments?.find(
-    d => String(d.id) === String(this.value)
-  );
+/* বিভাগ অনুযায়ী জামাত নির্বাচন */
+function loadClassOptions(departmentCode){
+  const select = $('desiredClass');
 
-  const classSelect = $('admissionClass');
-  classSelect.innerHTML = '<option value="">জামাত নির্বাচন করুন</option>';
+  if(!select) return;
 
-  if (!dept) return;
+  select.innerHTML = '<option value="">জামাত নির্বাচন করুন</option>';
 
-  const code = String(dept.code || '').toUpperCase();
+  const classes = departmentClasses[departmentCode] || [];
 
-  (departmentClasses[code] || []).forEach(name => {
+  classes.forEach(className => {
     const option = document.createElement('option');
-    option.value = name;
-    option.textContent = name;
-    classSelect.append(option);
+    option.value = className;
+    option.textContent = className;
+    select.appendChild(option);
   });
-});
+}
 
- 
- async function uploadAdmissionFile(file,kind){if(!file)return null;const allowed=kind==='student-photo'?['image/jpeg']:['image/jpeg','application/pdf'];if(!allowed.includes(file.type))throw new Error(kind==='student-photo'?'শিক্ষার্থীর ছবির জন্য JPG/JPEG ফাইল দিন।':'ফলাফলের জন্য PDF অথবা JPG/JPEG ফাইল দিন।');if(file.size>10*1024*1024)throw new Error('প্রতিটি ফাইল সর্বোচ্চ ১০ MB হতে পারবে।');const ext=file.type==='application/pdf'?'pdf':'jpg';const path='admissions/'+crypto.randomUUID()+'-'+kind+'.'+ext;const {error}=await sb.storage.from('admission-files').upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;return path}
-$('admissionForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return show($('admissionMessage'),'ওয়েবসাইটের ডেটাবেজ সংযোগ এখনো সেটআপ হয়নি।',true);const form=e.currentTarget,button=$('admissionSubmit');const f=new FormData(form);const photo=f.get('student_photo'),result=f.get('previous_result');if(!(photo instanceof File)||!photo.size)return show($('admissionMessage'),'শিক্ষার্থীর ছবি নির্বাচন করুন।',true);button.disabled=true;button.textContent='আবেদন জমা হচ্ছে…';show($('admissionMessage'),'ফাইল আপলোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন।');try{const photoPath=await uploadAdmissionFile(photo,'student-photo');const resultPath=result instanceof File&&result.size?await uploadAdmissionFile(result,'previous-result'):null;const payload={applicant_name:String(f.get('applicant_name')).trim(),father_name:String(f.get('father_name')).trim(),mother_name:String(f.get('mother_name')).trim(),date_of_birth:f.get('date_of_birth')||null,birth_registration_no:String(f.get('birth_registration_no')||'').trim()||null,phone:String(f.get('phone')||'').trim()||null,department_id:f.get('department_id'),previous_class:String(f.get('previous_class')||'').trim()||null,desired_class:String(f.get('desired_class')).trim(),guardian_name:String(f.get('guardian_name')).trim(),guardian_relation:f.get('guardian_relation'),guardian_phone:String(f.get('guardian_phone')).trim(),address:String(f.get('address')).trim(),student_photo_path:photoPath,previous_result_path:resultPath,previous_result_filename:resultPath?result.name:null,status:'pending'};const {error}=await sb.from('admissions').insert(payload);if(error)throw error;form.reset();show($('admissionMessage'),'আলহামদুলিল্লাহ! আপনার ভর্তি আবেদন সফলভাবে জমা হয়েছে। মাদরাসা অফিস আবেদনটি পর্যালোচনা করে যোগাযোগ করবে।')}catch(err){show($('admissionMessage'),'আবেদন জমা হয়নি: '+(err.message||'অনুগ্রহ করে আবার চেষ্টা করুন।'),true)}finally{button.disabled=false;button.textContent='আবেদন জমা দিন'}});
-async function refreshAdmin(){const [s,t,a,n]=await Promise.all([sb.from('students').select('*',{count:'exact',head:true}),sb.from('teachers').select('*',{count:'exact',head:true}),sb.from('admissions').select('*',{count:'exact',head:true}),sb.from('notices').select('*',{count:'exact',head:true})]);$('studentCount').textContent=s.count??'—';$('teacherCount').textContent=t.count??'—';$('applicationCount').textContent=a.count??'—';$('noticeCount').textContent=n.count??'—';const {data,error}=await sb.from('admissions').select('id,applicant_name,phone,status,applied_at').order('applied_at',{ascending:false}).limit(20);$('applicationRows').innerHTML='';if(error){$('applicationRows').innerHTML='<tr><td colspan="5">আবেদন লোড হয়নি: '+error.message+'</td></tr>';return}(data||[]).forEach(x=>{const tr=document.createElement('tr');[x.applicant_name,x.phone,({pending:'অপেক্ষমাণ',approved:'অনুমোদিত',rejected:'বাতিল'}[x.status]||x.status),x.applied_at?new Date(x.applied_at).toLocaleDateString('bn-BD'):''].forEach(v=>{const td=document.createElement('td');td.textContent=v||'';tr.append(td)});const action=document.createElement('td');if(x.status==='pending'){const approve=document.createElement('button');approve.type='button';approve.textContent='অনুমোদন';approve.style.margin='3px';approve.onclick=()=>updateAdmissionStatus(x.id,'approved');const reject=document.createElement('button');reject.type='button';reject.textContent='বাতিল';reject.style.margin='3px';reject.style.background='#9b2820';reject.onclick=()=>updateAdmissionStatus(x.id,'rejected');action.append(approve,reject)}else{action.textContent='সিদ্ধান্ত দেওয়া হয়েছে'}tr.append(action);$('applicationRows').append(tr)});if(!data||!data.length)$('applicationRows').innerHTML='<tr><td colspan="5">এখনো কোনো আবেদন নেই।</td></tr>'}
+/* =========================================
+   ৩. বিভাগ ও নোটিশ লোড
+========================================= */
 
- 
- /*OLD STUDENT LIST FUNCTION START*/
- /*
- async function showStudentList(){
-  const section=$('studentListSection');
-  const rows=$('studentRows');
+async function loadPublic(){
 
-  section.classList.remove('hidden');
-  rows.innerHTML='<tr><td colspan="5">শিক্ষার্থী লোড হচ্ছে…</td></tr>';
+  if(!sb){
+    $('departmentList').innerHTML =
+      '<div class="panel">Supabase সংযোগ পাওয়া যায়নি।</div>';
 
-  const {data,error}=await sb
-    .from('students')
-    .select('roll_no,full_name,father_name,class_name,phone')
-    .order('roll_no',{ascending:true});
+    $('noticeList').innerHTML =
+      '<div class="panel">নোটিশ লোড করা যাচ্ছে না।</div>';
 
-  if(error){
-    rows.innerHTML='<tr><td colspan="5">শিক্ষার্থী লোড হয়নি: '+error.message+'</td></tr>';
     return;
   }
 
-  rows.innerHTML='';
+  /* বিভাগ লোড */
+  const {data:deps, error:depError} = await sb
+    .from('departments')
+    .select('*');
 
-  (data||[]).forEach(s=>{
-    const tr=document.createElement('tr');
+  if(depError){
+    console.error('Department load error:', depError);
+    $('departmentList').innerHTML =
+      '<div class="panel">বিভাগ লোড করা যায়নি।</div>';
+  }else{
 
-    [s.roll_no,s.full_name,s.father_name,s.class_name,s.phone]
-    .forEach(value=>{
-      const td=document.createElement('td');
-      td.textContent=value||'—';
-      tr.appendChild(td);
+    window.currentDepartments = deps || [];
+
+    const list = $('departmentList');
+    const select = $('admissionDepartment');
+
+    list.innerHTML = '';
+    select.innerHTML = '<option value="">বিভাগ নির্বাচন করুন</option>';
+
+    (deps || []).forEach(d => {
+
+      const name =
+        d.name ?? d.Name ?? d.name_bn ?? d.name_ar ??
+        d.name_en ?? 'বিভাগ';
+
+      const code = d.code ?? d.Code ?? '';
+
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+
+      const heading = document.createElement('h3');
+      heading.textContent = name;
+
+      tile.appendChild(heading);
+      list.appendChild(tile);
+
+      const option = document.createElement('option');
+      option.value = d.id;
+      option.textContent = name;
+      option.dataset.code = code;
+
+      select.appendChild(option);
+    });
+  }
+
+  /* নোটিশ লোড */
+  const {data:notices, error:noticeError} = await sb
+    .from('notices')
+    .select('title,body,publish_at')
+    .eq('status','published')
+    .order('publish_at',{ascending:false})
+    .limit(10);
+
+  const noticeList = $('noticeList');
+  noticeList.innerHTML = '';
+
+  if(noticeError){
+    noticeList.textContent = 'নোটিশ লোড করা যায়নি।';
+    console.error(noticeError);
+    return;
+  }
+
+  if(!notices || notices.length === 0){
+    noticeList.innerHTML =
+      '<div class="panel center">বর্তমানে কোনো নোটিশ নেই।</div>';
+    return;
+  }
+
+  notices.forEach(n => {
+    const article = document.createElement('article');
+    article.className = 'notice';
+
+    const title = document.createElement('h3');
+    title.textContent = n.title || 'নোটিশ';
+
+    const body = document.createElement('p');
+    body.textContent = n.body || '';
+
+    article.appendChild(title);
+    article.appendChild(body);
+
+    if(n.publish_at){
+      const date = document.createElement('small');
+      date.className = 'muted';
+      date.textContent = new Date(n.publish_at).toLocaleDateString('bn-BD');
+      article.appendChild(date);
+    }
+
+    noticeList.appendChild(article);
+  });
+}
+
+/* বিভাগ পরিবর্তন হলে জামাত দেখানো */
+$('admissionDepartment').addEventListener('change', function(){
+
+  const selected = this.options[this.selectedIndex];
+  const code = selected?.dataset?.code || '';
+
+  loadClassOptions(code.toUpperCase());
+});
+
+/* =========================================
+   ৪. ভর্তি সংক্রান্ত ফাইল আপলোড
+========================================= */
+
+async function uploadAdmissionFile(file,kind){
+
+  if(!file) return null;
+
+  const allowed =
+    kind === 'student-photo'
+      ? ['image/jpeg']
+      : ['image/jpeg','application/pdf'];
+
+  if(!allowed.includes(file.type)){
+    throw new Error(
+      kind === 'student-photo'
+        ? 'শিক্ষার্থীর ছবি JPG/JPEG হতে হবে।'
+        : 'ফলাফল PDF অথবা JPG/JPEG হতে হবে।'
+    );
+  }
+
+  if(file.size > 10 * 1024 * 1024){
+    throw new Error('ফাইলের আকার ১০ MB-এর বেশি হতে পারবে না।');
+  }
+
+  const extension =
+    file.type === 'application/pdf' ? 'pdf' : 'jpg';
+
+  const path =
+    'admissions/' +
+    crypto.randomUUID() +
+    '-' + kind + '.' + extension;
+
+  const {error} = await sb.storage
+    .from('admission-files')
+    .upload(path,file,{
+      contentType:file.type,
+      upsert:false
     });
 
-    rows.appendChild(tr);
+  if(error) throw error;
+
+  return path;
+}
+
+/* =========================================
+   ৫. অনলাইন ভর্তি আবেদন জমা
+========================================= */
+
+$('admissionForm').addEventListener('submit',async function(e){
+
+  e.preventDefault();
+
+  if(!sb){
+    show($('admissionMessage'),'Supabase সংযোগ পাওয়া যায়নি।',true);
+    return;
+  }
+
+  const form = this;
+  const data = new FormData(form);
+
+  const photo = data.get('student_photo');
+  const result = data.get('previous_result');
+
+  if(!photo || !photo.size){
+    show($('admissionMessage'),'শিক্ষার্থীর ছবি নির্বাচন করুন।',true);
+    return;
+  }
+
+  const button = $('admissionSubmit');
+  button.disabled = true;
+  button.textContent = 'আবেদন জমা হচ্ছে...';
+
+  try{
+
+    /* প্রথমে ছবি ও ফলাফল আপলোড */
+    const photoPath = await uploadAdmissionFile(photo,'student-photo');
+
+    let resultPath = null;
+    let resultFilename = null;
+
+    if(result && result.size){
+      resultPath = await uploadAdmissionFile(result,'previous-result');
+      resultFilename = result.name;
+    }
+
+    /* ভর্তি আবেদনের তথ্য */
+    const payload = {
+      applicant_name: String(data.get('applicant_name') || '').trim(),
+      father_name: String(data.get('father_name') || '').trim(),
+      mother_name: String(data.get('mother_name') || '').trim(),
+      date_of_birth: data.get('date_of_birth'),
+      birth_registration_no: String(data.get('birth_registration_no') || '').trim(),
+      gender: String(data.get('gender') || '').trim(),
+      email: String(data.get('email') || '').trim() || null,
+      phone: String(data.get('phone') || '').trim(),
+      department_id: data.get('department_id'),
+      previous_class: String(data.get('previous_class') || '').trim(),
+      desired_class: String(data.get('desired_class') || '').trim(),
+      guardian_name: String(data.get('guardian_name') || '').trim(),
+      guardian_relation: String(data.get('guardian_relation') || '').trim(),
+      guardian_phone: String(data.get('guardian_phone') || '').trim(),
+      address: String(data.get('address') || '').trim(),
+      student_photo_path: photoPath,
+      previous_result_path: resultPath,
+      previous_result_filename: resultFilename,
+      status: 'pending'
+    };
+
+    const {error} = await sb
+      .from('admissions')
+      .insert([payload]);
+
+    if(error) throw error;
+
+    form.reset();
+    $('desiredClass').innerHTML =
+      '<option value="">প্রথমে বিভাগ নির্বাচন করুন</option>';
+
+    show(
+      $('admissionMessage'),
+      'আলহামদুলিল্লাহ! আপনার ভর্তি আবেদন সফলভাবে জমা হয়েছে।'
+    );
+
+  }catch(error){
+
+    console.error('Admission error:',error);
+
+    show(
+      $('admissionMessage'),
+      'আবেদন জমা হয়নি: ' + (error.message || 'অজানা সমস্যা'),
+      true
+    );
+
+  }finally{
+
+    button.disabled = false;
+    button.textContent = 'ভর্তি আবেদন জমা দিন';
+
+  }
+});
+
+/* =========================================
+   ৬. অ্যাডমিন ড্যাশবোর্ডের তথ্য
+========================================= */
+
+async function refreshAdmin(){
+
+  if(!sb) return;
+
+  const [
+    students,
+    teachers,
+    admissions,
+    notices
+  ] = await Promise.all([
+
+    sb.from('students').select('*',{count:'exact',head:true}),
+    sb.from('teachers').select('*',{count:'exact',head:true}),
+    sb.from('admissions').select('*',{count:'exact',head:true}),
+    sb.from('notices').select('*',{count:'exact',head:true})
+
+  ]);
+
+  $('studentCount').textContent = students.count ?? 0;
+  $('teacherCount').textContent = teachers.count ?? 0;
+  $('admissionCount').textContent = admissions.count ?? 0;
+  $('noticeCount').textContent = notices.count ?? 0;
+
+  if(students.error) console.error(students.error);
+  if(teachers.error) console.error(teachers.error);
+  if(admissions.error) console.error(admissions.error);
+  if(notices.error) console.error(notices.error);
+
+  /* সাম্প্রতিক ভর্তি আবেদন */
+  const {data,error} = await sb
+    .from('admissions')
+    .select('id,applicant_name,phone,status,applied_at')
+    .order('applied_at',{ascending:false})
+    .limit(20);
+
+  const tbody = $('recentAdmissions');
+  tbody.innerHTML = '';
+
+  if(error){
+    tbody.innerHTML =
+      '<tr><td colspan="5">আবেদন লোড করা যায়নি।</td></tr>';
+    console.error(error);
+    return;
+  }
+
+  if(!data || data.length === 0){
+    tbody.innerHTML =
+      '<tr><td colspan="5">কোনো ভর্তি আবেদন পাওয়া যায়নি।</td></tr>';
+    return;
+  }
+
+  data.forEach(item => {
+
+    const tr = document.createElement('tr');
+
+    const name = document.createElement('td');
+    name.textContent = item.applicant_name || '';
+
+    const phone = document.createElement('td');
+    phone.textContent = item.phone || '';
+
+    const date = document.createElement('td');
+    date.textContent = item.applied_at
+      ? new Date(item.applied_at).toLocaleDateString('bn-BD')
+      : '';
+
+    const status = document.createElement('td');
+    status.textContent = item.status || '';
+
+    const action = document.createElement('td');
+
+    if(item.status === 'pending'){
+
+      const approve = document.createElement('button');
+      approve.className = 'small-btn';
+      approve.textContent = 'অনুমোদন';
+      approve.addEventListener('click',() =>
+        updateAdmissionStatus(item.id,'approved')
+      );
+
+      const reject = document.createElement('button');
+      reject.className = 'small-btn btn-red';
+      reject.textContent = 'বাতিল';
+      reject.addEventListener('click',() =>
+        updateAdmissionStatus(item.id,'rejected')
+      );
+
+      action.append(approve,reject);
+
+    }else{
+      action.textContent = '—';
+    }
+
+    tr.append(name,phone,date,status,action);
+    tbody.appendChild(tr);
+
+  });
+}
+
+/* =========================================
+   ৭. ভর্তি আবেদন অনুমোদন / বাতিল
+========================================= */
+
+async function updateAdmissionStatus(id,status){
+
+  const message =
+    status === 'approved'
+      ? 'এই ভর্তি আবেদন অনুমোদন করতে চান?'
+      : 'এই ভর্তি আবেদন বাতিল করতে চান?';
+
+  if(!confirm(message)) return;
+
+  const {error} = await sb
+    .from('admissions')
+    .update({status:status})
+    .eq('id',id);
+
+  if(error){
+    show($('admissionAdminMessage'),error.message,true);
+    return;
+  }
+
+  show(
+    $('admissionAdminMessage'),
+    status === 'approved'
+      ? 'ভর্তি আবেদন অনুমোদন করা হয়েছে।'
+      : 'ভর্তি আবেদন বাতিল করা হয়েছে।'
+  );
+
+  await refreshAdmin();
+}
+
+/* =========================================
+   ৮. অ্যাডমিন সেশন যাচাই
+========================================= */
+
+async function checkSession(){
+
+  if(!sb) return;
+
+  const {data:{session},error:sessionError} =
+    await sb.auth.getSession();
+
+  if(sessionError){
+    console.error(sessionError);
+    return;
+  }
+
+  if(!session){
+    $('loginBox').classList.remove('hidden');
+    $('adminPanel').classList.add('hidden');
+    return;
+  }
+
+  const {data:profile,error} = await sb
+    .from('profiles')
+    .select('full_name,role')
+    .eq('user_id',session.user.id)
+    .maybeSingle();
+
+  const allowedRoles = [
+    'super_admin',
+    'muhtamim',
+    'nazem'
+  ];
+
+  if(error || !profile || !allowedRoles.includes(profile.role)){
+
+    await sb.auth.signOut();
+
+    $('loginBox').classList.remove('hidden');
+    $('adminPanel').classList.add('hidden');
+
+    show(
+      $('loginMessage'),
+      'আপনার অ্যাডমিন অনুমতি নেই।',
+      true
+    );
+
+    return;
+  }
+
+  currentProfile = profile;
+
+  $('loginBox').classList.add('hidden');
+  $('resetBox').classList.add('hidden');
+  $('adminPanel').classList.remove('hidden');
+
+  $('adminWelcome').textContent =
+    'স্বাগতম, ' +
+    (profile.full_name || 'অ্যাডমিন') +
+    ' (' + profile.role + ')';
+
+  await refreshAdmin();
+}
+
+/* =========================================
+   ৯. অ্যাডমিন লগইন
+========================================= */
+
+$('loginForm').addEventListener('submit',async function(e){
+
+  e.preventDefault();
+
+  if(!sb){
+    show($('loginMessage'),'Supabase সংযোগ পাওয়া যায়নি।',true);
+    return;
+  }
+
+  const button = $('loginButton');
+  button.disabled = true;
+  button.textContent = 'লগইন হচ্ছে...';
+
+  const email = $('loginEmail').value.trim();
+  const password = $('loginPassword').value;
+
+  const {error} = await sb.auth.signInWithPassword({
+    email,
+    password
   });
 
-  if(!data||!data.length){
-    rows.innerHTML='<tr><td colspan="5">কোনো শিক্ষার্থী পাওয়া যায়নি।</td></tr>';
+  button.disabled = false;
+  button.textContent = 'লগইন';
+
+  if(error){
+    show($('loginMessage'),error.message,true);
+    return;
   }
+
+  show($('loginMessage'),'লগইন সফল হয়েছে।');
+  await checkSession();
+
+});
+
+/* =========================================
+   ১০. পাসওয়ার্ড ভুলে গেলে
+========================================= */
+
+$('forgotPassword').addEventListener('click',async function(){
+
+  if(!sb){
+    show($('loginMessage'),'Supabase সংযোগ পাওয়া যায়নি।',true);
+    return;
+  }
+
+  const email = $('loginEmail').value.trim();
+
+  if(!email){
+    show($('loginMessage'),'প্রথমে ইমেইল লিখুন।',true);
+    return;
+  }
+
+  const {error} = await sb.auth.resetPasswordForEmail(email,{
+    redirectTo:'https://jamea-hussainia-dhakauttor-ranaping.vercel.app/'
+  });
+
+  if(error){
+    show($('loginMessage'),error.message,true);
+  }else{
+    show(
+      $('loginMessage'),
+      'পাসওয়ার্ড পরিবর্তনের লিংক আপনার ইমেইলে পাঠানো হয়েছে।'
+    );
+  }
+
+});
+
+/* =========================================
+   ১১. নতুন পাসওয়ার্ড সংরক্ষণ
+========================================= */
+
+$('resetPasswordForm').addEventListener('submit',async function(e){
+
+  e.preventDefault();
+
+  const password = $('newPassword').value;
+  const confirmPassword = $('confirmPassword').value;
+
+  if(password !== confirmPassword){
+    show($('resetMessage'),'দুটি পাসওয়ার্ড মিলছে না।',true);
+    return;
+  }
+
+  const {error} = await sb.auth.updateUser({
+    password:password
+  });
+
+  if(error){
+    show($('resetMessage'),error.message,true);
+    return;
+  }
+
+  show($('resetMessage'),'পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে।');
+
+  await sb.auth.signOut();
+
+  $('resetPasswordForm').reset();
+  $('resetBox').classList.add('hidden');
+  $('loginBox').classList.remove('hidden');
+
+});
+
+/* =========================================
+   ১২. অ্যাডমিন লগআউট
+========================================= */
+
+$('logoutButton').addEventListener('click',async function(){
+
+  if(!sb) return;
+
+  const {error} = await sb.auth.signOut();
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  currentProfile = null;
+
+  $('adminPanel').classList.add('hidden');
+  $('loginBox').classList.remove('hidden');
+
+});
+
+/* =========================================
+   ১৩. নোটিশ প্রকাশ
+========================================= */
+
+$('noticeForm').addEventListener('submit',async function(e){
+
+  e.preventDefault();
+
+  if(!sb){
+    show($('noticeMessage'),'Supabase সংযোগ পাওয়া যায়নি।',true);
+    return;
+  }
+
+  const form = this;
+  const data = new FormData(form);
+
+  const button = $('noticeSubmit');
+  button.disabled = true;
+  button.textContent = 'প্রকাশ হচ্ছে...';
+
+  const {error} = await sb
+    .from('notices')
+    .insert([{
+      title:String(data.get('title') || '').trim(),
+      body:String(data.get('body') || '').trim(),
+      status:'published',
+      publish_at:new Date().toISOString()
+    }]);
+
+  button.disabled = false;
+  button.textContent = 'নোটিশ প্রকাশ করুন';
+
+  if(error){
+    show($('noticeMessage'),error.message,true);
+    return;
+  }
+
+  form.reset();
+
+  show($('noticeMessage'),'নোটিশ সফলভাবে প্রকাশ হয়েছে।');
+
+  await refreshAdmin();
+  await loadPublic();
+
+});
+
+/* =========================================
+   ১৪. ওয়েবসাইট চালু
+========================================= */
+
+$('currentYear').textContent = new Date().getFullYear();
+
+if(!sb){
+  show(
+    $('loginMessage'),
+    'Supabase configuration পাওয়া যায়নি। config.js পরীক্ষা করুন।',
+    true
+  );
 }
- */
- /*OLD STUDENT LIST FUNCTION END*/
- 
- async function updateAdmissionStatus(id,status){const label=status==='approved'?'অনুমোদন':'বাতিল';if(!confirm('আপনি কি আবেদনটি '+label+' করতে চান?'))return;const {error}=await sb.from('admissions').update({status}).eq('id',id);if(error){alert('আবেদনের অবস্থা পরিবর্তন হয়নি: '+error.message);return}alert('আবেদনের অবস্থা '+(status==='approved'?'অনুমোদিত':'বাতিল')+' হয়েছে।');await refreshAdmin()}
-async function checkSession(){if(!sb)return;const {data:{session}}=await sb.auth.getSession();if(!session)return;const {data:profile,error}=await sb.from('profiles').select('full_name,role').eq('user_id',session.user.id).maybeSingle();if(error){return show($('loginMessage'),'প্রোফাইল যাচাই করা যায়নি: '+error.message,true)}if(!profile||!['super_admin','muhtamim','nazem'].includes(profile.role)){await sb.auth.signOut();return show($('loginMessage'),'এই অ্যাকাউন্টে অ্যাডমিন অনুমতি নেই। profiles টেবিলের অনুমতি/রোল যাচাই করতে হবে।',true)}currentProfile=profile;$('loginForm').classList.add('hidden');$('resetPasswordForm').classList.add('hidden');$('adminPanel').classList.remove('hidden');$('adminWelcome').textContent='স্বাগতম, '+(profile.full_name||session.user.email)+' ('+profile.role+')';await refreshAdmin()}
-$('forgotPasswordButton').addEventListener('click',async()=>{if(!sb)return show($('loginMessage'),'Supabase সংযোগ সেটআপ করা হয়নি।',true);const email=$('loginForm').querySelector('input[name="email"]').value.trim();if(!email)return show($('loginMessage'),'আগে আপনার ইমেইল ঠিকানাটি লিখুন।',true);const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://jamea-hussainia-dhakauttor-ranaping.vercel.app/'});if(error)return show($('loginMessage'),'রিকভারি ইমেইল পাঠানো যায়নি: '+error.message,true);show($('loginMessage'),'পাসওয়ার্ড পরিবর্তনের লিংক আপনার ইমেইলে পাঠানো হয়েছে। ইনবক্স ও Spam ফোল্ডার দেখুন।')});
-$('resetPasswordForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return show($('resetPasswordMessage'),'Supabase সংযোগ পাওয়া যায়নি।',true);const f=new FormData(e.currentTarget);const password=String(f.get('new_password')||'');if(password!==String(f.get('confirm_password')||''))return show($('resetPasswordMessage'),'দুইটি পাসওয়ার্ড মিলেনি। আবার লিখুন।',true);const {error}=await sb.auth.updateUser({password});if(error)return show($('resetPasswordMessage'),'পাসওয়ার্ড পরিবর্তন হয়নি: '+error.message,true);show($('resetPasswordMessage'),'আলহামদুলিল্লাহ! পাসওয়ার্ড পরিবর্তন হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে লগইন করুন।');await sb.auth.signOut();$('resetPasswordForm').classList.add('hidden');$('loginForm').classList.remove('hidden')});
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return show($('loginMessage'),'Supabase সংযোগ সেটআপ করা হয়নি।',true);const f=new FormData(e.target);const {error}=await sb.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(error)return show($('loginMessage'),'লগইন হয়নি: '+error.message,true);await checkSession()});
-$('logoutButton').onclick=async()=>{await sb.auth.signOut();$('adminPanel').classList.add('hidden');$('loginForm').classList.remove('hidden')};
-$('noticeForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);const {error}=await sb.from('notices').insert({title:f.get('title'),body:f.get('body'),status:'published',publish_at:new Date().toISOString()});if(error)return show($('noticeMessage'),'নোটিশ প্রকাশ হয়নি: '+error.message,true);e.target.reset();show($('noticeMessage'),'নোটিশ প্রকাশিত হয়েছে।');await refreshAdmin();await loadPublic()});
-if(!sb){$('admissionMessage').textContent='';$('loginMessage').textContent='ডেটাবেজ সংযোগ কনফিগার করার অপেক্ষায়।'}loadPublic();if(recoveryMode){$('loginForm').classList.add('hidden');$('resetPasswordForm').classList.remove('hidden')}else{checkSession()}
-</script></body></html>
+
+loadPublic();
+
+if(recoveryMode){
+  $('loginBox').classList.add('hidden');
+  $('resetBox').classList.remove('hidden');
+}else{
+  checkSession();
+}
+
+</script>
+
+</body>
+</html>
