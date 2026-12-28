@@ -547,6 +547,153 @@ footer p{
     gap:9px;
   }
 }
+
+
+/* =================================
+   মাদরাসার হোমপেজ স্লাইডার ডিজাইন
+================================= */
+
+.hero-slider {
+  width: 100%;
+  height: 480px;
+  position: relative;
+  overflow: hidden;
+  background: #123b2c;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.hero-slide.active {
+  opacity: 1;
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ছবির ওপর অন্ধকার আবরণ */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  color: white;
+  background: linear-gradient(
+    rgba(0, 0, 0, 0.35),
+    rgba(0, 0, 0, 0.65)
+  );
+}
+
+.hero-overlay h2 {
+  font-size: 34px;
+  margin: 15px 0;
+}
+
+.hero-overlay p {
+  max-width: 700px;
+  line-height: 1.9;
+}
+
+.hero-tag {
+  background: #b58b35;
+  padding: 8px 22px;
+  border-radius: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* স্লাইডার আগের ও পরের বাটন */
+.slider-prev,
+.slider-next {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 13px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.slider-prev {
+  left: 15px;
+}
+
+.slider-next {
+  right: 15px;
+}
+
+/* নিচের ডট */
+.slider-dots {
+  position: absolute;
+  z-index: 5;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.slider-dot {
+  width: 11px;
+  height: 11px;
+  background: white;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0.5;
+}
+
+.slider-dot.active {
+  opacity: 1;
+  background: #d6ad48;
+}
+
+/* মোবাইলের জন্য */
+@media (max-width: 600px) {
+  .hero-slider {
+    height: 380px;
+  }
+
+  .hero-overlay h2 {
+    font-size: 23px;
+  }
+
+  .hero-overlay p {
+    font-size: 14px;
+  }
+
+  .slider-prev,
+  .slider-next {
+    padding: 9px;
+  }
+}
+/*-- =====================================
+     স্লাইডার শেষ
+===================================== --*/
+
+   
 </style>
 </head>
 
@@ -583,10 +730,86 @@ footer p{
   </div>
 </nav>
 
+   
+
+ <!--  এখানে বসালে মনে হয় ভালো হবে-->
+
+   
+<!-- =====================================
+     মাদরাসার হোমপেজ: ৫ ছবির পূর্ণ প্রস্থের স্লাইডার
+===================================== -->
+
+<div class="hero-slider" id="home">
+
+  <!-- ছবিগুলো GitHub-এর assets ফোল্ডারে রাখবেন।
+       পরে শুধু নিচের ফাইলের নাম পরিবর্তন করলেই ছবি বদলাবে। -->
+
+  <div class="hero-slide active">
+    <img src="assets/slider-1.jpg" alt="মক্কা ও কাবা শরিফ">
+  </div>
+
+  <div class="hero-slide">
+    <img src="assets/slider-2.jpg" alt="মদিনা ও মসজিদে নববী">
+  </div>
+
+  <div class="hero-slide">
+    <img src="assets/slider-3.jpg" alt="মসজিদুল আকসা">
+  </div>
+
+  <div class="hero-slide">
+    <img src="assets/slider-4.jpg" alt="দারুল উলুম দেওবন্দ">
+  </div>
+
+  <div class="hero-slide">
+    <img src="assets/slider-5.jpg" alt="দেওবন্দ মাদরাসা ক্যাম্পাস">
+  </div>
+
+  <!-- ছবির ওপর কালো আবরণ ও মাদরাসার পরিচিতি -->
+  <div class="hero-overlay">
+
+    <span class="hero-tag">আহলান ওয়া সাহলান</span>
+
+    <h2>ইলমে দ্বীন শিক্ষার এক বিশ্বস্ত প্রতিষ্ঠান</h2>
+
+    <p>
+      কুরআন-সুন্নাহর আলোকে শিক্ষার্থীদের দ্বীনি শিক্ষা,
+      নৈতিকতা ও আদর্শ চরিত্র গঠনে আমরা প্রতিশ্রুতিবদ্ধ।
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#admission">ভর্তি আবেদন করুন</a>
+      <a class="secondary" href="#about">মাদরাসা সম্পর্কে</a>
+    </div>
+
+  </div>
+
+  <!-- আগের ও পরের ছবি দেখার বাটন -->
+  <button type="button" class="slider-prev"
+          onclick="changeSlide(-1)">❮</button>
+
+  <button type="button" class="slider-next"
+          onclick="changeSlide(1)">❯</button>
+
+  <!-- ছবির অবস্থান বোঝার ডট -->
+  <div class="slider-dots">
+    <span class="slider-dot active" onclick="showSlide(0)"></span>
+    <span class="slider-dot" onclick="showSlide(1)"></span>
+    <span class="slider-dot" onclick="showSlide(2)"></span>
+    <span class="slider-dot" onclick="showSlide(3)"></span>
+    <span class="slider-dot" onclick="showSlide(4)"></span>
+  </div>
+
+</div>
+
+<!-- =====================================
+     স্লাইডার শেষ
+===================================== -->
+
+
 <!-- ==============================
      হোম পেজ
 ============================== -->
-<div class="hero" id="home">
+<!--<div class="hero" id="home">-->
   <div class="container hero-inner">
     <div>
       <span class="hero-tag">আহলান ওয়া সাহলান</span>
@@ -610,7 +833,7 @@ footer p{
       >
     </div>
   </div>
-</div>
+<!--</div>-->
 
 <!-- ==============================
      পরিচিতি
