@@ -648,28 +648,163 @@ footer p{
 /* স্লাইডারের ডট বাটন */
 .slider-dots {
   position: absolute;
-  z-index: 10;
-  bottom: 18px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  padding: 10px;
+
+/* =================================
+   মাদরাসার হোমপেজ স্লাইডার ডিজাইন
+================================= */
+
+.hero-slider {
+  width: 100%;
+  height: 480px;
+  position: relative;
+  overflow: hidden;
+  background: #123b2c;
 }
 
-.slider-dot {
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.hero-slide.active {
+  opacity: 1;
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ছবির ওপর অন্ধকার আবরণ */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  color: white;
+  background: linear-gradient(
+    rgba(0, 0, 0, 0.35),
+    rgba(0, 0, 0, 0.65)
+  );
+}
+
+.hero-overlay h2 {
+  font-size: 34px;
+  margin: 15px 0;
+}
+
+.hero-overlay p {
+  max-width: 700px;
+  line-height: 1.9;
+}
+
+/* পরিচিতির ছোট ট্যাগ */
+.hero-overlay .hero-tag {
+  background: #b58b35;
+  padding: 8px 22px;
+  border-radius: 30px;
+}
+
+/* ভর্তি ও পরিচিতি বাটন দুই পাশে */
+.hero-overlay .hero-buttons {
+  position: absolute;
+  z-index: 8;
+  bottom: 55px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding: 0 55px;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-overlay .hero-buttons a {
+  display: inline-block;
+  padding: 11px 17px;
+  border-radius: 7px;
+  background: #d5a52b;
+  color: #222;
+  font-weight: bold;
+  box-shadow: 0 3px 10px #0006;
+}
+
+.hero-overlay .hero-buttons a.secondary {
+  background: #ffffff;
+  color: #075b42;
+}
+
+/* স্লাইডার আগের ও পরের বাটন */
+.slider-prev,
+.slider-next {
+  position: absolute;
+  z-index: 9;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.75);
+  color: white;
+  border: 2px solid white;
+  padding: 13px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.slider-prev {
+  left: 15px;
+}
+
+.slider-next {
+  right: 15px;
+}
+
+/* পাঁচটি ডটের দৃশ্যমান জায়গা */
+.slider-dots {
+  position: absolute;
+  z-index: 15;
+  bottom: 10px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 18px;
+  background: rgba(0,0,0,0.85);
+  border: 1px solid #d6ad48;
+  border-radius: 30px;
+  min-height: 38px;
+}
+
+/* নিষ্ক্রিয় ডট */
+.slider-dots .slider-dot {
+  display: block;
+  flex: 0 0 14px;
   width: 14px;
   height: 14px;
-  background: #777777;
-  border: 2px solid #ffffff;
+  padding: 0;
+  margin: 0;
+  background: #ffffff;
+  border: 2px solid #d6ad48;
   border-radius: 50%;
   cursor: pointer;
   opacity: 1;
   box-shadow: 0 0 5px #000000;
 }
 
-.slider-dot.active {
+/* সক্রিয় ডট */
+.slider-dots .slider-dot.active {
   background: #ffcc33;
   border: 2px solid #ffffff;
   transform: scale(1.3);
@@ -677,8 +812,13 @@ footer p{
 
 /* মোবাইলের জন্য */
 @media (max-width: 600px) {
+
   .hero-slider {
     height: 380px;
+  }
+
+  .hero-overlay {
+    padding: 15px;
   }
 
   .hero-overlay h2 {
@@ -689,17 +829,35 @@ footer p{
     font-size: 14px;
   }
 
+  .hero-overlay .hero-buttons {
+    bottom: 55px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .hero-overlay .hero-buttons a {
+    font-size: 12px;
+    padding: 9px 10px;
+  }
+
   .slider-prev,
   .slider-next {
     padding: 9px;
   }
-}
-/*-- =====================================
-     স্লাইডার শেষ
-===================================== --*/
 
-   
+  .slider-dots {
+    bottom: 9px;
+    padding: 9px 15px;
+    gap: 11px;
+  }
+}
+
+/* =================================
+   স্লাইডার ডিজাইন শেষ
+================================= */
+
 </style>
+   
 </head>
 
 <body>
