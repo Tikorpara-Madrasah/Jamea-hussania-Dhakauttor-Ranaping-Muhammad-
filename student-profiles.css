@@ -1,4 +1,491 @@
+*{box-sizing:border-box}
 
+body{
+  margin:0;
+  padding:15px;
+  font-family:Arial,sans-serif;
+  background:#f3f7f4;
+  color:#18352a;
+}
+
+.container{
+  max-width:950px;
+  margin:auto;
+}
+
+h2{
+  text-align:center;
+  color:#176b43;
+}
+
+.box{
+  background:white;
+  padding:16px;
+  margin:14px 0;
+  border-radius:10px;
+  box-shadow:0 2px 8px #0001;
+}
+
+input,select,textarea{
+  width:100%;
+  padding:11px;
+  margin:6px 0 13px;
+  border:1px solid #bbb;
+  border-radius:6px;
+  font-size:15px;
+}
+
+label{
+  font-weight:bold;
+  font-size:14px;
+}
+
+button{
+  background:#176b43;
+  color:white;
+  border:0;
+  padding:11px 17px;
+  border-radius:6px;
+  font-size:15px;
+  cursor:pointer;
+  margin:4px;
+}
+
+button:disabled{opacity:.5}
+
+.result{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:#edf6ef;
+  color:#174b32;
+  border:1px solid #c9dfd0;
+  margin:5px 0;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+   /* প্রোফাইল পিকচার ডিজাইন */
+/*
+.photo{
+  width:130px;
+  height:150px;
+  object-fit:cover;
+  border:3px solid #198754;
+  border-radius:12px;
+  display:block;
+  margin:10px auto;
+  background:#f1f1f1;
+}
+  .photo{
+  width:130px;
+  height:130px;
+  object-fit:cover;
+  border:3px solid #198754;
+  border-radius:50%;
+  display:block;
+  margin:10px auto;
+  background:#f1f1f1;
+}
+*/
+
+  /* শিক্ষার্থীর ছবি গোলাকার করা */
+/*
+  .photo{
+  width:130px;
+  height:130px;
+  object-fit:cover;
+  border-radius:50%;
+  display:block;
+  margin:14px auto;
+  padding:5px;
+  background:linear-gradient(
+    135deg,
+    #00c6ff,
+    #00e676,
+    #8e44ad,
+    #00c6ff
+  );
+  background-size:300% 300%;
+  animation:waterWave 4s ease infinite;
+  box-shadow:
+    0 0 10px rgba(0,198,255,.5),
+    0 0 20px rgba(0,230,118,.3);
+}
+
+@keyframes waterWave{
+  0%{
+    background-position:0% 50%;
+  }
+  50%{
+    background-position:100% 50%;
+  }
+  100%{
+    background-position:0% 50%;
+  }
+}
+
+     ২. রয়্যাল গোল্ড ডিজাইন */
+/*
+.photo{
+  width:130px;
+  height:130px;
+  object-fit:cover;
+  border-radius:50%;
+  display:block;
+  margin:14px auto;
+  padding:5px;
+  border:3px solid #d4af37;
+  outline:3px solid #14532d;
+  outline-offset:3px;
+  background:#f5e6a8;
+  box-shadow:
+    0 0 8px #d4af37,
+    0 0 18px rgba(20,83,45,.5);
+}
+  */
+
+
+  /* ৫. ইসলামিক রয়্যাল ডিজাইন */
+/*
+.photo{
+  width:130px;
+  height:130px;
+  object-fit:cover;
+  border-radius:50%;
+  display:block;
+  margin:16px auto;
+  padding:5px;
+  border:4px double #d4af37;
+  outline:3px solid #075b3c;
+  outline-offset:4px;
+  background:linear-gradient(
+    135deg,
+    #064e3b,
+    #d4af37,
+    #064e3b
+  );
+  box-shadow:
+    0 0 10px rgba(212,175,55,.6),
+    0 0 18px rgba(6,78,59,.5);
+} */
+/* =================================
+   ৫. গ্লাস গ্লো ডিজাইন
+   ================================= */
+
+
+
+/* =================================
+   ৬. ইসলামিক রয়্যাল ডিজাইন
+   ================================= */
+
+/*
+.photo{
+  width:130px;
+  height:130px;
+  object-fit:cover;
+  border-radius:50%;
+  display:block;
+  margin:16px auto;
+  padding:5px;
+  border:4px double #d4af37;
+  outline:3px solid #075b3c;
+  outline-offset:4px;
+  background:linear-gradient(
+    135deg,
+    #064e3b,
+    #d4af37,
+    #064e3b
+  );
+  box-shadow:
+    0 0 10px rgba(212,175,55,.6),
+    0 0 18px rgba(6,78,59,.5);
+}
+*/
+  
+  /* শিক্ষার্থীর ছবির রাজকীয় গোল্ডেন-সিলভার ফ্রেম */
+.photo{
+  width:150px;
+  height:150px;
+  object-fit:cover;
+  border-radius:50%;
+  display:block;
+  margin:20px auto;
+  padding:7px;
+  border:4px solid #d4af37;
+  outline:3px solid #e8e3d5;
+  outline-offset:4px;
+  background:linear-gradient(
+    135deg,
+    #fff8dc,
+    #c5a34a,
+    #f8edc5,
+    #9b854d
+  );
+  box-shadow:
+    0 0 0 2px #806b35,
+    0 5px 18px rgba(90,70,20,.30),
+    0 0 22px rgba(212,175,55,.35);
+}
+  /*প্রোফাইল পিকচার ডিজাইন*/
+.note{
+  color:#666;
+  font-size:13px;
+}
+
+#message{
+  font-weight:bold;
+  margin:10px 0;
+}
+
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+}
+
+
+/* শিক্ষার্থীর ক্যাটাগরি অনুযায়ী ছবি ডিজাইন */
+
+#profileViewPhoto{
+  width:145px;
+  height:145px;
+  object-fit:cover;
+  border-radius:50%;
+  padding:6px;
+  background:linear-gradient(135deg,#d4af37,#fff2bd,#a88b43);
+  border:4px solid #d4af37;
+  box-shadow:0 4px 15px rgba(0,0,0,.18);
+}
+
+/* ক্যাটাগরি পরিচিতি */
+.category-badge{
+  display:inline-block;
+  padding:8px 20px;
+  margin:10px auto;
+  border-radius:25px;
+  font-weight:bold;
+  border:2px solid #c5a34a;
+  background:linear-gradient(135deg,#fffdf5,#e8dfc5);
+  color:#69521d;
+}
+
+/* ক্যাটাগরি অনুযায়ী রং */
+.category-very_good{border-color:#16834a;background:#e5f7eb;color:#126438}
+.category-good{border-color:#287bd1;background:#e8f2ff;color:#17599d}
+.category-average{border-color:#65a64b;background:#eff8e9;color:#427b2d}
+.category-accused{border-color:#d33;background:#fff0f0;color:#b00000}
+.category-expelled{border-color:#888;background:#e5e5e5;color:#555}
+.category-mumtaz{border-color:#d4af37;background:#fff4cc;color:#8b6810}
+.category-jayid_jiddan{border-color:#3478cc;background:#eaf2ff;color:#245a9e}
+.category-jiddan{border-color:#32965a;background:#e8f7ed;color:#216b3d}
+.category-maqbul{border-color:#df8585;background:#fff0f0;color:#b45c5c}
+.category-rasib{border-color:#999;background:#eee;color:#555}
+
+
+  /* ছবির ফ্রেম ক্যাটাগরি অনুযায়ী পরিবর্তন */
+
+#profileViewPhoto.category-very_good{
+  border:5px solid #16834a;
+  box-shadow:0 0 14px #16834a;
+}
+
+#profileViewPhoto.category-good{
+  border:5px solid #287bd1;
+  box-shadow:0 0 12px #287bd1;
+}
+
+#profileViewPhoto.category-average{
+  border:5px solid #65a64b;
+}
+
+#profileViewPhoto.category-accused{
+  border:5px solid #d33;
+  box-shadow:0 0 12px #d33;
+}
+
+#profileViewPhoto.category-expelled{
+  border:5px solid #888;
+  filter:grayscale(70%);
+}
+
+#profileViewPhoto.category-mumtaz{
+  border:5px solid #d4af37;
+  box-shadow:0 0 16px #d4af37;
+}
+
+#profileViewPhoto.category-jayid_jiddan{
+  border:5px solid #3478cc;
+  box-shadow:0 0 12px #3478cc;
+}
+
+#profileViewPhoto.category-jiddan{
+  border:5px solid #32965a;
+}
+
+#profileViewPhoto.category-maqbul{
+  border:5px solid #df8585;
+}
+
+#profileViewPhoto.category-rasib{
+  border:5px solid #999;
+  filter:grayscale(100%);
+}
+
+  /* ক্যাটাগরি অনুযায়ী রাজকীয় ছবির ফ্রেম */
+
+#profileViewPhoto.category-very_good{
+  border-color:#16834a;
+  box-shadow:0 0 0 2px #d4af37,0 0 20px #16834a;
+}
+
+#profileViewPhoto.category-good{
+  border-color:#287bd1;
+  box-shadow:0 0 0 2px #d4af37,0 0 16px #287bd1;
+}
+
+#profileViewPhoto.category-average{
+  border-color:#65a64b;
+  box-shadow:0 0 0 2px #d4af37,0 0 14px #65a64b;
+}
+
+#profileViewPhoto.category-accused{
+  border-color:#d33;
+  box-shadow:0 0 0 2px #d4af37,0 0 16px #d33;
+}
+
+#profileViewPhoto.category-expelled{
+  border-color:#888;
+  filter:grayscale(70%);
+  box-shadow:0 0 0 2px #bbb,0 0 14px #888;
+}
+
+#profileViewPhoto.category-mumtaz{
+  border-color:#d4af37;
+  box-shadow:0 0 0 3px #fff0b0,0 0 22px #d4af37;
+}
+
+#profileViewPhoto.category-jayid_jiddan{
+  border-color:#3478cc;
+  box-shadow:0 0 0 2px #d4af37,0 0 18px #3478cc;
+}
+
+#profileViewPhoto.category-jiddan{
+  border-color:#32965a;
+  box-shadow:0 0 0 2px #d4af37,0 0 16px #32965a;
+}
+
+#profileViewPhoto.category-maqbul{
+  border-color:#df8585;
+  box-shadow:0 0 0 2px #d4af37,0 0 14px #df8585;
+}
+
+#profileViewPhoto.category-rasib{
+  border-color:#999;
+  filter:grayscale(100%);
+  box-shadow:0 0 0 2px #bbb,0 0 12px #999;
+}
+
+  
+
+  /* শিক্ষার্থীর ক্যাটাগরি ব্যাজের রাজকীয় ডিজাইন */
+
+.category-badge{
+  display:table;
+  margin:14px auto;
+  padding:9px 24px;
+  border-radius:30px;
+  font-size:16px;
+  font-weight:bold;
+  border:2px solid #c5a34a;
+  outline:2px solid #eee5c8;
+  outline-offset:3px;
+  background:linear-gradient(135deg,#fffdf5,#e8dfc5);
+  color:#69521d;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+
+  /* অ্যানিমেটেড মেডেল রিং */
+
+.photo-medal{
+  width:190px;
+  height:190px;
+  position:relative;
+  margin:22px auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.medal-ring{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:6px solid transparent;
+  background:
+    conic-gradient(
+      #d4af37,
+      #fff4bd,
+      #a88b43,
+      #ffffff,
+      #d4af37
+    ) border-box;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) padding-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  animation:ringRotate 8s linear infinite,
+            ringGlow 3s ease-in-out infinite;
+}
+
+.photo-medal .photo{
+  position:absolute;
+  width:145px;
+  height:145px;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  margin:0;
+  z-index:2;
+}
+
+@keyframes ringRotate{
+  to{transform:rotate(360deg)}
+}
+
+@keyframes ringGlow{
+  0%,100%{filter:brightness(1)}
+  50%{filter:brightness(1.5)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .medal-ring{
+    animation:none;
+  }
+}
+/* =================================
+   ১০ ক্যাটাগরির অ্যানিমেটেড রিং
+================================= */
+
+/* ১. খুব ভালো — Emerald Diamond */
+.photo-medal.category-very_good .medal-ring{
+  background:conic-gradient(
+    #087b42,#d4af37,#7dffb2,#fff0a0,#087b42
+  );
+  animation:ringRotate 5s linear infinite,
+            ringGlow 2s ease-in-out infinite;
+}
+
+/* ২. মুমতাজ — Royal Gold Star */
+.photo-medal.category-mumtaz .medal-ring{
+  background:conic-gradient(
+    #fff0a0,#d4af37,#fff,#a87910,#fff0a0
+  );
+  animation:ringRotate 3s linear infinite,
+            ringGlow 1.5s ease-in-out infinite;
+}
 
 /* ৩. ভালো — Blue Shield */
 .photo-medal.category-good .medal-ring{
@@ -75,27 +562,5 @@
   .photo-medal .medal-ring{
     animation:none !important;
   }
-}
-/* মুমতাজ: রাজকীয় গোল্ডেন ডাবল রিং */
-.photo-medal.category-mumtaz{
-  background:transparent !important;
-  border-radius:50%;
-  box-shadow:none !important;
-  overflow:visible;
-}
-
-.photo-medal.category-mumtaz .medal-ring{
-  border-radius:50%;
-  border:7px solid transparent;
-  background:conic-gradient(
-    #fff8c9,
-    #d4af37,
-    #fff1a8,
-    #a87908,
-    #fff8c9
-  ) border-box;
-  box-shadow:
-    0 0 12px rgba(212,175,55,.65),
-    0 0 25px rgba(212,175,55,.35);
 }
   
