@@ -644,7 +644,7 @@ footer p{
   right: 15px;
 }
 
-/* নিচের ডট */
+//* নিচের পাঁচটি ডট বাটন */
 .slider-dots {
   position: absolute;
   z-index: 5;
@@ -653,21 +653,25 @@ footer p{
   right: 0;
   display: flex;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .slider-dot {
-  width: 11px;
-  height: 11px;
-  background: white;
+  width: 13px;
+  height: 13px;
+  background: #ffffff;
+  border: 2px solid #b58b35;
   border-radius: 50%;
   cursor: pointer;
-  opacity: 0.5;
+  opacity: 1;
+  transition: 0.3s ease;
 }
 
+/* সক্রিয় ডট */
 .slider-dot.active {
-  opacity: 1;
   background: #d6ad48;
+  border: 2px solid #ffffff;
+  transform: scale(1.25);
 }
 
 /* মোবাইলের জন্য */
