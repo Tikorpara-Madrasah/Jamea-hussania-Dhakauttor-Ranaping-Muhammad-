@@ -625,21 +625,36 @@ footer p{
 .slider-prev,
 .slider-next {
   position: absolute;
-  z-index: 4;
+  z-index: 10;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(0,0,0,0.5);
+  background: rgba(0,0,0,0.75);
   color: white;
-  border: none;
-  padding: 13px;
+  border: 2px solid white;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   cursor: pointer;
   border-radius: 50%;
+  font-size: 18px;
 }
 
 .slider-prev {
   left: 15px;
 }
 
+.slider-next {
+  right: 15px;
+}
+
+.slider-prev:hover,
+.slider-next:hover {
+  background: #d5a52b;
+  color: #222;
+}
 
 
 /* নিচের পাঁচটি ডট বাটন */
