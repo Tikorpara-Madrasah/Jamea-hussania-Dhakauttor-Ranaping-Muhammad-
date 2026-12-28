@@ -1937,6 +1937,50 @@ if(recoveryMode){
   checkSession();
 }
 
+   
+/* =================================
+   মাদরাসার হোমপেজ স্লাইডার চালু
+================================= */
+
+let currentSlide = 0;
+
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.slider-dot');
+
+// নির্দিষ্ট ছবি দেখানো
+function showSlide(index) {
+
+  if (!slides.length) return;
+
+  currentSlide = (index + slides.length) % slides.length;
+
+  slides.forEach((slide, i) => {
+    slide.classList.toggle('active', i === currentSlide);
+  });
+
+  dots.forEach((dot, i) => {
+    dot.classList.toggle('active', i === currentSlide);
+  });
+}
+
+// আগের ও পরের ছবি
+function changeSlide(direction) {
+  showSlide(currentSlide + direction);
+}
+
+// প্রতি ৫ সেকেন্ডে ছবি পরিবর্তন
+if (slides.length > 1) {
+  setInterval(() => {
+    changeSlide(1);
+  }, 5000);
+}
+
+// প্রথম ছবি দেখানো
+showSlide(0);
+
+/* =================================
+   মাদরাসার হোমপেজ স্লাইডার সমাপ্ত
+================================= */
 </script>
 
 </body>
