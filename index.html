@@ -953,15 +953,26 @@ footer p{
   <button type="button" class="slider-next"
           onclick="changeSlide(1)">❯</button>
 
-  <!-- ছবির অবস্থান বোঝার ডট -->
-  <div class="slider-dots">
-    <span class="slider-dot active" onclick="showSlide(0)"></span>
-    <span class="slider-dot" onclick="showSlide(1)"></span>
-    <span class="slider-dot" onclick="showSlide(2)"></span>
-    <span class="slider-dot" onclick="showSlide(3)"></span>
-    <span class="slider-dot" onclick="showSlide(4)"></span>
-  </div>
+  
+  <!-- স্লাইডার পরিবর্তনের পাঁচটি বাটন -->
+<div class="slider-dots">
 
+  <button type="button" class="slider-dot active"
+    onclick="showSlide(0)" aria-label="প্রথম ছবি">১</button>
+
+  <button type="button" class="slider-dot"
+    onclick="showSlide(1)" aria-label="দ্বিতীয় ছবি">২</button>
+
+  <button type="button" class="slider-dot"
+    onclick="showSlide(2)" aria-label="তৃতীয় ছবি">৩</button>
+
+  <button type="button" class="slider-dot"
+    onclick="showSlide(3)" aria-label="চতুর্থ ছবি">৪</button>
+
+  <button type="button" class="slider-dot"
+    onclick="showSlide(4)" aria-label="পঞ্চম ছবি">৫</button>
+
+</div>
 </div>
 
 <!-- =====================================
