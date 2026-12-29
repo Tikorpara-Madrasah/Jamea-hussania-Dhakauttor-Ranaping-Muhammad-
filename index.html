@@ -768,6 +768,7 @@ footer p{
   color: white;
   padding: 13px;
   cursor: pointer;
+    border-radius: 50%;
   
 }
 
@@ -1212,6 +1213,8 @@ footer p{
   </div>
 </section>
 
+   
+
 <!-- ==============================
      অ্যাডমিন প্যানেল
 ============================== -->
@@ -1235,8 +1238,11 @@ footer p{
         </div>
 
         <button type="submit" id="loginButton">লগইন</button>
+
         <button type="button" id="forgotPassword"
-                class="btn-gold">পাসওয়ার্ড ভুলে গেছেন?</button>
+                class="btn-gold">
+          পাসওয়ার্ড ভুলে গেছেন?
+        </button>
 
         <div id="loginMessage" aria-live="polite"></div>
       </form>
@@ -1249,12 +1255,14 @@ footer p{
       <form id="resetPasswordForm">
         <div class="field">
           <label>নতুন পাসওয়ার্ড</label>
-          <input type="password" id="newPassword" minlength="6" required>
+          <input type="password" id="newPassword"
+                 minlength="6" required>
         </div>
 
         <div class="field">
           <label>পাসওয়ার্ড নিশ্চিত করুন</label>
-          <input type="password" id="confirmPassword" minlength="6" required>
+          <input type="password" id="confirmPassword"
+                 minlength="6" required>
         </div>
 
         <button type="submit">পাসওয়ার্ড পরিবর্তন করুন</button>
@@ -1298,7 +1306,68 @@ footer p{
           <a href="classwise-students.html">জামাতভিত্তিক শিক্ষার্থী</a>
         </div>
 
-        <button type="button" id="logoutButton" class="btn-red">
+        <!-- ==============================
+             শিক্ষক আবেদন অনুমতি ব্যবস্থাপনা
+        ============================== -->
+        <div id="teacherReviewPermissionBox"
+             class="admin-box hidden">
+
+          <h3>শিক্ষক আবেদন অনুমোদনের ক্ষমতা</h3>
+
+          <p class="muted">
+            নির্বাচিত অ্যাডমিনকে শিক্ষক আবেদন যাচাই,
+            মন্তব্য, অনুমোদন ও প্রত্যাখ্যানের ক্ষমতা
+            দিতে অথবা বন্ধ করতে পারবেন।
+          </p>
+
+          <div class="field">
+            <label for="reviewAdminSelect">
+              অ্যাডমিন নির্বাচন করুন
+            </label>
+
+            <select id="reviewAdminSelect">
+              <option value="">অ্যাডমিন নির্বাচন করুন</option>
+            </select>
+          </div>
+
+          <button type="button" id="grantReviewPermission">
+            অনুমতি চালু করুন
+          </button>
+
+          <button type="button"
+                  id="revokeReviewPermission"
+                  class="btn-red">
+            অনুমতি বন্ধ করুন
+          </button>
+
+          <div id="reviewPermissionMessage"
+               aria-live="polite"></div>
+
+          <h4>অনুমতিপ্রাপ্ত অ্যাডমিনদের তালিকা</h4>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>অ্যাডমিনের নাম</th>
+                  <th>পদবি</th>
+                  <th>অনুমতির অবস্থা</th>
+                </tr>
+              </thead>
+
+              <tbody id="reviewPermissionList">
+                <tr>
+                  <td colspan="3">তথ্য লোড হচ্ছে...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+        <!-- শিক্ষক আবেদন অনুমতি ব্যবস্থাপনা শেষ -->
+
+        <button type="button" id="logoutButton"
+                class="btn-red">
           লগআউট
         </button>
       </div>
@@ -1318,7 +1387,10 @@ footer p{
             <textarea name="body" required></textarea>
           </div>
 
-          <button type="submit" id="noticeSubmit">নোটিশ প্রকাশ করুন</button>
+          <button type="submit" id="noticeSubmit">
+            নোটিশ প্রকাশ করুন
+          </button>
+
           <div id="noticeMessage" aria-live="polite"></div>
         </form>
       </div>
@@ -1357,6 +1429,7 @@ footer p{
 <!-- ==============================
      ফুটার
 ============================== -->
+
 <footer>
   <p><strong>জামেয়া হুসাইনিয়া ঢাকাউত্তর রাণাপিং</strong></p>
   <p>টিকরপাড়া, কাউদিয়া, বিয়ানিবাজার, সিলেট</p>
@@ -2160,6 +2233,309 @@ showSlide(0);
 /* =================================
    মাদরাসার হোমপেজ স্লাইডার সমাপ্ত
 ================================= */
+
+
+/* =========================================
+   শিক্ষক আবেদন অনুমতি ব্যবস্থাপনা
+   শুধু সুপার অ্যাডমিন ব্যবহার করতে পারবেন
+========================================= */
+
+async function loadTeacherReviewPermissions(){
+
+  const permissionBox = document.getElementById(
+    'teacherReviewPermissionBox'
+  );
+
+  const adminSelect = document.getElementById(
+    'reviewAdminSelect'
+  );
+
+  const permissionList = document.getElementById(
+    'reviewPermissionList'
+  );
+
+  const message = document.getElementById(
+    'reviewPermissionMessage'
+  );
+
+  if(!permissionBox || !adminSelect || !permissionList){
+    return;
+  }
+
+  if(!sb) return;
+
+  try{
+
+    /* বর্তমান লগইন যাচাই */
+    const {data:{session}} = await sb.auth.getSession();
+
+    if(!session){
+      permissionBox.classList.add('hidden');
+      return;
+    }
+
+    /* বর্তমান ব্যবহারকারীর পদবি যাচাই */
+    const {data:currentUser,error:userError} = await sb
+      .from('profiles')
+      .select('user_id,full_name,role')
+      .eq('user_id',session.user.id)
+      .maybeSingle();
+
+    if(userError) throw userError;
+
+    /* শুধু সুপার অ্যাডমিন এই বিভাগ দেখবেন */
+    if(!currentUser || currentUser.role !== 'super_admin'){
+      permissionBox.classList.add('hidden');
+      return;
+    }
+
+    permissionBox.classList.remove('hidden');
+
+    /* অ্যাডমিনদের তালিকা সংগ্রহ */
+    const {data:admins,error:adminError} = await sb
+      .from('profiles')
+      .select('user_id,full_name,role')
+      .in('role',['muhtamim','nazem'])
+      .order('full_name');
+
+    if(adminError) throw adminError;
+
+    /* অনুমতির তথ্য সংগ্রহ */
+    const {data:permissions,error:permissionError} = await sb
+      .from('teacher_review_permissions')
+      .select('profile_id,can_review,granted_at,updated_at');
+
+    if(permissionError) throw permissionError;
+
+    const permissionMap = {};
+
+    (permissions || []).forEach(item => {
+      permissionMap[item.profile_id] = item;
+    });
+
+    /* ড্রপডাউন তৈরি */
+    adminSelect.innerHTML =
+      '<option value="">অ্যাডমিন নির্বাচন করুন</option>';
+
+    (admins || []).forEach(admin => {
+
+      const option = document.createElement('option');
+
+      option.value = admin.user_id;
+
+      option.textContent =
+        (admin.full_name || 'নাম নেই') +
+        ' (' + admin.role + ')';
+
+      adminSelect.appendChild(option);
+
+    });
+
+    /* অনুমতিপ্রাপ্ত অ্যাডমিনদের তালিকা */
+    permissionList.innerHTML = '';
+
+    if(!admins || admins.length === 0){
+
+      permissionList.innerHTML =
+        '<tr><td colspan="3">কোনো অ্যাডমিন পাওয়া যায়নি।</td></tr>';
+
+      return;
+    }
+
+    admins.forEach(admin => {
+
+      const permission = permissionMap[admin.user_id];
+
+      const tr = document.createElement('tr');
+
+      const name = document.createElement('td');
+      name.textContent = admin.full_name || 'নাম নেই';
+
+      const role = document.createElement('td');
+      role.textContent = admin.role;
+
+      const status = document.createElement('td');
+
+      if(permission && permission.can_review){
+
+        status.textContent = 'অনুমতি চালু';
+
+      }else{
+
+        status.textContent = 'অনুমতি বন্ধ';
+
+      }
+
+      tr.append(name,role,status);
+
+      permissionList.appendChild(tr);
+
+    });
+
+  }catch(error){
+
+    console.error('অনুমতি লোড সমস্যা:',error);
+
+    show(
+      message,
+      'তথ্য লোড করা যায়নি: ' + error.message,
+      true
+    );
+
+  }
+
+}
+
+
+/* =========================================
+   অনুমতি চালু ও বন্ধ করার কাজ
+========================================= */
+
+async function changeTeacherReviewPermission(enabled){
+
+  const adminSelect = document.getElementById(
+    'reviewAdminSelect'
+  );
+
+  const message = document.getElementById(
+    'reviewPermissionMessage'
+  );
+
+  const selectedId = adminSelect.value;
+
+  if(!selectedId){
+
+    show(message,'প্রথমে একজন অ্যাডমিন নির্বাচন করুন।',true);
+    return;
+
+  }
+
+  try{
+
+    const {data:{session}} = await sb.auth.getSession();
+
+    if(!session){
+      throw new Error('আপনার লগইন সেশন পাওয়া যায়নি।');
+    }
+
+    /* সুপার অ্যাডমিন যাচাই */
+    const {data:profile,error:profileError} = await sb
+      .from('profiles')
+      .select('role')
+      .eq('user_id',session.user.id)
+      .maybeSingle();
+
+    if(profileError) throw profileError;
+
+    if(!profile || profile.role !== 'super_admin'){
+      throw new Error('শুধু সুপার অ্যাডমিন এই অনুমতি পরিবর্তন করতে পারবেন।');
+    }
+
+    const {error} = await sb
+      .from('teacher_review_permissions')
+      .upsert({
+        profile_id:selectedId,
+        can_review:enabled,
+        granted_by:session.user.id,
+        granted_at:new Date().toISOString(),
+        updated_at:new Date().toISOString()
+      },{
+        onConflict:'profile_id'
+      });
+
+    if(error) throw error;
+
+    show(
+      message,
+      enabled
+        ? 'অ্যাডমিনকে শিক্ষক আবেদন পর্যালোচনার অনুমতি দেওয়া হয়েছে।'
+        : 'অ্যাডমিনের শিক্ষক আবেদন পর্যালোচনার অনুমতি বন্ধ করা হয়েছে।'
+    );
+
+    await loadTeacherReviewPermissions();
+
+  }catch(error){
+
+    console.error('অনুমতি পরিবর্তন সমস্যা:',error);
+
+    show(
+      message,
+      'অনুমতি পরিবর্তন করা যায়নি: ' + error.message,
+      true
+    );
+
+  }
+
+}
+
+
+/* =========================================
+   বাটন চালু করা
+========================================= */
+
+document.getElementById(
+  'grantReviewPermission'
+).addEventListener('click',function(){
+
+  if(confirm('নির্বাচিত অ্যাডমিনকে শিক্ষক আবেদন যাচাই, মন্তব্য এবং সিদ্ধান্ত দেওয়ার ক্ষমতা দিতে চান?')){
+
+    changeTeacherReviewPermission(true);
+
+  }
+
+});
+
+
+document.getElementById(
+  'revokeReviewPermission'
+).addEventListener('click',function(){
+
+  if(confirm('নির্বাচিত অ্যাডমিনের শিক্ষক আবেদন পর্যালোচনার ক্ষমতা বন্ধ করতে চান?')){
+
+    changeTeacherReviewPermission(false);
+
+  }
+
+});
+
+
+/* =========================================
+   লগইন ও সেশন পরিবর্তন হলে অনুমতি যাচাই
+========================================= */
+
+if(sb){
+
+  sb.auth.onAuthStateChange(function(event,session){
+
+    if(session){
+
+      setTimeout(function(){
+        loadTeacherReviewPermissions();
+      },500);
+
+    }else{
+
+      const box = document.getElementById(
+        'teacherReviewPermissionBox'
+      );
+
+      if(box){
+        box.classList.add('hidden');
+      }
+
+    }
+
+  });
+
+  /* পৃষ্ঠা খোলার সময় বর্তমান সেশন যাচাই */
+  loadTeacherReviewPermissions();
+
+}
+
+/* শিক্ষক আবেদন অনুমতি ব্যবস্থাপনা শেষ */
+
+
+
 </script>
 
 </body>
