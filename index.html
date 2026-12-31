@@ -2081,6 +2081,112 @@ async function checkSession(){
   await refreshAdmin();
 }
 
+
+/* =========================================
+   নতুন অ্যাকাউন্টের আবেদন জমা
+========================================= */
+
+$('registerForm').addEventListener('submit', async function(e){
+
+  e.preventDefault();
+
+  if(!sb){
+    show($('registerMessage'),'Supabase সংযোগ পাওয়া যায়নি।',true);
+    return;
+  }
+
+  const button = $('registerButton');
+  button.disabled = true;
+  button.textContent = 'আবেদন জমা হচ্ছে...';
+
+  const fullName = $('registerName').value.trim();
+  const email = $('registerEmail').value.trim();
+  let phone = $('registerPhone').value.trim();
+  const password = $('registerPassword').value;
+  const confirmPassword = $('registerConfirmPassword').value;
+
+  if(!email && !phone){
+    show($('registerMessage'),'ইমেইল অথবা মোবাইল নম্বর দিন।',true);
+    button.disabled = false;
+    button.textContent = 'অ্যাকাউন্টের আবেদন করুন';
+    return;
+  }
+
+  if(password !== confirmPassword){
+    show($('registerMessage'),'দুটি পাসওয়ার্ড মিলছে না।',true);
+    button.disabled = false;
+    button.textContent = 'অ্যাকাউন্টের আবেদন করুন';
+    return;
+  }
+
+  if(phone){
+    phone = phone.replace(/[\s-]/g,'');
+
+    if(/^01[3-9]\d{8}$/.test(phone)){
+      phone = '+88' + phone;
+    }else if(/^8801[3-9]\d{8}$/.test(phone)){
+      phone = '+' + phone;
+    }
+
+    if(!/^\+8801[3-9]\d{8}$/.test(phone)){
+      show($('registerMessage'),'সঠিক বাংলাদেশি মোবাইল নম্বর লিখুন।',true);
+      button.disabled = false;
+      button.textContent = 'অ্যাকাউন্টের আবেদন করুন';
+      return;
+    }
+  }
+
+  try{
+
+    const signupData = {
+      password,
+      options:{
+        data:{
+          full_name:fullName,
+          phone:phone || null
+        }
+      }
+    };
+
+    if(email){
+      signupData.email = email;
+    }else{
+      signupData.phone = phone;
+    }
+
+    const {data,error} = await sb.auth.signUp(signupData);
+
+    if(error) throw error;
+
+    if(data.session){
+      await sb.auth.signOut();
+    }
+
+    show(
+      $('registerMessage'),
+      'আপনার আবেদন জমা হয়েছে। সুপার অ্যাডমিনের অনুমোদনের অপেক্ষায় থাকুন।'
+    );
+
+    $('registerForm').reset();
+
+  }catch(error){
+
+    show(
+      $('registerMessage'),
+      'আবেদন জমা হয়নি: ' + error.message,
+      true
+    );
+
+  }finally{
+
+    button.disabled = false;
+    button.textContent = 'অ্যাকাউন্টের আবেদন করুন';
+
+  }
+
+});
+
+   
 /* =========================================
    ৯. অ্যাডমিন লগইন
 ========================================= */
