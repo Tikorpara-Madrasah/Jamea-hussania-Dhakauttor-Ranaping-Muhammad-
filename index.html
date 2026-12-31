@@ -1228,9 +1228,15 @@ footer p{
 
       <form id="loginForm">
         <div class="field">
-          <label>ইমেইল</label>
-          <input type="email" id="loginEmail" required>
-        </div>
+  <label>ইমেইল অথবা মোবাইল নম্বর</label>
+  <input
+    type="text"
+    id="loginEmail"
+    placeholder="ইমেইল অথবা মোবাইল নম্বর লিখুন"
+    autocomplete="username"
+    required
+  >
+</div>
 
         <div class="field">
           <label>পাসওয়ার্ড</label>
@@ -1248,6 +1254,89 @@ footer p{
       </form>
     </div>
 
+<!-- =========================================
+     নতুন ব্যবহারকারী অ্যাকাউন্টের আবেদন
+========================================= -->
+<div id="registerBox" class="admin-box">
+
+  <h3>নতুন অ্যাকাউন্ট খুলুন</h3>
+
+  <p>
+    অ্যাকাউন্ট খোলার জন্য ইমেইল অথবা মোবাইল নম্বরের
+    যেকোনো একটি দিতে হবে। দুটিই দিতে পারবেন।
+  </p>
+
+  <form id="registerForm">
+
+    <div class="field">
+      <label for="registerName">পূর্ণ নাম</label>
+      <input
+        type="text"
+        id="registerName"
+        placeholder="আপনার পূর্ণ নাম"
+        required
+      >
+    </div>
+
+    <div class="field">
+      <label for="registerEmail">ইমেইল</label>
+      <input
+        type="email"
+        id="registerEmail"
+        placeholder="আপনার ইমেইল"
+      >
+    </div>
+
+    <div class="field">
+      <label for="registerPhone">মোবাইল নম্বর</label>
+      <input
+        type="tel"
+        id="registerPhone"
+        placeholder="01XXXXXXXXX"
+      >
+    </div>
+
+    <div class="field">
+      <label for="registerPassword">পাসওয়ার্ড</label>
+      <input
+        type="password"
+        id="registerPassword"
+        minlength="6"
+        placeholder="কমপক্ষে ৬ অক্ষর"
+        required
+      >
+    </div>
+
+    <div class="field">
+      <label for="registerConfirmPassword">
+        পাসওয়ার্ড নিশ্চিত করুন
+      </label>
+      <input
+        type="password"
+        id="registerConfirmPassword"
+        minlength="6"
+        placeholder="আবার পাসওয়ার্ড লিখুন"
+        required
+      >
+    </div>
+
+    <button type="submit" id="registerButton">
+      অ্যাকাউন্টের আবেদন করুন
+    </button>
+
+    <div id="registerMessage" aria-live="polite"></div>
+
+  </form>
+
+  <p>
+    <strong>বিশেষ দ্রষ্টব্য:</strong>
+    আবেদন জমা দেওয়ার পর সুপার অ্যাডমিন যাচাই ও অনুমোদন করবেন।
+    অনুমোদনের আগে অ্যাকাউন্ট ব্যবহার করা যাবে না।
+  </p>
+
+</div>
+
+     
     <!-- পাসওয়ার্ড রিসেট -->
     <div id="resetBox" class="admin-box hidden">
       <h3>নতুন পাসওয়ার্ড সেট করুন</h3>
