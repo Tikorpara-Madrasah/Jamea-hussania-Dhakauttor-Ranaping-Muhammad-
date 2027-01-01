@@ -1951,6 +1951,7 @@ async function refreshAdmin(){
   if(teachers.error) console.error(teachers.error);
   if(admissions.error) console.error(admissions.error);
   if(notices.error) console.error(notices.error);
+   await loadAccountRequests();
 
   /* সাম্প্রতিক ভর্তি আবেদন */
   const {data,error} = await sb
@@ -2022,6 +2023,182 @@ async function refreshAdmin(){
 
   });
 }
+
+
+   /* =========================================
+   নতুন অ্যাকাউন্ট আবেদন লোড ও ব্যবস্থাপনা
+========================================= */
+
+async function loadAccountRequests(){
+
+  const box = $('accountRequestBox');
+  const tbody = $('accountRequestList');
+
+  if(!box || !tbody || !sb) return;
+
+  // শুধু সুপার অ্যাডমিন এই বিভাগ দেখতে পারবেন
+  if(!currentProfile || currentProfile.role !== 'super_admin'){
+    box.classList.add('hidden');
+    return;
+  }
+
+  box.classList.remove('hidden');
+
+  tbody.innerHTML =
+    '<tr><td colspan="6">আবেদন লোড হচ্ছে...</td></tr>';
+
+  const {data,error} = await sb
+    .from('account_requests')
+    .select('id,profile_id,email,phone,status,created_at')
+    .order('created_at',{ascending:false});
+
+  tbody.innerHTML = '';
+
+  if(error){
+    tbody.innerHTML =
+      '<tr><td colspan="6">আবেদন লোড করা যায়নি।</td></tr>';
+    console.error(error);
+    return;
+  }
+
+  if(!data || data.length === 0){
+    tbody.innerHTML =
+      '<tr><td colspan="6">কোনো অ্যাকাউন্ট আবেদন নেই।</td></tr>';
+    return;
+  }
+
+  // আবেদনকারীদের নাম সংগ্রহ
+  const profileIds = data.map(item => item.profile_id);
+
+  const {data:profiles,error:profileError} = await sb
+    .from('profiles')
+    .select('user_id,full_name')
+    .in('user_id',profileIds);
+
+  if(profileError){
+    console.error(profileError);
+  }
+
+  data.forEach(item => {
+
+    const profile = (profiles || []).find(
+      p => p.user_id === item.profile_id
+    );
+
+    const tr = document.createElement('tr');
+
+    const name = document.createElement('td');
+    name.textContent = profile?.full_name || 'নাম পাওয়া যায়নি';
+
+    const email = document.createElement('td');
+    email.textContent = item.email || '—';
+
+    const phone = document.createElement('td');
+    phone.textContent = item.phone || '—';
+
+    const date = document.createElement('td');
+    date.textContent = item.created_at
+      ? new Date(item.created_at).toLocaleDateString('bn-BD')
+      : '—';
+
+    const status = document.createElement('td');
+
+    const statusLabels = {
+      pending: 'অপেক্ষমাণ',
+      approved: 'অনুমোদিত',
+      rejected: 'বাতিল'
+    };
+
+    status.textContent = statusLabels[item.status] || item.status;
+
+    const action = document.createElement('td');
+
+    if(item.status === 'pending'){
+
+      const approve = document.createElement('button');
+      approve.type = 'button';
+      approve.className = 'small-btn';
+      approve.textContent = 'অনুমোদন';
+
+      approve.addEventListener('click',() => {
+        updateAccountRequest(item.id,'approved');
+      });
+
+      const reject = document.createElement('button');
+      reject.type = 'button';
+      reject.className = 'small-btn btn-red';
+      reject.textContent = 'বাতিল';
+
+      reject.addEventListener('click',() => {
+        updateAccountRequest(item.id,'rejected');
+      });
+
+      action.append(approve,reject);
+
+    }else{
+      action.textContent = '—';
+    }
+
+    tr.append(name,email,phone,date,status,action);
+    tbody.appendChild(tr);
+
+  });
+
+}
+
+
+/* =========================================
+   অ্যাকাউন্ট আবেদন অনুমোদন / বাতিল
+========================================= */
+
+async function updateAccountRequest(id,newStatus){
+
+  if(!sb || !currentProfile ||
+     currentProfile.role !== 'super_admin'){
+    alert('শুধু সুপার অ্যাডমিন এই কাজ করতে পারবেন।');
+    return;
+  }
+
+  const message = newStatus === 'approved'
+    ? 'আপনি কি এই অ্যাকাউন্ট আবেদন অনুমোদন করতে চান?'
+    : 'আপনি কি এই অ্যাকাউন্ট আবেদন বাতিল করতে চান?';
+
+  if(!confirm(message)) return;
+
+  const {data:{user},error:userError} =
+    await sb.auth.getUser();
+
+  if(userError || !user){
+    alert('সুপার অ্যাডমিনের তথ্য পাওয়া যায়নি।');
+    return;
+  }
+
+  const {error} = await sb
+    .from('account_requests')
+    .update({
+      status:newStatus,
+      reviewed_by:user.id,
+      reviewed_at:new Date().toISOString()
+    })
+    .eq('id',id)
+    .eq('status','pending');
+
+  if(error){
+    alert('আবেদনের অবস্থা পরিবর্তন হয়নি: ' + error.message);
+    console.error(error);
+    return;
+  }
+
+  alert(
+    newStatus === 'approved'
+      ? 'অ্যাকাউন্ট আবেদন অনুমোদিত হয়েছে।'
+      : 'অ্যাকাউন্ট আবেদন বাতিল হয়েছে।'
+  );
+
+  await loadAccountRequests();
+
+}
+   
 
 /* =========================================
    ৭. ভর্তি আবেদন অনুমোদন / বাতিল
