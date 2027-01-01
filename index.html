@@ -1455,6 +1455,45 @@ footer p{
         </div>
         <!-- শিক্ষক আবেদন অনুমতি ব্যবস্থাপনা শেষ -->
 
+<!-- ==============================
+     নতুন অ্যাকাউন্ট আবেদন ব্যবস্থাপনা
+============================== -->
+<div id="accountRequestBox" class="admin-box hidden">
+
+  <h3>নতুন অ্যাকাউন্টের আবেদন</h3>
+
+  <p class="muted">
+    নতুন ব্যবহারকারীদের অ্যাকাউন্ট আবেদন যাচাই করে
+    অনুমোদন অথবা প্রত্যাখ্যান করুন।
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>নাম</th>
+          <th>ইমেইল</th>
+          <th>মোবাইল</th>
+          <th>আবেদনের তারিখ</th>
+          <th>অবস্থা</th>
+          <th>কার্যক্রম</th>
+        </tr>
+      </thead>
+
+      <tbody id="accountRequestList">
+        <tr>
+          <td colspan="6">আবেদন লোড হচ্ছে...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="accountRequestMessage"
+       aria-live="polite"></div>
+
+</div>
+<!-- নতুন অ্যাকাউন্ট আবেদন ব্যবস্থাপনা শেষ -->
+         
         <button type="button" id="logoutButton"
                 class="btn-red">
           লগআউট
