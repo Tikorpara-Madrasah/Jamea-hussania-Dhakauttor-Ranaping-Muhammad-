@@ -1990,6 +1990,8 @@ async function refreshAdmin(){
   if(notices.error) console.error(notices.error);
    await loadAccountRequests();
 
+   await loadRoleManagement();
+
   /* সাম্প্রতিক ভর্তি আবেদন */
   const {data,error} = await sb
     .from('admissions')
@@ -2183,7 +2185,148 @@ async function loadAccountRequests(){
 
 }
 
+/* =========================================
+   অ্যাডমিন Role ব্যবস্থাপনার তথ্য লোড
+========================================= */
+async function loadRoleManagement(){
 
+  const box = $('roleManagementBox');
+  const tbody = $('roleManagementList');
+
+  if(!box || !tbody || !sb) return;
+
+  if(!currentProfile || currentProfile.role !== 'super_admin'){
+    box.classList.add('hidden');
+    return;
+  }
+
+  box.classList.remove('hidden');
+  tbody.innerHTML =
+    '<tr><td colspan="5">তথ্য লোড হচ্ছে...</td></tr>';
+
+  const {data,error} = await sb
+    .from('profiles')
+    .select('user_id,full_name,phone,role')
+    .in('role',['user','muhtamim','nazem'])
+    .order('created_at',{ascending:false});
+
+  tbody.innerHTML = '';
+
+  if(error){
+    tbody.innerHTML =
+      '<tr><td colspan="5">তথ্য লোড করা যায়নি: ' +
+      error.message + '</td></tr>';
+    console.error(error);
+    return;
+  }
+
+  if(!data || data.length === 0){
+    tbody.innerHTML =
+      '<tr><td colspan="5">কোনো অনুমোদিত ব্যবহারকারী পাওয়া যায়নি।</td></tr>';
+    return;
+  }
+
+  data.forEach(item => {
+
+    const tr = document.createElement('tr');
+
+    const name = document.createElement('td');
+    name.textContent = item.full_name || 'নাম নেই';
+
+    const phone = document.createElement('td');
+    phone.textContent = item.phone || 'নেই';
+
+    const currentRole = document.createElement('td');
+    currentRole.textContent = {
+      user:'সাধারণ ব্যবহারকারী',
+      muhtamim:'মুহতামিম',
+      nazem:'নাজেম'
+    }[item.role] || item.role;
+
+    const roleCell = document.createElement('td');
+    const select = document.createElement('select');
+
+    [
+      ['user','সাধারণ ব্যবহারকারী'],
+      ['muhtamim','মুহতামিম'],
+      ['nazem','নাজেম']
+    ].forEach(optionData => {
+      const option = document.createElement('option');
+      option.value = optionData[0];
+      option.textContent = optionData[1];
+      select.appendChild(option);
+    });
+
+    select.value = item.role;
+    roleCell.appendChild(select);
+
+    const actionCell = document.createElement('td');
+    const button = document.createElement('button');
+    button.textContent = 'দায়িত্ব পরিবর্তন';
+    button.type = 'button';
+
+    button.addEventListener('click', async () => {
+      await updateUserRole(item.user_id,item.role,select.value);
+    });
+
+    actionCell.appendChild(button);
+
+    tr.append(name,phone,currentRole,roleCell,actionCell);
+    tbody.appendChild(tr);
+  });
+}
+
+
+   /* =========================================
+   ব্যবহারকারীর অ্যাডমিন Role পরিবর্তন
+========================================= */
+async function updateUserRole(userId,oldRole,newRole){
+
+  if(!sb || !currentProfile ||
+     currentProfile.role !== 'super_admin'){
+    alert('শুধু সুপার অ্যাডমিন এই কাজ করতে পারবেন।');
+    return;
+  }
+
+  if(!['user','muhtamim','nazem'].includes(newRole)){
+    alert('নির্বাচিত দায়িত্ব সঠিক নয়।');
+    return;
+  }
+
+  if(oldRole === newRole){
+    alert('কোনো পরিবর্তন করা হয়নি।');
+    return;
+  }
+
+  const roleNames = {
+    user:'সাধারণ ব্যবহারকারী',
+    muhtamim:'মুহতামিম',
+    nazem:'নাজেম'
+  };
+
+  if(!confirm(
+    'আপনি কি দায়িত্ব পরিবর্তন করে ' +
+    roleNames[newRole] + ' করতে চান?'
+  )){
+    return;
+  }
+
+  const {error} = await sb
+    .from('profiles')
+    .update({role:newRole})
+    .eq('user_id',userId)
+    .eq('role',oldRole);
+
+  if(error){
+    alert('দায়িত্ব পরিবর্তন করা যায়নি: ' + error.message);
+    console.error(error);
+    return;
+  }
+
+  alert('দায়িত্ব সফলভাবে পরিবর্তন হয়েছে।');
+
+  await loadRoleManagement();
+}
 /* =========================================
    অ্যাকাউন্ট আবেদন অনুমোদন / বাতিল
 ========================================= */
