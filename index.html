@@ -2055,11 +2055,11 @@ async function loadAccountRequests(){
   tbody.innerHTML = '';
 
   if(error){
-    tbody.innerHTML =
-      '<tr><td colspan="6">আবেদন লোড করা যায়নি।</td></tr>';
-    console.error(error);
-    return;
-  }
+  tbody.innerHTML =
+    '<tr><td colspan="6">সমস্যা: ' + error.message + '</td></tr>';
+  console.error(error);
+  return;
+}
 
   if(!data || data.length === 0){
     tbody.innerHTML =
