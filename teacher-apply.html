@@ -1,1 +1,481 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075b42">
+
+<title>শিক্ষক হওয়ার আবেদন | জামেয়া হুসাইনিয়া</title>
+
+<!-- Supabase সংযোগ -->
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  padding:20px 12px;
+  font-family:"Noto Sans Bengali","SolaimanLipi",Arial,sans-serif;
+  background:#f3f8f4;
+  color:#26352d;
+  line-height:1.7;
+}
+
+.container{
+  max-width:750px;
+  margin:auto;
+}
+
+.header{
+  background:#075b42;
+  color:white;
+  text-align:center;
+  padding:25px 15px;
+  border-bottom:4px solid #d5a52b;
+  border-radius:12px 12px 0 0;
+}
+
+.header h2{
+  margin:0;
+  font-size:23px;
+}
+
+.header p{
+  margin:5px 0 0;
+  font-size:14px;
+}
+
+.panel{
+  background:white;
+  padding:22px;
+  border-radius:0 0 12px 12px;
+  box-shadow:0 3px 15px #0000000d;
+}
+
+h3{
+  color:#075b42;
+  margin-top:0;
+}
+
+.field{
+  margin-bottom:15px;
+}
+
+label{
+  display:block;
+  font-weight:bold;
+  margin-bottom:6px;
+}
+
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd9cf;
+  border-radius:7px;
+  font:inherit;
+  background:white;
+}
+
+textarea{
+  min-height:100px;
+  resize:vertical;
+}
+
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:#075b42;
+  box-shadow:0 0 0 2px #075b4220;
+}
+
+.required{
+  color:#c62828;
+}
+
+button{
+  width:100%;
+  padding:13px;
+  background:#075b42;
+  color:white;
+  border:0;
+  border-radius:7px;
+  font:inherit;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+.message{
+  margin-top:15px;
+  padding:12px;
+  border-radius:7px;
+  background:#e8f5eb;
+  color:#176333;
+  display:none;
+}
+
+.message.error{
+  background:#ffebee;
+  color:#b71c1c;
+}
+
+.back{
+  display:block;
+  text-align:center;
+  margin-top:20px;
+  color:#075b42;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.note{
+  background:#fff8e6;
+  border-left:4px solid #d5a52b;
+  padding:12px;
+  margin-bottom:20px;
+  border-radius:5px;
+  font-size:14px;
+}
+
+@media(max-width:480px){
+  .panel{
+    padding:16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h2>শিক্ষক হওয়ার আবেদন</h2>
+    <p>জামেয়া হুসাইনিয়া ঢাকাউত্তর রাণাপিং</p>
+    <p>টিকরপাড়া, কাউদিয়া, বিয়ানিবাজার, সিলেট</p>
+  </div>
+
+  <div class="panel">
+
+    <div class="note">
+      শিক্ষক হওয়ার আবেদন করতে হলে প্রথমে নিজের অ্যাকাউন্টে
+      লগইন করতে হবে। আবেদন যাচাই ও অনুমোদনের পর
+      শিক্ষক হিসেবে দায়িত্ব সক্রিয় হবে।
+    </div>
+
+    <h3>আবেদনকারীর তথ্য</h3>
+
+    <form id="teacherApplicationForm">
+
+      <div class="field">
+        <label>
+          পূর্ণ নাম <span class="required">*</span>
+        </label>
+        <input
+          type="text"
+          id="full_name"
+          required
+          placeholder="আপনার পূর্ণ নাম">
+      </div>
+
+      <div class="field">
+        <label>মোবাইল নম্বর</label>
+        <input
+          type="tel"
+          id="phone"
+          placeholder="মোবাইল নম্বর">
+      </div>
+
+      <div class="field">
+        <label>
+          যে পদে আবেদন করবেন
+          <span class="required">*</span>
+        </label>
+        <input
+          type="text"
+          id="designation"
+          required
+          placeholder="যেমন: শিক্ষক, মুহাদ্দিস">
+      </div>
+
+      <div class="field">
+        <label>কোন বিভাগে দায়িত্ব পালন করতে চান?</label>
+        <select id="department_id">
+          <option value="">বিভাগ নির্বাচন করুন</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>বর্তমান ঠিকানা</label>
+        <textarea
+          id="address"
+          placeholder="আপনার ঠিকানা লিখুন"></textarea>
+      </div>
+
+      <div class="field">
+        <label>
+          শিক্ষাগত যোগ্যতা
+          <span class="required">*</span>
+        </label>
+        <textarea
+          id="qualification"
+          required
+          placeholder="আপনার শিক্ষাগত যোগ্যতা লিখুন"></textarea>
+      </div>
+
+      <div class="field">
+        <label>শিক্ষকতার অভিজ্ঞতা</label>
+        <textarea
+          id="experience"
+          placeholder="পূর্বের শিক্ষকতার অভিজ্ঞতা লিখুন"></textarea>
+      </div>
+
+      <div class="field">
+        <label>
+          আবেদন সম্পর্কে বক্তব্য
+          <span class="required">*</span>
+        </label>
+        <textarea
+          id="message"
+          required
+          placeholder="কেন শিক্ষক হতে চান, লিখুন"></textarea>
+      </div>
+
+      <button type="submit" id="submitButton">
+        শিক্ষক হওয়ার আবেদন জমা দিন
+      </button>
+
+      <div id="applicationMessage" class="message"
+           aria-live="polite"></div>
+
+    </form>
+
+    <a class="back" href="index.html">
+      মূল ওয়েবসাইটে ফিরে যান
+    </a>
+
+  </div>
+</div>
+
+<script>
+
+/* =====================================
+   ১. Supabase সংযোগ
+===================================== */
+
+let sb = null;
+let loggedInUser = null;
+
+if(
+  window.SUPABASE_URL &&
+  window.SUPABASE_PUBLISHABLE_KEY &&
+  window.supabase
+){
+  sb = window.supabase.createClient(
+    window.SUPABASE_URL,
+    window.SUPABASE_PUBLISHABLE_KEY
+  );
+}
+
+/* =====================================
+   ২. বার্তা দেখানো
+===================================== */
+
+function showMessage(message,isError=false){
+
+  const box = document.getElementById(
+    'applicationMessage'
+  );
+
+  box.style.display = 'block';
+  box.textContent = message;
+
+  box.className = isError
+    ? 'message error'
+    : 'message';
+}
+
+/* =====================================
+   ৩. লগইন যাচাই ও বিভাগ লোড
+===================================== */
+
+async function initializePage(){
+
+  if(!sb){
+    showMessage(
+      'Supabase সংযোগ পাওয়া যায়নি।',
+      true
+    );
+    return;
+  }
+
+  const {data,error} = await sb.auth.getUser();
+
+  if(error || !data.user){
+
+    showMessage(
+      'আবেদন করতে প্রথমে নিজের অ্যাকাউন্টে লগইন করুন।',
+      true
+    );
+
+    document.getElementById(
+      'submitButton'
+    ).disabled = true;
+
+    return;
+  }
+
+  loggedInUser = data.user;
+
+  const {data:departments,error:departmentError} =
+    await sb
+      .from('departments')
+      .select('id,name,code')
+      .order('name');
+
+  if(departmentError){
+
+    console.error(departmentError);
+
+    showMessage(
+      'বিভাগের তালিকা লোড করা যায়নি।',
+      true
+    );
+
+    return;
+  }
+
+  const select = document.getElementById(
+    'department_id'
+  );
+
+  (departments || []).forEach(department => {
+
+    const option = document.createElement('option');
+
+    option.value = department.id;
+    option.textContent = department.name;
+
+    select.appendChild(option);
+
+  });
+
+}
+
+/* =====================================
+   ৪. শিক্ষক আবেদন জমা
+===================================== */
+
+document.getElementById(
+  'teacherApplicationForm'
+).addEventListener('submit',async function(e){
+
+  e.preventDefault();
+
+  if(!sb || !loggedInUser){
+
+    showMessage(
+      'প্রথমে লগইন করুন।',
+      true
+    );
+
+    return;
+  }
+
+  const button = document.getElementById(
+    'submitButton'
+  );
+
+  button.disabled = true;
+  button.textContent = 'আবেদন জমা হচ্ছে...';
+
+  try{
+
+    const payload = {
+
+      profile_id: loggedInUser.id,
+
+      full_name:
+        document.getElementById('full_name')
+        .value.trim(),
+
+      phone:
+        document.getElementById('phone')
+        .value.trim() || null,
+
+      designation:
+        document.getElementById('designation')
+        .value.trim(),
+
+      department_id:
+        document.getElementById('department_id')
+        .value || null,
+
+      address:
+        document.getElementById('address')
+        .value.trim() || null,
+
+      qualification:
+        document.getElementById('qualification')
+        .value.trim(),
+
+      experience:
+        document.getElementById('experience')
+        .value.trim() || null,
+
+      message:
+        document.getElementById('message')
+        .value.trim()
+
+      // status নিজে পাঠানো হচ্ছে না।
+      // ডেটাবেজে স্বয়ংক্রিয়ভাবে pending হবে।
+    };
+
+    const {error} = await sb
+      .from('teacher_applications')
+      .insert([payload]);
+
+    if(error) throw error;
+
+    this.reset();
+
+    showMessage(
+      'আলহামদুলিল্লাহ! আপনার শিক্ষক হওয়ার আবেদন সফলভাবে জমা হয়েছে। যাচাই শেষে সিদ্ধান্ত জানানো হবে।'
+    );
+
+    button.textContent = 'আবেদন জমা হয়েছে';
+
+  }catch(error){
+
+    console.error(
+      'Teacher application error:',
+      error
+    );
+
+    showMessage(
+      'আবেদন জমা হয়নি: ' + error.message,
+      true
+    );
+
+    button.disabled = false;
+    button.textContent = 'আবার আবেদন জমা দিন';
+
+  }
+
+});
+
+/* পৃষ্ঠা চালু */
+initializePage();
+
+</script>
+
+</body>
+</html>
