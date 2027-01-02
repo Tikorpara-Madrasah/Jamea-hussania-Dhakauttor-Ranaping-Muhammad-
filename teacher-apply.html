@@ -219,24 +219,40 @@ button:disabled{
           id="address"
           placeholder="আপনার ঠিকানা লিখুন"></textarea>
       </div>
+<div class="field">
+  <label>
+    শিক্ষাগত যোগ্যতা
+    <span class="required">*</span>
+  </label>
 
-      <div class="field">
-        <label>
-          শিক্ষাগত যোগ্যতা
-          <span class="required">*</span>
-        </label>
-        <textarea
-          id="qualification"
-          required
-          placeholder="আপনার শিক্ষাগত যোগ্যতা লিখুন"></textarea>
-      </div>
+  <textarea
+    id="qualification"
+    required
+    placeholder="আপনার শিক্ষাগত যোগ্যতা লিখুন"></textarea>
+</div>
 
-      <div class="field">
-        <label>শিক্ষকতার অভিজ্ঞতা</label>
-        <textarea
-          id="experience"
-          placeholder="পূর্বের শিক্ষকতার অভিজ্ঞতা লিখুন"></textarea>
-      </div>
+<!-- শিক্ষকের CV আপলোড -->
+<div class="field">
+  <label>
+    জীবনবৃত্তান্ত (CV)
+    <span class="required">*</span>
+  </label>
+
+  <input
+    type="file"
+    id="teacher_cv"
+    accept=".pdf,.doc,.docx"
+    required>
+
+  <small>PDF, DOC অথবা DOCX ফাইল। সর্বোচ্চ ৫ MB।</small>
+</div>
+
+<div class="field">
+  <label>শিক্ষকতার অভিজ্ঞতা</label>
+  <textarea
+    id="experience"
+    placeholder="পূর্বের শিক্ষকতার অভিজ্ঞতা লিখুন"></textarea>
+</div>
 
       <div class="field">
         <label>
@@ -399,51 +415,88 @@ document.getElementById(
 
   try{
 
-    const payload = {
+    /* =====================================
+   CV আপলোড ও আবেদন সংরক্ষণ
+===================================== */
 
-      profile_id: loggedInUser.id,
+const cvFile = document.getElementById('teacher_cv').files[0];
 
-      full_name:
-        document.getElementById('full_name')
-        .value.trim(),
+if(!cvFile){
+  throw new Error('অনুগ্রহ করে CV ফাইল নির্বাচন করুন।');
+}
 
-      phone:
-        document.getElementById('phone')
-        .value.trim() || null,
+if(cvFile.size > 5 * 1024 * 1024){
+  throw new Error('CV ফাইল ৫ MB-এর বেশি হতে পারবে না।');
+}
 
-      designation:
-        document.getElementById('designation')
-        .value.trim(),
+const allowedTypes = [
+  'application/pdf',
+  'application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+];
 
-      department_id:
-        document.getElementById('department_id')
-        .value || null,
+if(!allowedTypes.includes(cvFile.type)){
+  throw new Error('শুধু PDF, DOC ও DOCX ফাইল গ্রহণযোগ্য।');
+}
 
-      address:
-        document.getElementById('address')
-        .value.trim() || null,
+/* CV Storage-এ আপলোড */
 
-      qualification:
-        document.getElementById('qualification')
-        .value.trim(),
+const safeFileName = cvFile.name.replace(/[^a-zA-Z0-9._-]/g,'_');
 
-      experience:
-        document.getElementById('experience')
-        .value.trim() || null,
+const cvPath =
+  loggedInUser.id + '/' +
+  Date.now() + '_' + safeFileName;
 
-      message:
-        document.getElementById('message')
-        .value.trim()
+const {data:uploadData,error:uploadError} =
+  await sb.storage
+    .from('teacher-cvs')
+    .upload(cvPath,cvFile,{
+      cacheControl:'3600',
+      upsert:false
+    });
 
-      // status নিজে পাঠানো হচ্ছে না।
-      // ডেটাবেজে স্বয়ংক্রিয়ভাবে pending হবে।
-    };
+if(uploadError) throw uploadError;
 
-    const {error} = await sb
-      .from('teacher_applications')
-      .insert([payload]);
+/* আবেদনকারীর তথ্য */
 
-    if(error) throw error;
+const payload = {
+
+  profile_id: loggedInUser.id,
+
+  full_name:
+    document.getElementById('full_name').value.trim(),
+
+  phone:
+    document.getElementById('phone').value.trim() || null,
+
+  designation:
+    document.getElementById('designation').value.trim(),
+
+  department_id:
+    document.getElementById('department_id').value || null,
+
+  address:
+    document.getElementById('address').value.trim() || null,
+
+  qualification:
+    document.getElementById('qualification').value.trim(),
+
+  experience:
+    document.getElementById('experience').value.trim() || null,
+
+  message:
+    document.getElementById('message').value.trim(),
+
+  cv_url: uploadData.path
+};
+
+const {error} = await sb
+  .from('teacher_applications')
+  .insert([payload]);
+
+if(error) throw error;
+
+    
 
     this.reset();
 
